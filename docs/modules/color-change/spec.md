@@ -31,7 +31,7 @@ flowchart TD
     MEMBRANE["Base Membrane: POPC/Chol"]
     REPORTER_LACZ_ENZYME["Reporter: LacZ Enzyme"]
 
-    P1_REPORT_COLOR_0(["Colorimetric Readout (mixing)"])
+    P1_REPORT_COLOR_0(["Color Change: Neutralization (mixing)"])
     COLOR["Color: CPR"]
 
     REPORTER_LACZ_ENZYME --> P1_REPORT_COLOR_0
@@ -50,7 +50,7 @@ flowchart TD
 
     click MEMBRANE "/docs/modules/membrane-popc-chol/spec"
     click REPORTER_LACZ_ENZYME "/docs/modules/reporter-lacz-enzyme/spec"
-    click P1_REPORT_COLOR_0 "/docs/processes/colorimetric-readout/main"
+    click P1_REPORT_COLOR_0 "/docs/processes/color-change-neutralization/main"
 ```
 
 ::::
@@ -92,7 +92,7 @@ Constructs that express PLA1 under each signal gate. The gate is the regulatory 
 (color-change-cells)=
 ## Cells
 
-In the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), color is expected to stay yellow when the gating signal is absent (pH 7.6) and to turn purple when it is present (pH 6.3), after β-galactosidase is added during [color development](../../processes/colorimetric-readout/main.md).
+In the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), color is expected to stay yellow when the gating signal is absent (pH 7.6) and to turn purple when it is present (pH 6.3), after β-galactosidase is added during [color development](../../processes/color-change-neutralization/main.md).
 
 (color-change-requirements)=
 # Requirements

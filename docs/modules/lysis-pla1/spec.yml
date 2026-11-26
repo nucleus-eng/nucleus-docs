@@ -76,8 +76,8 @@ process_steps:
 
 measured_by:
   - process:
-      title: "Colorimetric Readout"
-      page: ../../processes/colorimetric-readout/main.md
+      title: "Color Change: Neutralization"
+      page: ../../processes/color-change-neutralization/main.md
 
 open:
   - id: the-four-gated-variants-are-stitched-dna-modules
