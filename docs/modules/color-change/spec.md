@@ -31,7 +31,7 @@ flowchart TD
     MEMBRANE["Base Membrane: POPC/Chol"]
     REPORTER_LACZ_ENZYME["Reporter: LacZ Enzyme"]
 
-    P1_REPORT_COLOR_0(["Color Change: Neutralization (mixing)"])
+    P1_REPORT_COLOR_0(["Colorimetric Readout (mixing) — no page"])
     COLOR["Color: CPR"]
 
     REPORTER_LACZ_ENZYME --> P1_REPORT_COLOR_0
@@ -50,7 +50,6 @@ flowchart TD
 
     click MEMBRANE "/docs/modules/membrane-popc-chol/spec"
     click REPORTER_LACZ_ENZYME "/docs/modules/reporter-lacz-enzyme/spec"
-    click P1_REPORT_COLOR_0 "/docs/processes/color-change-neutralization/main"
 ```
 
 ::::
