@@ -33,6 +33,7 @@ The signal that the Detector passes on is the released trigger strand. Protein e
 | `pH-responsive-ssDNA-2` | 49 nt | Single-stranded oligo, annealed with the trigger strand | [pH-responsive-ssDNA-2.gb](https://github.com/nucleus-eng/DNA/blob/bf3d5aeea79c652b3f7af08f32409dbc7b3431b0/detectors/detector-ph/pH-responsive-ssDNA-2.gb) |
 | `trigger-ssDNA-3` | 36 nt | Single-stranded oligo, annealed with the pH-responsive strand | [trigger-ssDNA-3.gb](https://github.com/nucleus-eng/DNA/blob/bf3d5aeea79c652b3f7af08f32409dbc7b3431b0/detectors/detector-ph/trigger-ssDNA-3.gb) |
 | `pT7-toehold9-PLA1-linear` | 1203 bp | Linear DNA template, added to the reaction at 2 nM | [pT7-toehold9-PLA1-linear.gb](https://github.com/nucleus-eng/DNA/blob/bf3d5aeea79c652b3f7af08f32409dbc7b3431b0/effectors/detector-ph/pT7-toehold9-PLA1-linear.gb) |
+| `pT7-toehold9-deGFP-linear` | 918 bp | Linear DNA template with deGFP as the downstream gene, added to the reaction at 2 nM | [pT7-toehold9-deGFP-linear.gb](https://github.com/nucleus-eng/DNA/blob/bf3d5aeea79c652b3f7af08f32409dbc7b3431b0/reporters/detector-ph/pT7-toehold9-deGFP-linear.gb) |
 :::
 
 ::::
