@@ -13,7 +13,7 @@ This page is a work in progress and not yet ready for use.
 (colorimetric-ph-sensor-overview)=
 # Overview
 
-The Colorimetric pH Sensor is an Implementation that combines [pH Sensing Cells](../../modules/ph-sensing-cell/spec.md) with [liposomes containing a substrate](../../modules/substrate-cprg-suv/spec.md) and [LacZ enzyme](../../modules/reporter-lacz-enzyme/spec.md). The Sensor detects acidic conditions (pH 6.3) and produces a visible color change. This signaling cascade is demonstrated in solution and in 3.5 mg/mL [low-gelling agarose](../../modules/gel-lga/spec.md) upon [color development](../../processes/color-change-neutralization/main.md). Acidic pH triggers expression of phospholipase A1 (PLA1), which lyses the CPRG liposomes, allowing β-galactosidase to convert released CPRG from yellow to purple. Wells hold 60 µL of sample and are incubated at 37 °C.
+The Colorimetric pH Sensor is an Implementation combining [pH Sensing Cells](../../modules/ph-sensing-cell/spec.md) with [liposomes containing a substrate](../../modules/substrate-cprg-suv/spec.md) and [LacZ enzyme](../../modules/reporter-lacz-enzyme/spec.md). The Sensor detects acidic conditions (pH 6.3) and produces a visible color change. This signaling cascade is demonstrated in solution and in 3.5 mg/mL [low-gelling agarose](../../modules/gel-lga/spec.md) upon [color development](../../processes/color-change-neutralization/main.md). Acidic pH triggers expression of phospholipase A1 (PLA1), which lyses the CPRG liposomes, allowing β-galactosidase to convert released CPRG from yellow to purple. Wells hold 60 µL of sample and are incubated at 37 °C.
 
 (colorimetric-ph-sensor-protocol)=
 # Protocol
@@ -37,12 +37,12 @@ The solution assay runs in a 384-well square plate with 60 µL per well. The pH 
 | Total | 60 | 60 |
 :::
 
-The row "pH Sensing Cells, CPRG liposomes and suspension buffer" is 7.2 µL. In a sample well it holds 3 µL of pH Sensing Cells, 2.1 µL of CPRG liposomes and 2.1 µL of suspension buffer. The control wells take other volumes, which {ref}`tbl-colorimetric-ph-sensor-conditions` lists.
+The row "pH Sensing Cells, CPRG liposomes and suspension buffer" accounts for 7.2 µL. A sample well holds 3 µL of pH Sensing Cells, 2.1 µL of CPRG liposomes and 2.1 µL of suspension buffer. The control wells take other volumes, which {ref}`tbl-colorimetric-ph-sensor-conditions` lists.
 
 (colorimetric-ph-sensor-gel-assay)=
 ## Gel Assay
 
-The gel assay uses 60 µL of low-gelling agarose gel per well, set by [Embedding: Thermal Setting](../../processes/embed-thermal-setting/main.md). It is the solution well with the 15.6 µL of ultrapure water replaced by 15.6 µL of a 27 mg/mL low-gelling agarose stock, which gives a final agarose concentration of 7 mg/mL. The pH 6.3 arm takes the same buffer mix as in the solution assay.
+The gel assay uses 60 µL of low-gelling agarose gel per well (see [Embedding: Thermal Setting](../../processes/embed-thermal-setting/main.md)). The solution condition replaces 15.6 µL of ultrapure water with 15.6 µL of 27 mg/mL [low-gelling agarose](../../modules/gel-lga/spec.md) stock, which gives a final agarose concentration of 7 mg/mL. The pH 6.3 arm takes the same buffer mix as in the solution assay.
 
 :::{table} Assembly of a 60 µL well in the gel assay, at 7 mg/mL agarose.
 :label: tbl-colorimetric-ph-sensor-gel-well
@@ -58,7 +58,7 @@ The gel assay uses 60 µL of low-gelling agarose gel per well, set by [Embedding
 | Total | 60 | 60 |
 :::
 
-:::{table} Energy solution (2×), a sub-mix of ten components made up to 4000 µL, adapted from the PURE formulation ([Shimizu et al., 2001](https://doi.org/10.1038/90802)) and the OnePot PURE method ([Lavickova and Maerkl, 2019](https://doi.org/10.1021/acssynbio.8b00427)). The final concentration is the concentration in the assay.
+:::{table} Energy solution (2×), master mix of ten components assembled to 4000 µL, adapted from the PURE formulation ([Shimizu et al., 2001](https://doi.org/10.1038/90802)) and the OnePot PURE method ([Lavickova and Maerkl, 2019](https://doi.org/10.1021/acssynbio.8b00427)). The final concentration is the concentration in the assay.
 :label: tbl-colorimetric-ph-sensor-energy-solution
 :align: center
 
@@ -102,7 +102,7 @@ In solution, acidic pH gave a visible color change.
 Photograph of the two-liposome system in solution at pH 7.6 (left) and pH 6.3 (right).
 :::
 
-Fluorescence microscopy shows the pH Sensing Cells in four wells after 13 h at 37 °C. {ref}`tbl-colorimetric-ph-sensor-conditions` lists the wells.
+Fluorescence microscopy shows the pH Sensing Cells in four wells after 13 h at 37 °C (see: {ref}`tbl-colorimetric-ph-sensor-conditions`).
 
 :::{table} Conditions of the four imaged wells. The suspension buffer is 466.7 mL/L Tris 1 M, HEPES 1.15 M.
 :label: tbl-colorimetric-ph-sensor-conditions
