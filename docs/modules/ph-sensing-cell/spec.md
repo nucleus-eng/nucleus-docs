@@ -157,7 +157,7 @@ The pH Sensing Cell is expected to keep its Cy5 at pH 7.6 and to lose it at pH 6
 (ph-sensing-cell-requirements)=
 # Requirements
 
-Requires pT7 transcription and translation (e.g. [Base Cytosol](../base-cytosol/spec.md)), supplied here by the Base Cytosol in the cell.
+Requires that outer solution match osmolarity with the inner solution of the cell.
 
 (ph-sensing-cell-implementations)=
 # Implementations

@@ -97,6 +97,8 @@ Requires a membrane-lytic activity to release CPRG (e.g. the [pH Sensing Cell](.
 
 Requires β-galactosidase in the outer solution to convert released CPRG (e.g. [Reporter: LacZ Enzyme](../reporter-lacz-enzyme/spec.md)).
 
+Requires that outer solution match osmolarity with the inner solution of the liposome.
+
 (substrate-cprg-luv-implementations)=
 # Implementations
 

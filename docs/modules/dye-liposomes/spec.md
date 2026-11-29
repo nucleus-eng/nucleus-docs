@@ -100,6 +100,11 @@ See [Base Membrane](../membrane-popc-chol/spec.md) for the full membrane spec.
 
 Liposomes are visible in the green channel (interior, HPTS, 480 nm ex / 520 nm em) and in the red channel (membrane, Liss-Rhodamine-PE, 540 nm ex / 580 nm em) under fluorescence microscopy.
 
+(dye-liposomes-requirements)=
+# Requirements
+
+Requires that outer solution match osmolarity with the inner solution of the liposome.
+
 (dye-liposomes-processes)=
 # Processes
 
