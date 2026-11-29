@@ -14,7 +14,7 @@ This page is a work in progress and not yet ready for use.
 (substrate-cprg-suv-overview)=
 # Overview
 
-Substrate SUV: CPRG encapsulates the chromogenic substrate chlorophenol red-β-D-galactopyranoside (CPRG) in small unilamellar vesicles (SUVs) with a POPC/cholesterol membrane. It is a substrate population of the [pH Cascade](../ph-cascade/spec.md). The SUVs are made by [Encapsulation: Freeze-Thaw](../../processes/encapsulate-freeze-thaw/main.md) with an extra extrusion through a 400 nm membrane. Intact SUVs keep CPRG inside. A lytic enzyme such as phospholipase A1 (PLA1) disrupts the membrane, and CPRG is released into the outer solution. There, [β-galactosidase](../reporter-lacz-enzyme/spec.md) converts the yellow CPRG into the purple chlorophenol red (CPR).
+Substrate SUV: CPRG encapsulates the chromogenic substrate chlorophenol red-β-D-galactopyranoside (CPRG) in small unilamellar vesicles (SUVs) with a POPC/cholesterol membrane. It is a substrate population of the [pH Cascade](../ph-cascade/spec.md). The SUVs are made by [Encapsulation: Freeze-Thaw](../../processes/encapsulate-freeze-thaw/main.md) with [an extra extrusion through a 400 nm membrane](#encapsulate-freeze-thaw-extrude-suv-only). Intact SUVs keep CPRG inside. A lytic enzyme such as phospholipase A1 (PLA1) disrupts the membrane, and CPRG is released into the outer solution. There, [β-galactosidase](../reporter-lacz-enzyme/spec.md) converts the yellow CPRG into the purple chlorophenol red (CPR).
 
 :::{attention}
 @Developer: The DevNote calls liposomes extruded through a 400 nm membrane SUVs. Confirm the size term, or give the measured size.
