@@ -152,6 +152,13 @@ Developed by Surendra Yadav (b.next).
 ::::{grid} 1 1 1 1
 :class: devnote-cards
 
+:::{card} Base Cell Validation
+:link: https://devnotes.nucleus.engineering/articles/dsce-20261013
+:footer: Base Cell Validation Participants · DevStudio 2026 Capstone
+
+![](https://pub.curvenote.com/01a20f8b-0667-7aca-a23d-f08cc8eb9cd0/public/fogplot-compare-0-c48db5b091f33f5e0d5e6b0906b2e50e.png)
+:::
+
 :::{card} DevCells: Kickoff Workshop
 :link: https://devnotes.nucleus.engineering/articles/019c3f08-25a7-752c-8821-cd4634bde800
 :footer: DevCells Kickoff Workshop · Developer Cells
