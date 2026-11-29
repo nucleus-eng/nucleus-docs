@@ -63,15 +63,7 @@ The signal that the Detector passes on is the released trigger strand. Protein e
 (detector-ph-cytosols)=
 ## Cytosols
 
-The toehold switch is expected to express the downstream gene only when the trigger strand is present. In Nucleus Cytosol at neutral pH, a linear toehold-pHtdGFP template at 2 nM expressed pHtdGFP gated by the presence of the trigger ssDNA, which was at 4.8 nM. GFP fluorescence was read in a plate reader over 6 h at 37 °C ([Toehold switch-enabled translation regulation verified in Nucleus Cytosol](https://devnotes.nucleus.engineering/articles/chicago-m1-5-2)).
-
-:::{warning} Not yet validated
-The test was preliminary and was done at neutral pH. Expression in response to acidic pH is not reported for the Detector alone in Nucleus Cytosol. It is reported for the [pH Sensing Cell](../ph-sensing-cell/spec.md).
-:::
-
-:::{attention}
-@Editor: No Process page documents the plate-reader GFP readout.
-:::
+The toehold switch is expected to express the downstream gene only when the trigger strand is released. In Nucleus Cytosol at neutral pH, a linear `pT7-toehold9-deGFP-linear` template (the DevNote calls it toehold-pHtdGFP) at 2 nM expressed [deGFP](../reporter-degfp/spec.md). GFP fluorescence was read in a plate reader over 6 h at 37 °C ([Toehold switch-enabled translation regulation verified in Nucleus Cytosol](https://devnotes.nucleus.engineering/articles/chicago-m1-5-2)).
 
 (detector-ph-requirements)=
 # Requirements
