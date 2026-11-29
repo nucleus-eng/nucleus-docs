@@ -193,6 +193,16 @@ The [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) is used in place of the
 | Tris 1 M, HEPES 1.15 M buffer stock | 2520 mOsm/kg | 1071 mOsm/kg | 425 |
 | Total volume (µL) | | | 1000 |
 :::
+
+:::{table} Membrane of Substrate SUV: CPRG. Volumes are for the lipid stocks that make 2 µmol of total lipid, the same film as Substrate LUV: CPRG.
+:label: comp-ph-cascade-suv-membrane
+
+| Component | Target (mmol/mol) | Molecular Weight (g/mol) | Stock concentration (mg/mL) | Volume to add (µL) |
+| --- | --- | --- | --- | --- |
+| POPC | 899.1 | 760.076 | 25 | 54.67 |
+| Cholesterol | 99.9 | 386.654 | 50 | 1.55 |
+| Liss-Rhod PE | 1 | 1301.71 | 1 | 2.60 |
+:::
 ::::
 
 ::::{tab-item} Outer Solution
