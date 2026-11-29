@@ -259,10 +259,6 @@ In a solution assay the 120 mL/L is 3 µL of cells (50 mL/L), 2.1 µL of substra
 | --- | --- | --- | --- |
 | β-galactosidase | 1000 U/mL | 3.6 U/mL | 1.2 U/mL |
 :::
-
-:::{attention}
-@Editor: The gel configuration adds low-gelling agarose to the outer solution (see [Embedding: Thermal Setting](../../processes/embed-thermal-setting/main.md)). No Module page for the gel is part of this set, so the gel has no tab here.
-:::
 ::::
 
 ::::{tab-item} Basic Buffer
@@ -298,12 +294,6 @@ The pH Cascade with Substrate SUV: CPRG in 3.5 mg/mL low-gelling agarose is expe
 # Requirements
 
 Requires a control that separates sensing-driven color from CPRG leakage. A control without pH Sensing Cells shows leakage that happens without PLA1 (see [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md)).
-
-Requires that gramicidin A is not added (see Expected Behavior).
-
-:::{attention}
-@Developer: State whether the outer solution osmolarity of 1170 mOsm/kg to 1180 mOsm/kg for the liposome suspension is a requirement, and give its tolerance.
-:::
 
 (ph-cascade-implementations)=
 # Implementations
