@@ -79,12 +79,12 @@ The Tris1M-HEPES1.15M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, about 2
 (substrate-cprg-suv-solution)=
 ## Solution
 
-Substrate SUV: CPRG is expected to stay yellow in solution when pH Sensing Cells are present at pH 7.6, 5.5 h after β-galactosidase is added. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
+In solution with pH Sensing Cells, 5.5 h after β-galactosidase is added, Substrate SUV: CPRG is expected to stay yellow at pH 7.6 and to turn pink at pH 6.3. A control without pH Sensing Cells is expected to stay yellow. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
 
 (substrate-cprg-suv-gels)=
 ## Gels
 
-Substrate SUV: CPRG is expected to stay yellow in 3.5 mg/mL low-gelling agarose when pH Sensing Cells are present at pH 7.6, 5.5 h after β-galactosidase is added. In 7 mg/mL low-gelling agarose, the color difference between the pH arms and the control was not visible by eye, and the yields of SUVs and cells were lower. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
+Substrate SUV: CPRG is expected to stay yellow in 3.5 mg/mL low-gelling agarose when pH Sensing Cells are present at pH 7.6, 5.5 h after β-galactosidase is added. Under the same conditions, it is expected to turn pink at pH 6.3, and a control without pH Sensing Cells is expected to stay yellow. In 7 mg/mL low-gelling agarose, the color difference between the pH arms and the control was not visible by eye, and the yields of SUVs and cells were lower. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
 
 (substrate-cprg-suv-requirements)=
 # Requirements

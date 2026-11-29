@@ -88,7 +88,7 @@ Substrate LUV: CPRG is expected to keep CPRG inside at neutral pH and release it
 (substrate-cprg-luv-gels)=
 ## Gels
 
-Substrate LUV: CPRG is expected to keep CPRG inside until a lytic enzyme such as PLA1 disrupts the membrane. In 7 mg/mL low-gelling agarose it does not: LUVs develop color without PLA1, which points to CPRG leakage. The control without pH Sensing Cells turned pink after β-galactosidase was added. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
+Substrate LUV: CPRG is expected to keep CPRG inside a gel until a lytic enzyme such as PLA1 disrupts the membrane. After β-galactosidase is added, the gel is expected to stay yellow while the LUVs are intact and to turn pink where lysis released CPRG. The reported run in 7 mg/mL low-gelling agarose did not show this. The LUVs developed color without PLA1, which points to CPRG leakage, and the control without pH Sensing Cells turned pink after β-galactosidase was added. [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) gave distinct on and off colors in 3.5 mg/mL agarose. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
 
 (substrate-cprg-luv-requirements)=
 # Requirements
