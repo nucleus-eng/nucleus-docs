@@ -582,7 +582,7 @@ properties:
       rule on `refines` above, which this description broke on the day it was
       written. At `docs/devcells-integration-pages` `1c889d3`, six of seven sourced
       classes named inputs and five ran a step; `gel` composed `outer-solution`
-      with `polymer` by mixing and `color-change` packed `enzyme` with `substrate`.
+      with `polymer` by mixing and `reporter-color-change` packed `enzyme` with `substrate`.
       That count was already stale on its own branch within the day and was never
       true of `staging/spec-yml-to-main`, which carries no class pages at all.
       Corrected 2026-09-21 with the `Abstract:` prefix, whose removal surfaced it.

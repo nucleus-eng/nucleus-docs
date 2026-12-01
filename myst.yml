@@ -65,7 +65,7 @@ project:
           hidden: true
         - file: ./docs/modules/ph-cascade/spec.md
           hidden: true
-        - file: ./docs/modules/color-change/spec.md
+        - file: ./docs/modules/reporter-color-change/spec.md
           hidden: true
         - file: ./docs/modules/gel-ulga/spec.md
           hidden: true

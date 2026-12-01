@@ -209,7 +209,7 @@ The starting volume of the SUV preparation was raised to increase the yield. Mor
 - [Substrate LUV: CPRG](../../modules/substrate-cprg-luv/spec.md)
 - [Substrate SUV: CPRG](../../modules/substrate-cprg-suv/spec.md)
 - [Reporter: LacZ Enzyme](../../modules/reporter-lacz-enzyme/spec.md)
-- [Color Change](../../modules/color-change/spec.md)
+- [Color Change](../../modules/reporter-color-change/spec.md)
 
 # Supported by
 

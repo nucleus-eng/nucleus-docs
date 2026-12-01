@@ -11,12 +11,12 @@ site:
 This page is a work in progress and not yet ready for use.
 :::
 
-(color-change-overview)=
+(reporter-color-change-overview)=
 # Overview
 
 Reporter: Color Change outputs a visible color change in response to a signal. As designed, Phospholipase A1 (PLA1) is expressed in the presence of a signal, which then lyses a membrane holding chlorophenol red-β-D-galactopyranoside (CPRG, yellow), which is then catalyzed by β-galactosidase (LacZ) and converted to chlorophenol red (CPR, purple). Where each component is localized (e.g., "one vessicle" has dye OR enzyme in the synthetic cell and the other component in outer solution, "two vessicle" has dye in one liposome and enzyme in another") depends on the implementation. See the [pH Cascade](../ph-cascade/spec.md), with PLA1 expressed in a [pH Sensing Cell](../ph-sensing-cell/spec.md), CPRG in separate liposomes, and the enzyme in the outer solution, for a concrete implementation.
 
-(color-change-reference-composition)=
+(reporter-color-change-reference-composition)=
 # Reference Composition
 
 :::::{tab-set}
@@ -57,7 +57,7 @@ flowchart TD
 ::::{tab-item} Membrane
 
 :::{table} The membrane that PLA1 lyses.
-:label: comp-color-change-membrane
+:label: comp-reporter-color-change-membrane
 
 | Membrane | Holds | Module |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ flowchart TD
 Constructs that express PLA1 under each signal gate. The gate is the regulatory DNA that the construct carries.
 
 :::{table} DNA constructs that express PLA1, by signal gate.
-:label: comp-color-change-dna
+:label: comp-reporter-color-change-dna
 
 | Name | Length | Gate | Format | File |
 | --- | --- | --- | --- | --- |
@@ -85,16 +85,16 @@ Constructs that express PLA1 under each signal gate. The gate is the regulatory 
 
 :::::
 
-(color-change-expected-behavior)=
+(reporter-color-change-expected-behavior)=
 # Expected Behavior
 
-(color-change-absorbance)=
+(reporter-color-change-absorbance)=
 ## Absorbance
 
 A plate reader follows the substrate and the product at separate wavelengths. CPRG absorbs near 415 nm. CPR absorbs near 570 nm. CPR is a pH indicator, so its absorbance at 570 nm depends on the pH of the sample.
 
 :::{table} Absorbance peaks and extinction coefficients of CPRG and CPR.
-:label: tbl-color-change-absorbance
+:label: tbl-reporter-color-change-absorbance
 
 | Compound | Color | Absorbance peak | Extinction coefficient | Source |
 | --- | --- | --- | --- | --- |
@@ -113,12 +113,12 @@ The DevNotes read CPR at 570 nm or 575 nm and CPRG at 412 nm.
 
 CPR absorbs more strongly than the o-nitrophenol that o-nitrophenyl-β-D-galactopyranoside (ONPG) releases. The extinction coefficient of CPR is 21-fold higher than that of o-nitrophenol. This makes CPRG about 10-fold more sensitive than ONPG as a β-galactosidase substrate ([Eustice et al., 1991](https://pubmed.ncbi.nlm.nih.gov/1809326/)).
 
-(color-change-cells)=
+(reporter-color-change-cells)=
 ## Cells
 
 In the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), color is expected to stay yellow when the gating signal is absent (pH 7.6) and to turn purple when it is present (pH 6.3), after β-galactosidase is added during [color development](../../processes/color-change-neutralization/main.md).
 
-(color-change-requirements)=
+(reporter-color-change-requirements)=
 # Requirements
 
 Requires pT7 transcription and translation to express PLA1 (e.g. [Base Cytosol](../base-cytosol/spec.md)).
@@ -127,12 +127,12 @@ Requires a signal that gates PLA1 expression (e.g. [Detector: pH-Sensing](../det
 
 Requires a membrane (e.g., [Base Membrane](../membrane-popc-chol/spec.md)) with low leakiness.
 
-(color-change-implementations)=
+(reporter-color-change-implementations)=
 # Implementations
 
 - [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md)
 
-(color-change-constituent-modules)=
+(reporter-color-change-constituent-modules)=
 # Constituent Modules
 
 - [Reporter: LacZ Enzyme](../reporter-lacz-enzyme/spec.md) — converts released CPRG from yellow to purple

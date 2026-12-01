@@ -34,7 +34,7 @@ Schematic representation of the pH Cascade. A pH Sensing Cell with its DNA sits 
 ```mermaid
 flowchart TD
     PH_SENSING_CELL["pH Sensing Cell"]
-    COLOR_CHANGE["Color Change"]
+    REPORTER_COLOR_CHANGE["Color Change"]
     OUTER_SOLUTION["Outer solution"]
     LGA_GEL["Low-gelling agarose"]
 
@@ -44,7 +44,7 @@ flowchart TD
     PH_CASCADE["pH Cascade"]
 
     PH_SENSING_CELL --> P1_ASSEMBLE_ASSAY_0
-    COLOR_CHANGE --> P1_ASSEMBLE_ASSAY_0
+    REPORTER_COLOR_CHANGE --> P1_ASSEMBLE_ASSAY_0
     OUTER_SOLUTION --> P1_ASSEMBLE_ASSAY_0
     P1_ASSEMBLE_ASSAY_0 --> PH_CASCADE_SOLUTION_ASSAY
 
@@ -56,12 +56,12 @@ flowchart TD
     classDef leaf     fill:#e5e7eb,stroke:#6b7280,color:#111827;
     classDef composed fill:#6b7280,stroke:#374151,color:#ffffff;
     classDef process  fill:#ffffff,stroke:#374151,color:#111827;
-    class PH_SENSING_CELL,COLOR_CHANGE,OUTER_SOLUTION,LGA_GEL leaf;
+    class PH_SENSING_CELL,REPORTER_COLOR_CHANGE,OUTER_SOLUTION,LGA_GEL leaf;
     class PH_CASCADE_SOLUTION_ASSAY,PH_CASCADE composed;
     class P1_ASSEMBLE_ASSAY_0,P2_EMBED_IN_GEL_0 process;
 
     click PH_SENSING_CELL "/docs/modules/ph-sensing-cell/spec"
-    click COLOR_CHANGE "/docs/modules/color-change/spec"
+    click REPORTER_COLOR_CHANGE "/docs/modules/reporter-color-change/spec"
     click P2_EMBED_IN_GEL_0 "/docs/processes/embed-thermal-setting/main"
     click PH_CASCADE "./spec"
 ```
@@ -337,7 +337,7 @@ Requires a control that separates sensing-driven color from CPRG leakage. A cont
 # Constituent Modules
 
 - [pH Sensing Cell](../ph-sensing-cell/spec.md) — population that expresses PLA1 at acidic pH
-- [Color Change](../color-change/spec.md) — lyses the substrate liposomes when PLA1 is present and reports the released CPRG as a color, through [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) or [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) and [Reporter: LacZ Enzyme](../reporter-lacz-enzyme/spec.md)
+- [Color Change](../reporter-color-change/spec.md) — lyses the substrate liposomes when PLA1 is present and reports the released CPRG as a color, through [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) or [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) and [Reporter: LacZ Enzyme](../reporter-lacz-enzyme/spec.md)
 
 # Supported by
 

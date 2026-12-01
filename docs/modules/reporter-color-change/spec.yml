@@ -2,7 +2,7 @@
 # `type:` names the module's own type in the published type order.
 # Operators: mixing = one compartment; packing = each keeps its own.
 
-module: color-change
+module: reporter-color-change
 title: "Color Change"
 type: ColorReporter
 

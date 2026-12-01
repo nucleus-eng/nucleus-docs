@@ -10,9 +10,9 @@ inputs:
   ph-sensing-cell:
     title: "pH Sensing Cell"
     page: ../ph-sensing-cell/spec.md
-  color-change:
+  reporter-color-change:
     title: "Color Change"
-    page: ../color-change/spec.md
+    page: ../reporter-color-change/spec.md
   outer-solution:
     title: "Outer solution"
     page: null
@@ -27,7 +27,7 @@ process_steps:
       title: "Assemble the assay"
       page: null
     operator: packing
-    operands: [ph-sensing-cell, color-change, outer-solution]
+    operands: [ph-sensing-cell, reporter-color-change, outer-solution]
     produces:
       id: ph-cascade-solution-assay
       title: "pH Cascade, solution assay"

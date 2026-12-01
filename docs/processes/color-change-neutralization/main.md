@@ -11,7 +11,7 @@ This page is a work in progress and not yet ready for use.
 (color-change-neutralization-overview)=
 # Overview
 
-Color Change: Neutralization develops the color of the [Color Change Module](../../modules/color-change/spec.md) when the reaction conditions are acidic by neutralizing the outer solution with a basic buffer and adding the enzyme ([β-galactosidase](../../modules/reporter-lacz-enzyme/spec.md)). This enzyme converts yellow CPRG into purple chlorophenol red (CPR), but requires neutral or basic conditions. The enzyme is added as a 3× solution in basic buffer (pH 9.9), to a final concentration of 1.2 U/mL. The sample is then incubated at 37 °C. The color is read by eye and recorded by photograph. A plate reader can measure the absorbance instead.
+Color Change: Neutralization develops the color of the [Color Change Module](../../modules/reporter-color-change/spec.md) when the reaction conditions are acidic by neutralizing the outer solution with a basic buffer and adding the enzyme ([β-galactosidase](../../modules/reporter-lacz-enzyme/spec.md)). This enzyme converts yellow CPRG into purple chlorophenol red (CPR), but requires neutral or basic conditions. The enzyme is added as a 3× solution in basic buffer (pH 9.9), to a final concentration of 1.2 U/mL. The sample is then incubated at 37 °C. The color is read by eye and recorded by photograph. A plate reader can measure the absorbance instead.
 
 (color-change-neutralization-materials-and-equipment)=
 # Materials and Equipment
@@ -51,7 +51,7 @@ The β-galactosidase stock is 1000 U/mL. The sample is a 60 µL gel or a 60 µL 
 
 - [ ] **Add 30 µL of the 3× Enzyme Solution to 60 µL of gel or solution.** The total volume is 90 µL (1.2 U/mL β-galactosidase final).
 - [ ] **Incubate at 37 °C for between 2 h and 6 h.** The reported runs read the color after 2 h (at 2 U/mL) and after 5.5 h (at 1.2 U/mL).
-- [ ] **Read the color by eye and photograph the wells.** CPRG is yellow, and CPR is purple. To measure absorbance instead, use the wavelengths in the [Absorbance](../../modules/color-change/spec.md#color-change-absorbance) section of the Color Change Module.
+- [ ] **Read the color by eye and photograph the wells.** CPRG is yellow, and CPR is purple. To measure absorbance instead, use the wavelengths in the [Absorbance](../../modules/reporter-color-change/spec.md#reporter-color-change-absorbance) section of the Color Change Module.
 
 # Supported by
 

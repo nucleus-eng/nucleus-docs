@@ -14,7 +14,7 @@ This page is a work in progress and not yet ready for use.
 (substrate-cprg-luv-overview)=
 # Overview
 
-`Substrate LUV: CPRG` is part of the [Color Reporter Module](../color-change/spec.md) and encapsulates the chromogenic substrate chlorophenol red-β-D-galactopyranoside (CPRG) in large unilamellar vesicles (LUVs) in a POPC/cholesterol membrane. Intact LUVs keep CPRG inside. Lysis (such as from [phospholipase A1](../lysis-pla1/spec.md)) disrupts the membrane and releases CPRG into the outer solution where it is converted by [β-galactosidase](../reporter-lacz-enzyme/spec.md) to the yellow CPRG into the purple chlorophenol red (CPR). The LUVs are made by [Encapsulation: Freeze-Thaw](../../processes/encapsulate-freeze-thaw/main.md). [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) is an alternative that is additionally passed through a 400 nm filter, resulting in smaller liposomes.
+`Substrate LUV: CPRG` is part of the [Color Reporter Module](../reporter-color-change/spec.md) and encapsulates the chromogenic substrate chlorophenol red-β-D-galactopyranoside (CPRG) in large unilamellar vesicles (LUVs) in a POPC/cholesterol membrane. Intact LUVs keep CPRG inside. Lysis (such as from [phospholipase A1](../lysis-pla1/spec.md)) disrupts the membrane and releases CPRG into the outer solution where it is converted by [β-galactosidase](../reporter-lacz-enzyme/spec.md) to the yellow CPRG into the purple chlorophenol red (CPR). The LUVs are made by [Encapsulation: Freeze-Thaw](../../processes/encapsulate-freeze-thaw/main.md). [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) is an alternative that is additionally passed through a 400 nm filter, resulting in smaller liposomes.
 
 (substrate-cprg-luv-reference-composition)=
 # Reference Composition
