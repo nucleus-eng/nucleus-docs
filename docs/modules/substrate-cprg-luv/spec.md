@@ -14,11 +14,7 @@ This page is a work in progress and not yet ready for use.
 (substrate-cprg-luv-overview)=
 # Overview
 
-`Substrate LUV: CPRG` encapsulates the chromogenic substrate chlorophenol red-β-D-galactopyranoside (CPRG) in large unilamellar vesicles (LUVs) with a POPC/cholesterol membrane. It is a substrate population of the [pH Cascade](../ph-cascade/spec.md). Intact LUVs keep CPRG inside. A lytic enzyme such as phospholipase A1 (PLA1) disrupts the membrane, and CPRG is released into the outer solution. There, [β-galactosidase](../reporter-lacz-enzyme/spec.md) converts the yellow CPRG into the purple chlorophenol red (CPR). The LUVs are made by [Encapsulation: Freeze-Thaw](../../processes/encapsulate-freeze-thaw/main.md) without extrusion. [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) is the extruded alternative.
-
-:::{attention}
-@Developer: Give the measured size and the lamellarity of the LUVs, which are made without extrusion.
-:::
+`Substrate LUV: CPRG` is part of the [Color Reporter Module](../color-change/spec.md) and encapsulates the chromogenic substrate chlorophenol red-β-D-galactopyranoside (CPRG) in large unilamellar vesicles (LUVs) in a POPC/cholesterol membrane. Intact LUVs keep CPRG inside. Lysis (such as from [phospholipase A1](../lysis-pla1/spec.md)) disrupts the membrane and releases CPRG into the outer solution where it is converted by [β-galactosidase](../reporter-lacz-enzyme/spec.md) to the yellow CPRG into the purple chlorophenol red (CPR). The LUVs are made by [Encapsulation: Freeze-Thaw](../../processes/encapsulate-freeze-thaw/main.md). [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) is an alternative that is additionally passed through a 400 nm filter, resulting in smaller liposomes.
 
 (substrate-cprg-luv-reference-composition)=
 # Reference Composition
@@ -34,15 +30,11 @@ This page is a work in progress and not yet ready for use.
 | --- | --- | --- | --- |
 | CPRG | 30 mg/mL | 14.25 mg/mL | 237.5 |
 | Optiprep | 1000 mL/L | 100 mL/L | 50 |
-| Tris1M-HEPES1.15M buffer stock | 2520 mOsm/kg | 1071 mOsm/kg | 212.5 |
+| Tris 1 M, HEPES, 1.15 M buffer stock | 2520 mOsm/kg | 1071 mOsm/kg | 212.5 |
 | Total volume (µL) | | | 500 |
 :::
 
-The Tris1M-HEPES1.15M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, about 2520 mOsm/kg, measured. The 1071 mOsm/kg is the contribution of the buffer stock to the inner solution.
-
-:::{attention}
-@Developer: The storage of CPRG is given as 20 mg/mL in water, and this table uses a 30 mg/mL stock. Confirm the stock concentration.
-:::
+The Tris 1 M, HEPES, 1.15 M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, about 2520 mOsm/kg, measured. The 1071 mOsm/kg is the contribution of the buffer stock to the inner solution.
 ::::
 
 ::::{tab-item} Membrane
@@ -60,19 +52,15 @@ The Tris1M-HEPES1.15M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, about 2
 
 ::::{tab-item} Outer Solution
 
-:::{table} Suspension buffer, the outer solution after preparation. Its pH is 8, and its osmolarity is 1170 mOsm/kg to 1180 mOsm/kg.
+:::{table} Outer solution (pH about 8, its osmolarity between 1170 mOsm/kg and 1180 mOsm/kg).
 :label: comp-substrate-cprg-luv-outer-solution
 
 | Component | Concentration |
 | --- | --- |
-| Tris1M-HEPES1.15M buffer stock | 466.7 mL/L |
+| Tris 1 M, HEPES, 1.15 M buffer stock | 466.7 mL/L |
 :::
 
-The Tris1M-HEPES1.15M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, about 2520 mOsm/kg, measured.
-
-:::{attention}
-@Developer: Confirm that this is the outer solution used in the wash steps, and give the diluent of the 466.7 mL/L.
-:::
+The Tris 1 M, HEPES, 1.15 M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, about 2520 mOsm/kg, measured.
 ::::
 
 :::::
@@ -83,12 +71,12 @@ The Tris1M-HEPES1.15M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, about 2
 (substrate-cprg-luv-solution)=
 ## Solution
 
-Substrate LUV: CPRG is expected to keep CPRG inside at neutral pH and release it when a lytic enzyme such as PLA1 disrupts the membrane. In solution, pH Sensing Cells with Substrate LUV: CPRG gave a visible color change at pH 6.3 and stayed yellow at pH 7.6. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
+Substrate LUV: CPRG is expected to hold CPRG until lysed, e.g., when expressing a lytic enzyme such as [PLA1](../lysis-pla1/spec.md). In solution, pH Sensing Cells with Substrate LUV: CPRG gave a visible color change at pH 6.3 and stayed yellow at pH 7.6. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
 
 (substrate-cprg-luv-gels)=
 ## Gels
 
-Substrate LUV: CPRG is expected to keep CPRG inside a gel until a lytic enzyme such as PLA1 disrupts the membrane. After β-galactosidase is added, the gel is expected to stay yellow while the LUVs are intact and to turn pink where lysis released CPRG. The reported run in 7 mg/mL low-gelling agarose did not show this. The LUVs developed color without PLA1, which points to CPRG leakage, and the control without pH Sensing Cells turned pink after β-galactosidase was added. [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) gave distinct on and off colors in 3.5 mg/mL agarose. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
+Substrate LUV: CPRG is expected to hold CPRG inside a gel until a lytic enzyme such as PLA1 disrupts the membrane. After β-galactosidase is added, the gel is expected to stay yellow while the LUVs are intact and to turn pink where lysis released CPRG. In 7 mg/mL low-gelling agarose, LUVs leak and result in color development without PLA1. The control without pH Sensing Cells turned pink after β-galactosidase was added. At 3.5 mg/mL agarose, SUVs do give visibly distinct ON and OFF states. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
 
 (substrate-cprg-luv-requirements)=
 # Requirements
@@ -108,7 +96,6 @@ Requires that outer solution match osmolarity with the inner solution of the lip
 # Processes
 
 - [Encapsulation: Freeze-Thaw](../../processes/encapsulate-freeze-thaw/main.md) makes the LUVs, with the lipid film hydrated in 0.5 mL (4 mM total lipid).
-- [Embedding: Thermal Setting](../../processes/embed-thermal-setting/main.md) places them in a gel.
 - [Color Change: Neutralization](../../processes/color-change-neutralization/main.md) develops the color of released CPRG in the pH Cascade.
 
 (substrate-cprg-luv-materials)=

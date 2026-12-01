@@ -14,9 +14,7 @@ This page is a work in progress and not yet ready for use.
 (detector-ph-overview)=
 # Overview
 
-The pH-Sensing Detector turns acidic pH into expression of a downstream gene. Its design target is a drop in pH to about 6.5 ([Module Development Plan: DevCell-based pH sensor](https://devnotes.nucleus.engineering/articles/chicago-m1-5-1)). Two oligonucleotides do the sensing. The pH-responsive ssDNA is a triplex-forming strand: it releases the trigger ssDNA on acidification, and the annealing length between the two strands sets the pH at which the trigger is released ([Hwang et al., 2025](https://doi.org/10.1101/2025.11.16.688650)). At neutral pH the pH-responsive strand holds the trigger ([Module Development Plan: DevCell-based pH sensor](https://devnotes.nucleus.engineering/articles/chicago-m1-5-1)). A toehold switch RNA blocks translation of the downstream gene until the free trigger strand binds its toehold ([Module Development Plan: DevCell-based pH sensor](https://devnotes.nucleus.engineering/articles/chicago-m1-5-1)). A linear DNA template carries the toehold switch and the gene. In the documented instance the gene is phospholipase A1 (PLA1), on the same molecule as the toehold switch. The Detector is a constituent of the [pH Sensing Cell](../ph-sensing-cell/spec.md).
-
-The signal that the Detector passes on is the released trigger strand. Protein expression downstream of the toehold switch is the output.
+The pH-Sensing Detector detects acidic pH (about pH 6.5) and expresses a downstream target gene in response. Two oligonucleotides in a duplex act as the sensor: (1) the pH-responsive ssDNA, a triplex-forming strand that releases (2) a trigger ssDNA upon acidification. These strands modulate the repression of the downstream gene by a toehold switch sequence. The length of complimentary sequence between the pH-responsive strand and the trigger strand sets the pH at which the trigger is released ([Hwang et al., 2025](https://doi.org/10.1101/2025.11.16.688650)). The trigger can then bind the toehold switch, activating translation of the target gene.
 
 (detector-ph-reference-composition)=
 # Reference Composition
@@ -40,7 +38,7 @@ The signal that the Detector passes on is the released trigger strand. Protein e
 
 ::::{tab-item} Cytosol
 
-:::{table} Components of the pH-Sensing Detector in a cell-free reaction, at the design concentrations of the [Module Development Plan: DevCell-based pH sensor](https://devnotes.nucleus.engineering/articles/chicago-m1-5-1). The pH-responsive strand and the trigger strand are annealed at 3:1 by mole before they are added.
+:::{table} Components of the pH-Sensing Detector in a cell-free reaction. The pH-responsive strand and the trigger strand are annealed at 3:1 molar ratio before they are added.
 :label: comp-detector-ph-cytosol
 
 | Component | Design concentration |
@@ -50,9 +48,6 @@ The signal that the Detector passes on is the released trigger strand. Protein e
 | Toehold-switch DNA template | 2 nM |
 :::
 
-:::{attention}
-@Developer: The design concentration of the trigger strand is 4.8 µM, and the toehold test below used 4.8 nM, a thousandth of it. Confirm the unit of each.
-:::
 ::::
 
 :::::

@@ -14,9 +14,9 @@ This page is a work in progress and not yet ready for use.
 (ph-sensing-cell-overview)=
 # Overview
 
-The pH Sensing Cell is a synthetic cell that expresses phospholipase A1 (PLA1) when its outer solution is acidic, at about pH 6.0 to 6.5. The [pH-Sensing Detector](../detector-ph/spec.md) gates the expression: acidification releases a trigger strand, and the free trigger strand opens the toehold switch in front of the PLA1 gene. PLA1 disrupts phospholipid membranes: the membrane of the cell that expresses it, and the membranes of neighboring liposomes, which then release their contents. Cy5 in the inner solution marks the cell. A cell with an intact membrane is bright in the Cy5 channel.
+The pH Sensing Cell is a synthetic cell that expresses phospholipase A1 (PLA1) when its outer solution is acidic (about pH 6.0 to 6.5). The [pH-Sensing Detector](../detector-ph/spec.md) gates PLA1 expression: acidic conditions releases a trigger strand, which then opens the toehold switch that regulate the PLA1 gene. PLA1 then lyses the phospholipid membranes of the expressing cell and its neighbors, releasing their contents. 
 
-The cell is [Base Cytosol](../base-cytosol/spec.md) with the pH-Sensing Detector added, encapsulated in a POPC/cholesterol membrane by [Protocol: Inverted Emulsion](../../processes/assemble-base-cell/protocol-guv.md). The membrane has its own ratio of lipids, given in the Membrane tab, and it differs from the ratio of the [Base Membrane: POPC/Chol](../membrane-popc-chol/spec.md).
+The inner solution of the cell is [Base Cytosol](../base-cytosol/spec.md) with the pH-Sensing Detector added, encapsulated in a POPC:cholesterol 9:1 membrane by [emulsion phase transfer](../../processes/assemble-base-cell/protocol-guv.md). 
 
 (ph-sensing-cell-reference-composition)=
 # Reference Composition
@@ -102,10 +102,6 @@ The inner solution is [Base Cytosol](/docs/modules/base-cytosol/spec.md) at reac
 :::
 
 The duplex is annealed in IDT duplex buffer by [Anneal pH Trigger Duplex](../../processes/anneal-ph-trigger-duplex/main.md).
-
-:::{attention}
-@Developer: 3.7 µL of the 25 µM duplex in 20 µL gives 4.625 µM of the trigger strand, and the design concentration is 4.8 µM, which needs 3.84 µL. Is 3.7 µL a rounding?
-:::
 ::::
 
 ::::{tab-item} Membrane
@@ -146,13 +142,7 @@ The Tris1M-HEPES1.15M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, about 2
 (ph-sensing-cell-cells)=
 ## Cells
 
-The pH Sensing Cell is expected to keep its Cy5 at pH 7.6 and to lose it at pH 6.3. In solution after 13 h at 37 °C, cells at pH 7.6 kept Cy5, and cells at pH 6.3 lost it, which is consistent with PLA1 expression disrupting the membrane. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by fluorescence microscopy in the Rhodamine and Alexa Fluor 647 channels.
-
-:::{attention}
-@Editor: No Process page documents the fluorescence readout.
-
-@Developer: Name the microscope, and give the objective, exposure, gain and laser power of the fluorescence readout. Give the control that shows the loss of Cy5 at pH 6.3 comes from PLA1 expression and not from acid alone, and say what the Rhodamine channel shows in well D5, which holds cells and no liposomes: intact vesicles that lost Cy5, or no vesicles.
-:::
+The pH Sensing Cell is expected to maintain membrane integrity (as measured by Cy5 fluorescence) at pH 7.6 and to lyse at pH 6.3. In solution after 13 h at 37 °C, cells at pH 7.6 showed Cy5 and cells at pH 6.3 did not, which is consistent with PLA1 expression disrupting the membrane. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by fluorescence microscopy.
 
 (ph-sensing-cell-requirements)=
 # Requirements
@@ -189,10 +179,6 @@ Requires that outer solution match osmolarity with the inner solution of the cel
 | Cholesterol | Lipid | Cholesterol (plant) | Avanti Research | A80100 | $261.00 | -20 °C | [link](https://www.avantiresearch.com/en-gb/products/product/700100-cholesterol-plant) |
 | Liss-Rhod PE | Lipid | 18:0 Liss Rhod PE 1 mg/mL | Avanti Lipids | A81179 | $273.47 | -20 °C | [link](https://www.avantiresearch.com/en-gb/products/product/810179-180-liss-rhod-pe) |
 | Mineral oil, light | Chemical | Mineral oil, BioReagent, for molecular biology, light oil | Millipore Sigma | M5904-500ML | $78.70 | RT | [link](https://www.sigmaaldrich.com/US/en/product/sigma/m5904) |
-:::
-
-:::{attention}
-@Developer: Give the manufacturer and part number of Tris base.
 :::
 
 (ph-sensing-cell-constituent-modules)=
