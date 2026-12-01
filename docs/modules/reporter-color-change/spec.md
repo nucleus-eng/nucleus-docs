@@ -14,7 +14,7 @@ This page is a work in progress and not yet ready for use.
 (reporter-color-change-overview)=
 # Overview
 
-Reporter: Color Change outputs a visible color change in response to a signal. As designed, Phospholipase A1 (PLA1) is expressed in the presence of a signal, which then lyses a membrane holding chlorophenol red-β-D-galactopyranoside (CPRG, yellow), which is then catalyzed by β-galactosidase (LacZ) and converted to chlorophenol red (CPR, purple). Where each component is localized (e.g., "one vessicle" has dye OR enzyme in the synthetic cell and the other component in outer solution, "two vessicle" has dye in one liposome and enzyme in another") depends on the implementation. See the [pH Cascade](../ph-cascade/spec.md), with PLA1 expressed in a [pH Sensing Cell](../ph-sensing-cell/spec.md), CPRG in separate liposomes, and the enzyme in the outer solution, for a concrete implementation.
+Reporter: Color Change outputs a visible color change in response to a signal. As designed, Phospholipase A1 (PLA1) is expressed in the presence of that signal. PLA1 then lyses a membrane holding chlorophenol red-β-D-galactopyranoside (CPRG, yellow), which is then catalyzed by β-galactosidase (LacZ) and converted to chlorophenol red (CPR, purple). This module can be implemented with multiple designs, as long as CPRG and β-galactosidase are initially in separate compartments (e.g., "one vessicle" has dye OR enzyme in the synthetic cell and the other component in outer solution, "two vessicle" has dye in one liposome and enzyme in another") and that lysing the membranes in the composite system bring CPRG and β-galactosidase together. See the [pH Cascade](../ph-cascade/spec.md), with PLA1 expressed in a [pH Sensing Cell](../ph-sensing-cell/spec.md), CPRG in separate liposomes, and the enzyme in the outer solution, for a concrete implementation.
 
 (reporter-color-change-reference-composition)=
 # Reference Composition
@@ -26,12 +26,13 @@ Reporter: Color Change outputs a visible color change in response to a signal. A
 
 ```mermaid
 flowchart TD
-    GATED_PLA1_DNA["PLA1 template"]
+    GATED_PLA1_DNA["PLA1 template"] @Claude: this should link to the PLA1 lysis module page
     SUBSTRATE_CPRG["Substrate: CPRG"]
-    MEMBRANE["Base Membrane: POPC/Chol"]
+    MEMBRANE["Base Membrane: POPC/Chol"] 
+    @Claude: Base Cytosol is not listed here as a dependency. Should it be?
     REPORTER_LACZ_ENZYME["Reporter: LacZ Enzyme"]
 
-    P1_REPORT_COLOR_0(["Colorimetric Readout (mixing) — no page"])
+    P1_REPORT_COLOR_0(["Colorimetric Readout (mixing) — no page"]) @Claude: page now exists. See color development (neutralization)
     COLOR["Color: CPR"]
 
     REPORTER_LACZ_ENZYME --> P1_REPORT_COLOR_0
@@ -54,16 +55,6 @@ flowchart TD
 
 ::::
 <!-- /gen:composition-diagram -->
-::::{tab-item} Membrane
-
-:::{table} The membrane that PLA1 lyses.
-:label: comp-reporter-color-change-membrane
-
-| Membrane | Holds | Module |
-| --- | --- | --- |
-| POPC/cholesterol bilayer | CPRG, until PLA1 lyses it | [Base Membrane: POPC/Chol](../membrane-popc-chol/spec.md) |
-:::
-::::
 
 ::::{tab-item} DNA
 
@@ -83,6 +74,17 @@ Constructs that express PLA1 under each signal gate. The gate is the regulatory 
 
 ::::
 
+
+::::{tab-item} Membrane
+
+:::{table} The membrane that PLA1 lyses.
+:label: comp-reporter-color-change-membrane
+
+| Membrane | Holds | Module |
+| --- | --- | --- |
+| POPC/cholesterol bilayer | CPRG, until PLA1 lyses it | [Base Membrane: POPC/Chol](../membrane-popc-chol/spec.md) |
+:::
+::::
 :::::
 
 (reporter-color-change-expected-behavior)=
@@ -91,7 +93,7 @@ Constructs that express PLA1 under each signal gate. The gate is the regulatory 
 (reporter-color-change-absorbance)=
 ## Absorbance
 
-A plate reader follows the substrate and the product at separate wavelengths. CPRG absorbs near 415 nm. CPR absorbs near 570 nm. CPR is a pH indicator, so its absorbance at 570 nm depends on the pH of the sample.
+CPRG (415 nm) and CPR (570 nm) can be measured at different wavelengths by UV-Vis Spectrophotometry. The ratio of absorbance of a sample at those two wavelengths can be used to estimate the raio of the two species. Use a standard curve to absolutely quantify their concentrations. CPR is a pH indicator, so its absorbance at 570 nm depends on the pH of the sample. 
 
 :::{table} Absorbance peaks and extinction coefficients of CPRG and CPR.
 :label: tbl-reporter-color-change-absorbance
@@ -102,16 +104,7 @@ A plate reader follows the substrate and the product at separate wavelengths. CP
 | CPR, basic form | Purple | 572 nm | ≥45 000 M⁻¹ cm⁻¹ at 573 nm to 579 nm in 0.1 M NaOH | [Sigma-Aldrich, product 199524](https://www.sigmaaldrich.com/US/en/product/aldrich/199524) |
 :::
 
-:::{attention}
-@Developer: Confirm the CPR extinction coefficient against the vendor datasheet. The table gives the lower bound that the vendor lists for 0.1 M NaOH, and no source here measures it at the pH of the assay.
-:::
-
-The DevNotes read CPR at 570 nm or 575 nm and CPRG at 412 nm.
-
-- Kinetic reads at 575 nm follow CPRG conversion over hours in [Co-Encapsulated Cell-Free PLA1 Expression in beta-Galactosidase GUVs](https://devnotes.nucleus.engineering/articles/01a12e24-46dc-761d-b020-f1f77cce78ba), [Triggered Lysis of beta-Galactosidase-Loaded GUVs by Cell-Free Expressed Phospholipase A1](https://devnotes.nucleus.engineering/articles/01a12d42-ca2e-70e7-b78b-66fcf11c400a) and [TetO-Regulated PLA1 Sensor in Vesicles: aTc Titration and Spatial Patterning](https://devnotes.nucleus.engineering/articles/01a1304b-1c56-7352-a082-ba84a2684f82). The TetO-Regulated PLA1 DevNote used a SpectraMax iD3.
-- The end-point ratio A570/A412 (CPR over CPRG) compares conversion between formats in [Understanding Liposome Behaviour in Hydrogel Matrices](https://devnotes.nucleus.engineering/articles/01a10dfe-c1df-7c2d-ba5a-035280a349f7). A Synergy 2 made the reads. A higher ratio means that more CPRG met β-galactosidase and converted, so the ratio reports leakage from CPRG-loaded LUVs.
-
-CPR absorbs more strongly than the o-nitrophenol that o-nitrophenyl-β-D-galactopyranoside (ONPG) releases. The extinction coefficient of CPR is 21-fold higher than that of o-nitrophenol. This makes CPRG about 10-fold more sensitive than ONPG as a β-galactosidase substrate ([Eustice et al., 1991](https://pubmed.ncbi.nlm.nih.gov/1809326/)).
+Kinetic reads at 575 nm follow CPRG conversion over hours in [Co-Encapsulated Cell-Free PLA1 Expression in beta-Galactosidase GUVs](https://devnotes.nucleus.engineering/articles/01a12e24-46dc-761d-b020-f1f77cce78ba), [Triggered Lysis of beta-Galactosidase-Loaded GUVs by Cell-Free Expressed Phospholipase A1](https://devnotes.nucleus.engineering/articles/01a12d42-ca2e-70e7-b78b-66fcf11c400a) and [TetO-Regulated PLA1 Sensor in Vesicles: aTc Titration and Spatial Patterning](https://devnotes.nucleus.engineering/articles/01a1304b-1c56-7352-a082-ba84a2684f82).
 
 (reporter-color-change-cells)=
 ## Cells
@@ -126,6 +119,8 @@ Requires pT7 transcription and translation to express PLA1 (e.g. [Base Cytosol](
 Requires a signal that gates PLA1 expression (e.g. [Detector: pH-Sensing](../detector-ph/spec.md)) with a low noise floor. 
 
 Requires a membrane (e.g., [Base Membrane](../membrane-popc-chol/spec.md)) with low leakiness.
+
+Requires neutral or basic pH for color to develop (see [Color Change: Neutralization](../../processes/color-change-neutralization/main.md)).
 
 (reporter-color-change-implementations)=
 # Implementations

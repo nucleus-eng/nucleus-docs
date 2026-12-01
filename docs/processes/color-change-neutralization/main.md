@@ -27,10 +27,6 @@ Color Change: Neutralization develops the color of the [Color Change Module](../
 | Hydrochloric acid | Chemical | Hydrochloric acid, ACS reagent, 37% | Millipore Sigma | 320331-500ML | $106.00 | 4 °C to 30 °C | [link](https://www.sigmaaldrich.com/US/en/product/sigald/320331) |
 :::
 
-:::{attention}
-@Developer: Give the manufacturer and part number of Tris base.
-:::
-
 The β-galactosidase stock is 1000 U/mL. The sample is a 60 µL gel or a 60 µL solution.
 
 (color-change-neutralization-protocol)=
