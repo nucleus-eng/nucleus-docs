@@ -11,14 +11,27 @@ This page is a work in progress and not yet ready for use.
 (color-change-neutralization-overview)=
 # Overview
 
-Color Change: Neutralization develops the color of the [Color Change Module](../../modules/color-change/spec.md) when the reaction conditions are acidic by neutralizing the outer solution with a basic buffer and adding the enzyme ([β-galactosidase](../../modules/reporter-lacz-enzyme/spec.md)). This enzyme converts yellow CPRG into purple chlorophenol red (CPR), but requires neutral or basic conditions. The enzyme is added as a 3× solution in basic buffer (pH 9.9), to a final concentration of 1.2 U/mL. The sample is then incubated at 37 °C. The color is read by eye and recorded by photograph (@Claude: what are the absorbance wavelengths used for CPR / CPRG measurement? these are numbers that should go in the Color Change Module page).
+Color Change: Neutralization develops the color of the [Color Change Module](../../modules/color-change/spec.md) when the reaction conditions are acidic by neutralizing the outer solution with a basic buffer and adding the enzyme ([β-galactosidase](../../modules/reporter-lacz-enzyme/spec.md)). This enzyme converts yellow CPRG into purple chlorophenol red (CPR), but requires neutral or basic conditions. The enzyme is added as a 3× solution in basic buffer (pH 9.9), to a final concentration of 1.2 U/mL. The sample is then incubated at 37 °C. The color is read by eye and recorded by photograph. A plate reader can measure the absorbance instead.
 
 (color-change-neutralization-materials-and-equipment)=
 # Materials and Equipment
 
-@Claude: turn this into an actual table, following the format of other process pages 
+:::{table} Bill of Materials
+:label: bom-color-change-neutralization
+:align: center
 
-β-galactosidase at 1000 U/mL, 1 M Tris base, and 37 % HCl are required. The sample is a 60 µL gel or a 60 µL solution. The β-galactosidase is from *Escherichia coli* (Sigma-Aldrich G5635, Grade VIII, lyophilized powder, ≥500 units/mg protein).
+| Name | Category | Product | Manufacturer | Part # | Price | Storage | Link |
+| ---- | -------- | ------- | ------------ | ------ | ----- | ------- | ---- |
+| β-galactosidase | Reagent | β-Galactosidase from Escherichia coli, Grade VIII, lyophilized powder, ≥500 units/mg protein | Sigma-Aldrich | G5635 | | −20 °C | [link](https://www.sigmaaldrich.com/US/en/product/sigma/g5635) |
+| Tris base | Chemical | Tris base, 1 M | | | | | |
+| Hydrochloric acid | Chemical | Hydrochloric acid, ACS reagent, 37% | Millipore Sigma | 320331-500ML | $106.00 | 4 °C to 30 °C | [link](https://www.sigmaaldrich.com/US/en/product/sigald/320331) |
+:::
+
+:::{attention}
+@Developer: Give the manufacturer and part number of Tris base.
+:::
+
+The β-galactosidase stock is 1000 U/mL. The sample is a 60 µL gel or a 60 µL solution.
 
 (color-change-neutralization-protocol)=
 # Protocol
@@ -38,7 +51,7 @@ Color Change: Neutralization develops the color of the [Color Change Module](../
 
 - [ ] **Add 30 µL of the 3× Enzyme Solution to 60 µL of gel or solution.** The total volume is 90 µL (1.2 U/mL β-galactosidase final).
 - [ ] **Incubate at 37 °C for between 2 h and 6 h.** The reported runs read the color after 2 h (at 2 U/mL) and after 5.5 h (at 1.2 U/mL).
-- [ ] **Read the color by eye and photograph the wells.** CPRG is yellow, and CPR is purple. You may also measure absorbance (see @Claude link to absorbance wavelengths table)
+- [ ] **Read the color by eye and photograph the wells.** CPRG is yellow, and CPR is purple. To measure absorbance instead, use the wavelengths in the [Absorbance](../../modules/color-change/spec.md#color-change-absorbance) section of the Color Change Module.
 
 # Supported by
 

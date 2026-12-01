@@ -88,7 +88,30 @@ Constructs that express PLA1 under each signal gate. The gate is the regulatory 
 (color-change-expected-behavior)=
 # Expected Behavior
 
-@Claude: put absorbance peaks (and Extinction Coefficients, pull resources and cite) for CPRG and CPR here
+(color-change-absorbance)=
+## Absorbance
+
+A plate reader follows the substrate and the product at separate wavelengths. CPRG absorbs near 415 nm. CPR absorbs near 570 nm. CPR is a pH indicator, so its absorbance at 570 nm depends on the pH of the sample.
+
+:::{table} Absorbance peaks and extinction coefficients of CPRG and CPR.
+:label: tbl-color-change-absorbance
+
+| Compound | Color | Absorbance peak | Extinction coefficient | Source |
+| --- | --- | --- | --- | --- |
+| CPRG | Yellow | 270 nm and 415 nm | Not reported | [Cayman Chemical, item 29707](https://www.caymanchem.com/product/29707) |
+| CPR, basic form | Purple | 572 nm | ≥45 000 M⁻¹ cm⁻¹ at 573 nm to 579 nm in 0.1 M NaOH | [Sigma-Aldrich, product 199524](https://www.sigmaaldrich.com/US/en/product/aldrich/199524) |
+:::
+
+:::{attention}
+@Developer: Confirm the CPR extinction coefficient against the vendor datasheet. The table gives the lower bound that the vendor lists for 0.1 M NaOH, and no source here measures it at the pH of the assay.
+:::
+
+The DevNotes read CPR at 570 nm or 575 nm and CPRG at 412 nm.
+
+- Kinetic reads at 575 nm follow CPRG conversion over hours in [Co-Encapsulated Cell-Free PLA1 Expression in beta-Galactosidase GUVs](https://devnotes.nucleus.engineering/articles/01a12e24-46dc-761d-b020-f1f77cce78ba), [Triggered Lysis of beta-Galactosidase-Loaded GUVs by Cell-Free Expressed Phospholipase A1](https://devnotes.nucleus.engineering/articles/01a12d42-ca2e-70e7-b78b-66fcf11c400a) and [TetO-Regulated PLA1 Sensor in Vesicles: aTc Titration and Spatial Patterning](https://devnotes.nucleus.engineering/articles/01a1304b-1c56-7352-a082-ba84a2684f82). The TetO-Regulated PLA1 DevNote used a SpectraMax iD3.
+- The end-point ratio A570/A412 (CPR over CPRG) compares conversion between formats in [Understanding Liposome Behaviour in Hydrogel Matrices](https://devnotes.nucleus.engineering/articles/01a10dfe-c1df-7c2d-ba5a-035280a349f7). A Synergy 2 made the reads. A higher ratio means that more CPRG met β-galactosidase and converted, so the ratio reports leakage from CPRG-loaded LUVs.
+
+CPR absorbs more strongly than the o-nitrophenol that o-nitrophenyl-β-D-galactopyranoside (ONPG) releases. The extinction coefficient of CPR is 21-fold higher than that of o-nitrophenol. This makes CPRG about 10-fold more sensitive than ONPG as a β-galactosidase substrate ([Eustice et al., 1991](https://pubmed.ncbi.nlm.nih.gov/1809326/)).
 
 (color-change-cells)=
 ## Cells
