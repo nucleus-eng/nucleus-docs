@@ -88,6 +88,8 @@ Constructs that express PLA1 under each signal gate. The gate is the regulatory 
 (color-change-expected-behavior)=
 # Expected Behavior
 
+@Claude: put absorbance peaks (and Extinction Coefficients, pull resources and cite) for CPRG and CPR here
+
 (color-change-cells)=
 ## Cells
 

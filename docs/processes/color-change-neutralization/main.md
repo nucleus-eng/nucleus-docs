@@ -11,16 +11,14 @@ This page is a work in progress and not yet ready for use.
 (color-change-neutralization-overview)=
 # Overview
 
-Color Change: Neutralization develops the color of the [pH Cascade](../../modules/ph-cascade/spec.md) by neutralizing the outer solution and adding the enzyme. In the cascade, lysis of substrate liposomes ([Substrate LUV: CPRG](../../modules/substrate-cprg-luv/spec.md) or [Substrate SUV: CPRG](../../modules/substrate-cprg-suv/spec.md)) releases the yellow substrate chlorophenol red-β-D-galactopyranoside (CPRG) into the outer solution. The sample is a gel or a solution. The enzyme is β-galactosidase (LacZ), the [LacZ Enzyme Reporter](../../modules/reporter-lacz-enzyme/spec.md), and it converts CPRG into the purple chlorophenol red (CPR). A basic buffer raises the pH of the sample so that β-galactosidase can act. The enzyme is added as a 3× solution in this buffer at pH 9.9, to a final concentration of 1.2 U/mL. The sample is then incubated at 37 °C. The color is read by eye and recorded by photograph, so the result is a color and not a number.
+Color Change: Neutralization develops the color of the [Color Change Module](../../modules/color-change/spec.md) when the reaction conditions are acidic by neutralizing the outer solution with a basic buffer and adding the enzyme ([β-galactosidase](../../modules/reporter-lacz-enzyme/spec.md)). This enzyme converts yellow CPRG into purple chlorophenol red (CPR), but requires neutral or basic conditions. The enzyme is added as a 3× solution in basic buffer (pH 9.9), to a final concentration of 1.2 U/mL. The sample is then incubated at 37 °C. The color is read by eye and recorded by photograph (@Claude: what are the absorbance wavelengths used for CPR / CPRG measurement? these are numbers that should go in the Color Change Module page).
 
 (color-change-neutralization-materials-and-equipment)=
 # Materials and Equipment
 
-β-galactosidase at 1000 U/mL, 1 M Tris base, and 37 % HCl are required. The sample is a 60 µL gel or a 60 µL solution. The β-galactosidase is from *Escherichia coli* (Sigma-Aldrich G5635, Grade VIII, lyophilized powder, ≥500 units/mg protein).
+@Claude: turn this into an actual table, following the format of other process pages 
 
-:::{attention}
-@Developer: Give the manufacturer and catalog number of Tris base. None of the DevCell_Materials_Tracker sheet, the Chicago demo-status doc, the distribution's materials reference, or any supporting DevNote names a vendor for it.
-:::
+β-galactosidase at 1000 U/mL, 1 M Tris base, and 37 % HCl are required. The sample is a 60 µL gel or a 60 µL solution. The β-galactosidase is from *Escherichia coli* (Sigma-Aldrich G5635, Grade VIII, lyophilized powder, ≥500 units/mg protein).
 
 (color-change-neutralization-protocol)=
 # Protocol
@@ -28,23 +26,19 @@ Color Change: Neutralization develops the color of the [pH Cascade](../../module
 (color-change-neutralization-prepare-the-basic-buffer)=
 ## Prepare the Basic Buffer
 
-- [ ] **Mix 1 mL of 1 M Tris base with 2.5 µL of 37 % HCl.** The buffer has a pH of 9.9 and a measured osmolarity of 1165 mOsm/kg. Its job is to raise the pH of the sample when it is added.
+- [ ] **Mix 1 mL of 1 M Tris base with 2.5 µL of 37 % HCl.** The buffer has a pH of 9.9 and a measured osmolarity of 1165 mOsm/kg.
 
 (color-change-neutralization-prepare-the-3-galactosidase-solution)=
-## Prepare the 3× β-Galactosidase Solution
+## Prepare the 3× Enzyme Solution
 
 - [ ] **Dilute the 1000 U/mL β-galactosidase stock to 3.6 U/mL in the pH 9.9 basic buffer.**
 
 (color-change-neutralization-develop-the-color)=
 ## Develop the Color
 
-- [ ] **Add 30 µL of the 3× solution to 60 µL of gel or solution.** The total volume is 90 µL, and the final concentration is 1.2 U/mL β-galactosidase.
-- [ ] **Incubate at 37 °C.** The reported runs read the color after 2 h (at 2 U/mL) and after 5.5 h (at 1.2 U/mL).
-- [ ] **Read the color by eye and photograph the wells.** CPRG is yellow, and CPR is purple.
-
-:::{attention}
-@Developer: Give the recommended incubation time.
-:::
+- [ ] **Add 30 µL of the 3× Enzyme Solution to 60 µL of gel or solution.** The total volume is 90 µL (1.2 U/mL β-galactosidase final).
+- [ ] **Incubate at 37 °C for between 2 h and 6 h.** The reported runs read the color after 2 h (at 2 U/mL) and after 5.5 h (at 1.2 U/mL).
+- [ ] **Read the color by eye and photograph the wells.** CPRG is yellow, and CPR is purple. You may also measure absorbance (see @Claude link to absorbance wavelengths table)
 
 # Supported by
 
