@@ -1,5 +1,5 @@
 # .lychee.toml — lychee link checker configuration
-# Run locally: python3 scripts/check-links.py docs/
+# Run locally: python3 scripts/check-links.py
 # See: https://lychee.cli.rs/
 #
 # Failure *classification* lives in scripts/check-links.py, not here. This file

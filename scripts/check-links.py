@@ -32,8 +32,14 @@ modified affect the exit status. Pre-existing rot elsewhere is still found and
 reported, but does not block a PR that did not cause it. The scheduled link-rot
 sweep runs without the flag, so there every hard failure counts.
 
+Scope: with no path arguments the script checks every tracked .md file except
+the ones in UNCHECKED_PREFIXES (see default_paths). The scope used to be docs/
+alone, so LICENSE.md and about/ were never read and a dead OpenMTA link sat in
+both. Listing what to skip, not what to read, means a new top-level directory is
+checked from its first commit.
+
 Usage:
-    python3 scripts/check-links.py                    # both passes over docs/
+    python3 scripts/check-links.py                    # both passes, default scope
     python3 scripts/check-links.py docs/ templates/   # both passes, given paths
     python3 scripts/check-links.py <file.md>          # both passes, one file
     python3 scripts/check-links.py --offline-only     # Pass A alone (no network)
@@ -57,6 +63,11 @@ from functools import lru_cache
 from urllib.parse import unquote, urlsplit
 
 LYCHEE_CONFIG = ".lychee.toml"
+
+# Tracked .md files under these prefixes are not link-checked by default.
+#   templates/    carries TODO placeholder links that are meant to be filled in
+#   styles/tests/ holds Vale fixtures: prose written to trip a rule, not to be read
+UNCHECKED_PREFIXES = ("templates/", "styles/tests/")
 
 EXIT_OK = 0
 EXIT_FAILURES = 1
@@ -406,6 +417,20 @@ def _is_web(url: str) -> bool:
     return urlsplit(url).scheme in ("http", "https")
 
 
+def default_paths(tracked: list[str] | None = None) -> list[str]:
+    """Every tracked .md file outside UNCHECKED_PREFIXES, as repo-relative paths."""
+    if tracked is None:
+        result = subprocess.run(
+            ["git", "ls-files", "*.md"], capture_output=True, text=True
+        )
+        if result.returncode != 0:
+            raise CannotRun(f"git ls-files failed: {result.stderr.strip()}")
+        tracked = result.stdout.splitlines()
+    return sorted(
+        t for t in tracked if t.endswith(".md") and not t.startswith(UNCHECKED_PREFIXES)
+    )
+
+
 def run_pass(label: str, paths: list[str], offline: bool) -> list[dict]:
     report = _run_lychee(paths, offline=offline)
     findings = collect_findings(report)
@@ -444,9 +469,8 @@ def main() -> int:
         blame_ref = argv[i + 1]
         del argv[i : i + 2]
 
-    paths = argv or ["docs/"]
-
     try:
+        paths = argv or default_paths()
         internal = run_pass("internal (offline)", paths, offline=True)
         external = [] if offline_only else run_pass("external", paths, offline=False)
     except CannotRun as exc:

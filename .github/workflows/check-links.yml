@@ -6,6 +6,10 @@ on:
 
 # Link checking is split by what a failure means (see scripts/check-links.py):
 #
+# Scope: no path is passed, so check-links.py reads every tracked .md file except
+# templates/ and styles/tests/ (UNCHECKED_PREFIXES). Naming docs/ here once left
+# LICENSE.md and about/ unchecked, and a dead OpenMTA link went unseen.
+#
 #   * Internal links are ours to get right and a break 404s the deployed site,
 #     so any internal failure blocks — no matter which files the PR touched.
 #   * External links are checked across the whole corpus every run (that is what
@@ -47,8 +51,7 @@ jobs:
       - name: Check links
         run: |
           python3 scripts/check-links.py \
-            --blame-changed "origin/${{ github.base_ref }}" \
-            docs/
+            --blame-changed "origin/${{ github.base_ref }}"
 
       - uses: actions/setup-python@v5
         with:

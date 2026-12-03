@@ -45,7 +45,7 @@ jobs:
         id: sweep
         run: |
           set +e
-          python3 scripts/check-links.py docs/ 2>&1 | tee sweep.txt
+          python3 scripts/check-links.py 2>&1 | tee sweep.txt
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
 
       - name: Ensure tracking label exists
