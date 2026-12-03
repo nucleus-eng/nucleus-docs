@@ -10,7 +10,7 @@ site:
 (gel-peg-nb-overview)=
 # Overview
 
-Gel: PEG-nb is a poly(ethylene glycol) hydrogel made from 4-arm PEG-norbornene (PEG-nb) and a 4-arm PEG-thiol crosslinker, with the photoinitiator lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP). The precursor does not set in response to temperature. The network sets when the precursor is exposed to 405 nm light, so a sample can be loaded and checked before the gel forms. It is set by [Embedding: Photocrosslinking](../../processes/embed-photocrosslinking/main.md).
+Gel: PEG-nb is a hydrogel made from PEG-norbornene (PEG-nb) and a PEG-thiol crosslinker, with the photoinitiator lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP). The network sets when the gel precursor is exposed to 405 nm light, so a sample can be loaded and inspected before the gel is set by [Embedding: Photocrosslinking](../../processes/embed-photocrosslinking/main.md).
 
 :::{attention} 🚧 Draft
 This page is a work in progress and not yet ready for use.
@@ -79,20 +79,12 @@ Gel: PEG-nb is expected to stay liquid until it is exposed to 405 nm light, and 
 
 Gel: PEG-nb shows higher autofluorescence than [Gel: ULGA](../gel-ulga/spec.md) and [Gel: LGA](../gel-lga/spec.md) in fluorescence microscopy. This lowers the signal-to-background ratio of a green fluorescent reporter in it. The comparison is GFP-channel microscopy of GUVs and LUVs embedded in each gel ([Figure 6](https://devnotes.nucleus.engineering/articles/01a10dfe-c1df-7c2d-ba5a-035280a349f7#hydrogel-preparation)).
 
-:::{attention} Imaging process page is not linked
-@Editor: link the imaging Process page, `microscopy-readout` (Layer 1), once it is on `main`.
-:::
-
 (gel-peg-nb-requirements)=
 # Requirements
 
 Requires a light source at 405 nm (e.g. a digital light processing projector).
 
 Requires an outer solution to dissolve into. For liposomes, use the outer solution used to prepare the liposomes.
-
-:::{attention} Outer-solution framing is not settled for this gel
-@Editor: confirm that the precursor solvent must match the sample's own outer solution, not a generic compatible buffer. This page's source describes the solvent as PBS, deionized water or any buffer. A stock-sheet note records that PBS failed in one set of GUVs. That reads as a looser rule than matching the sample's own outer solution. Unlike ULGA, the DevNote does not state the matching rule directly for PEG-nb. The wording above, and the Outer solution entries in Reference Composition and Constituent Modules, follow the ULGA and LGA convention. Say whether that convention applies here. Once a published result exists showing what happens with a mismatched solvent, cite it. See also the matching open question on [Embedding: Photocrosslinking](../../processes/embed-photocrosslinking/main.md).
-:::
 
 (gel-peg-nb-processes)=
 # Processes
@@ -119,11 +111,6 @@ Requires an outer solution to dissolve into. For liposomes, use the outer soluti
 - 4-arm PEG-thiol — the crosslinker
 - LAP — the photoinitiator
 - Outer solution — the solution the precursor dissolves into
-
-(gel-peg-nb-credits)=
-# Credits
-
-Developed by Ojaswita Pant (Northwestern University, DevCells Chicago Node, Truby Lab) and Manuel Bibrowski (Imperial College London, DevCells London Node, Elani Lab).
 
 # Supported by
 
