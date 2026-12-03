@@ -11,7 +11,7 @@ This page is a work in progress and not yet ready for use.
 (assemble-base-cell-protocol-guv-overview)=
 # Overview
 
-Protocol: Inverted Emulsion is a second protocol for [Encapsulation: Phase Transfer](./main.md). It encapsulates an aqueous inner solution, such as a [Cytosol](../../modules/base-cytosol/spec.md) with DNA, inside giant unilamellar vesicles (GUVs). Sonication and heat disperse the lipids in mineral oil. This lipid-in-oil dispersion rests on the outer solution for 10 min to 20 min to form the oil–water interface. The inner solution is emulsified in the dispersion by pipetting for 3 min. The droplets are layered on the interface and centrifuged through it at 2500 g and 15 °C. Use this protocol for the [pH Sensing Cell](../../modules/ph-sensing-cell/spec.md). The Module specification gives the inner solution, the membrane and the outer solution.
+Protocol: Inverted Emulsion encapsulates an aqueous inner solution, such as a [Cytosol](../../modules/base-cytosol/spec.md) with DNA, inside giant unilamellar vesicles (GUVs). Sonication and heat are first used to disperse the lipids in mineral oil. This lipid-in-oil dispersion is then layered atop the inner solution and allowed to incubate for 10 min to 20 min to form a stable oil–water interface. The inner solution is then emulsified in the dispersion by pipetting for 3 min. The emulsion is then layered on top of outer solution and allowed to form a stable oil-water inferface before centrifuging droplets through the interface at 2500 g and 15 °C. Use this protocol for the [pH Sensing Cell](../../modules/ph-sensing-cell/spec.md). The Module specification gives the inner solution, the membrane and the outer solution. Also see [Encapsulation: Phase Transfer](./main.md)
 
 ::::::{danger} Hazardous Materials
 :class: dropdown
@@ -56,9 +56,9 @@ A 20 mL glass vial, argon gas, a vacuum desiccator, a bath sonicator, a 60 °C h
 ## Prepare the Lipid-in-Oil Dispersion
 
 - [ ] **Combine the three lipid stocks in a 20 mL glass vial.** Use the volumes in the lipid table in the Overview. All three stocks are in chloroform.
-- [ ] **Remove the chloroform under a gentle argon flow.**
-- [ ] **Dry the vial in a vacuum desiccator for 30 min.**
-- [ ] **Resuspend the lipids in 3 mL of mineral oil.** The result is 0.5 mM total lipid in oil.
+- [ ] **Remove the chloroform** under a gentle argon flow.
+- [ ] **Dry the lipids** in a vacuum desiccator for 30 min.
+- [ ] **Resuspend the lipids** in 3 mL of mineral oil. The result is 0.5 mM total lipid in oil.
 - [ ] **Seal the vial and disperse the lipids.** Do four operations in this order:
     - [ ] Bath sonicate for 20 min.
     - [ ] Incubate at 60 °C for 1 h.
@@ -68,28 +68,24 @@ A 20 mL glass vial, argon gas, a vacuum desiccator, a bath sonicator, a 60 °C h
 (assemble-base-cell-form-the-oil-water-interface)=
 ## Form the Oil–Water Interface
 
-- [ ] **Layer 300 µL of the lipid-in-oil dispersion gently over 400 µL of outer solution in a 1.5 mL tube.**
-- [ ] **Incubate the tube at room temperature for 10 min to 20 min.**
+- [ ] **Layer the lipid-in-oil dispersion** (300 µL) gently over 400 µL of outer solution in a 1.5 mL tube.
+- [ ] **Incubate at room temperature** for 10 min to 20 min.
 
 (assemble-base-cell-form-the-emulsion)=
-## Form the Emulsion
+## Emulsify the inner solution
 
-- [ ] **Prepare the inner solution in a separate 1.5 mL tube.** Do this during the incubation. The pH Sensing Cell uses 20 µL.
-- [ ] **Add 600 µL of the lipid-in-oil dispersion to the inner solution.**
-- [ ] **Pipette up and down thoroughly for 3 min.** This forms water-in-oil monolayer emulsion droplets.
+- [ ] **Prepare the inner solution** in a separate 1.5 mL tube. Do this during the previous incubation. The pH Sensing Cell uses 20 µL.
+- [ ] **Add the lipid-in-oil dispersion** (600 µL)  to the inner solution.
+- [ ] **Pipette mix thoroughly** (3 min). This forms a water-in-oil emulsion with a lipid monolayer around each droplet.
 
 (assemble-base-cell-transfer-and-collect-the-guvs)=
 ## Transfer and Collect the GUVs
 
-- [ ] **Add the droplets on top of the oil–water interface.**
-- [ ] **Centrifuge at 2500 g for 15 min at 15 °C.**
-- [ ] **Remove the oil phase carefully with a pipette.**
-- [ ] **Collect the GUVs into a 0.2 mL PCR tube with a fresh pipette tip.**
-- [ ] **Resuspend the GUVs gently.**
-
-:::{attention}
-@Developer: Give the maximum time between assembling the inner solution and starting the 37 °C incubation, and the volume for the final resuspension.
-:::
+- [ ] **Add the emulsion on top of the oil–water interface.**
+- [ ] **Centrifuge** at 2500 g for 15 min at 15 °C.
+- [ ] **Remove the oil phase** carefully with a pipette.
+- [ ] **Collect the GUVs** into a 0.2 mL PCR tube with a fresh pipette tip.
+- [ ] **Resuspend the GUVs** gently by pipetting.
 
 # Supported by
 
