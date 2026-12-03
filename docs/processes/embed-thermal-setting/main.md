@@ -24,20 +24,20 @@ Schematic representation of unilamellar liposomes held in a hydrogel matrix. Fig
 :::{table} Process parameters for each gel.
 | Parameter | ULGA | LGA |
 | --- | --- | --- |
-| Melting method | Microwave | 95 °C heat block |
-| Temperature hold method | 55 °C bead bath | 45 °C heat block |
 | Gel point | 8 °C to 15 °C | 24 °C to 28 °C |
 | Agarose final concentration | 5 mg/mL (0.5 % w/v) | 7 mg/mL (0.7 % w/v) |
 | Agarose stock concentration | 10 mg/mL (1.0 % w/v) | 28 mg/mL (2.8 % w/v) |
 | Agarose stock per well, before sample | 15 µL of stock | 7.5 µL of stock and 7.5 µL of outer solution |
+| Melting method | Microwave | 95 °C heat block |
+| Temperature hold method | 55 °C bead bath | 45 °C heat block |
 :::
 
 (embed-thermal-setting-materials-and-equipment)=
 # Materials and Equipment
 
-The agarose is listed under Materials on [LGA](../../modules/gel-lga/spec.md) and [ULGA](../../modules/gel-ulga/spec.md).
-
-:::{table} Reagents.
+:::::{tab-set}
+::::{tab-item} Materials
+:::{table} Materials.
 :label: materials-embed-thermal-setting
 
 | Name | Category | Product | Manufacturer | Part # | Price | Storage | Link |
@@ -47,18 +47,10 @@ The agarose is listed under Materials on [LGA](../../modules/gel-lga/spec.md) an
 | Low gelling agarose | Polymer | Low gelling agarose | Sigma-Aldrich | A9414-5G | — | Room temperature | [Sigma-Aldrich A9414](https://www.sigmaaldrich.com/US/en/product/sigma/a9414) |
 | Ultra-low gelling agarose | Polymer | Ultra-low gelling agarose | Sigma-Aldrich | A5030 | — | Room temperature | [Sigma-Aldrich A5030](https://www.sigmaaldrich.com/US/en/product/sial/a5030) |
 :::
-
+::::
+::::{tab-item} Equipment
 :::{table} Equipment.
-| Item | Used for |
-| --- | --- |
-| Microwave | Melting ULGA |
-| Bead bath | Holding ULGA at temperature |
-| Dry bath | Melting LGA, holding LGA at temperature |
-| Vortex mixer | Melting LGA |
-| 96-well or 384-well plate | Plating |
-:::
-
-(embed-thermal-setting-protocol)=
+| Item | Used for 
 # Protocol
 
 - [ ] **Prepare the outer solution.** Use the same outer solution that the synthetic cells were prepared in.

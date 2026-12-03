@@ -26,13 +26,12 @@ Reporter: Color Change outputs a visible color change in response to a signal. A
 
 ```mermaid
 flowchart TD
-    GATED_PLA1_DNA["PLA1 template"] @Claude: this should link to the PLA1 lysis module page
+    GATED_PLA1_DNA["PLA1 template"]
     SUBSTRATE_CPRG["Substrate: CPRG"]
-    MEMBRANE["Base Membrane: POPC/Chol"] 
-    @Claude: Base Cytosol is not listed here as a dependency. Should it be?
+    MEMBRANE["Base Membrane: POPC/Chol"]
     REPORTER_LACZ_ENZYME["Reporter: LacZ Enzyme"]
 
-    P1_REPORT_COLOR_0(["Colorimetric Readout (mixing) — no page"]) @Claude: page now exists. See color development (neutralization)
+    P1_REPORT_COLOR_0(["Color Change: Neutralization (mixing)"])
     COLOR["Color: CPR"]
 
     REPORTER_LACZ_ENZYME --> P1_REPORT_COLOR_0
@@ -49,8 +48,10 @@ flowchart TD
     class COLOR composed;
     class P1_REPORT_COLOR_0 process;
 
+    click GATED_PLA1_DNA "/docs/modules/lysis-pla1/spec"
     click MEMBRANE "/docs/modules/membrane-popc-chol/spec"
     click REPORTER_LACZ_ENZYME "/docs/modules/reporter-lacz-enzyme/spec"
+    click P1_REPORT_COLOR_0 "/docs/processes/color-change-neutralization/main"
 ```
 
 ::::
