@@ -11,7 +11,7 @@ This page is a work in progress and not yet ready for use.
 (encapsulate-freeze-thaw-overview)=
 # Overview
 
-Encapsulation: Freeze-Thaw encapsulates an aqueous inner solution in liposomes. A dried lipid film is hydrated directly with the inner solution. The mixture is then sonicated and freeze-thawed. Repeated centrifugation washes away the unencapsulated inner solution. This process gives large unilamellar vesicles (LUVs). Optionally, this prep can be extruded through a 400 nm membrane to give small unilamellar vesicles (SUVs). Each [Module specification](../../modules/modules-main.md) gives its own lipid composition, inner solution and outer solution.
+Encapsulation: Freeze-Thaw encapsulates an aqueous inner solution in a lipid bilayer. A dried lipid film is hydrated directly with the inner solution. The mixture is then sonicated and freeze-thawed with liquid nitrogen. Repeated centrifugation washes away the unencapsulated inner solution. This process gives large unilamellar vesicles (LUVs). Optionally, this prep can be extruded through a 400 nm membrane to give small unilamellar vesicles (SUVs). Each [Module specification](../../modules/modules-main.md) gives its own lipid composition, inner solution and outer solution.
 
 ::::::{danger} Hazardous Materials
 :class: dropdown
@@ -92,11 +92,11 @@ A 1 mL glass vial, argon or nitrogen gas, a vacuum desiccator, a bath sonicator,
 - [ ] **Pellet the liposomes.** Centrifuge at the speed indicated in [the table in the Overview](#tbl-encapsulate-freeze-thaw-routes).
 - [ ] **Pool the pellets** into two tubes.
 - [ ] **Take 15 µL of pellet** from each of six tubes. The total is 90 µL for LUVs and 75 µL for SUVs.
-- [ ] **Add outer solution to each tube** to reach a final volume of 250 µL. Use the volume for your route in [the route table in the Overview](#tbl-encapsulate-freeze-thaw-routes).
+- [ ] **Add outer solution to each tube** to a final volume of 250 µL. Use the volume for your route in [the route table in the Overview](#tbl-encapsulate-freeze-thaw-routes).
 - [ ] **Wash 10 times.** One wash is three operations:
     - [ ] Centrifuge for 10 min at the speed indicated in [the table in the Overview](#tbl-encapsulate-freeze-thaw-routes).
     - [ ] Remove 200 µL of supernatant without disturbing the pellet.
-    - [ ] Add 200 µL of fresh outer solution.
+    - [ ] Add 200 µL of fresh outer solution. _Gently_ resuspend the pellet by tapping the tubes gently. Do NOT pipette.
 
 :::{hint} Note: Alternate the tube orientation with each wash.
 :class: dropdown
