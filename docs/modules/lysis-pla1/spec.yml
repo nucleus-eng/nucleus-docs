@@ -84,7 +84,7 @@ open:
     kind: choice
     question: >
       The page lists five configurations and this file writes one. The other four are
-      3OC6-HSL-gated (`LuxR-PLA1`, 15 ng/uL, in S30 Lysate), aTc-gated (`TetO-PLA1`,
+      3OC6-HSL-gated (`LuxR-PLA1-linear`, 10 nM, in S30 Lysate), aTc-gated (`TetO-PLA1`,
       1 nM, also tested at 0.5 nM), pH-gated (a toehold-switch-gated PLA1 template,
       2 nM) and theophylline-gated (`T7pro-PLA1-T7term`, dose not documented).
       They are recorded here so the omission is a claim rather than a gap.
