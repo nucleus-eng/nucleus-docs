@@ -10,16 +10,14 @@ site:
 (lysis-pla1-overview)=
 # Overview
 
-The PLA1 Lysis Module uses phospholipase A1 (PLA1) to genetically encode lysis. Once expressed, PLA1 degrades phospholipid membranes and lyses cells, including its neighbors. Lysis releases chemical payloads from neighboring liposomes (e.g. [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md)) into an external solution. An example is a solution that contains Reporter: LacZ, which triggers a [colorimetric signal](../../processes/color-change-neutralization/main.md). PLA1 can sit downstream of a sensing circuit that controls when it is expressed (e.g. [Detector: tetR-aTc](../detector-tetr-atc/spec.md)).
+The PLA1 Lysis Module uses phospholipase A1 (PLA1) to genetically encode lysis. Once expressed, PLA1 degrades phospholipid membranes and lyses cells, including its neighbors. Lysis releases chemical payloads from neighboring liposomes (e.g. [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md)) into an external solution. PLA1 is used as a component of the [color reporter module](../reporter-color-change/spec.md).
 
 :::{attention} 🚧 Draft
 This page is a work in progress and not yet ready for use.
 :::
 
 :::{attention} PLA1 is characterized only through a color readout
-One configuration removes the sensing circuit: constitutive expression in Base Cytosol, described under Expected Behavior. It supplies the only DNA dose and timing figures attributable to PLA1 alone.
-
-No result isolates PLA1 from the CPRG/LacZ readout. No result comes from a direct measure of membrane rupture or of enzyme activity. No efficiency figure exists for PLA1 in any configuration.
+No result isolates PLA1 from the CPRG/LacZ readout. No result comes from a direct measure of membrane rupture or of enzyme activity. No expression metric is given for PLA1 in any configuration.
 :::
 
 (lysis-pla1-reference-composition)=
@@ -74,12 +72,6 @@ flowchart TD
 | `pT7-toehold9-PLA1-linear` | 1203               | [pT7-toehold9-PLA1-linear.gb](https://github.com/nucleus-eng/DNA/blob/main/effectors/detector-ph/pT7-toehold9-PLA1-linear.gb) | pT7 (pH induction)                  | Linear template          |
 :::
 
-:::{attention} `T7pro-PLA1-T7term` is not in `nucleus-eng/DNA`
-@Editor: `T7pro-PLA1-T7term` has no confirmed sequence file in [nucleus-eng/DNA](https://github.com/nucleus-eng/DNA). 
-:::
-
-The two sequences are interchangeable at the protein level and distinct at the DNA level (codon usage). Substituting one sequence for the other changes the construct, but not the resulting enzyme or behavior.
-
 ::::
 
 ::::{tab-item} Cytosol
@@ -93,9 +85,11 @@ PLA1 is expressed from one of the DNA constructs listed rather than added as a p
 | --- | --- | --- |
 | Constitutive | `T7pro-PLA1-T7term` | 14 ng/µL |
 | aTc induced| `TetO-PLA1` | 1 nM |
-| 3OC6-HSL induced | `LuxR-PLA1` | 15 ng/µL |
+| 3OC6-HSL induced | `LuxR-PLA1-linear` | 10 nM |
 | pH induced | Toehold-switch-gated PLA1 template | 2 nM |
 :::
+
+@Developer: convert the constitutive dose to nM. `T7pro-PLA1-T7term` has no recorded length, so its 14 ng/µL cannot be converted yet.
 
 The cytosol depends on the host configuration. The aTc-gated, pH-gated and theophylline-gated cascades and the ungated run use [Base Cytosol](../base-cytosol/spec.md). 3OC6-HSL cascade uses S30 Lysate.
 
@@ -104,7 +98,7 @@ The cytosol depends on the host configuration. The aTc-gated, pH-gated and theop
 <!-- composition-tabs -->
 ::::{tab-item} Membrane
 
-PLA1 lyses a phospholipid membrane, but is not specific to a particular lipid composition. The membranes validated with this module are Membrane: POPC/Chol (9:1) and Membrane: POPC.
+PLA1 lyses a phospholipid membrane, but is not specific to a particular lipid composition. The membranes validated with this module are [Membrane: POPC/Chol (9:1)](../membrane-popc-chol/spec.md) and [Membrane: POPC](../membrane-popc-chol/spec.md).
 
 ::::
 
@@ -121,22 +115,18 @@ The PLA1 Lysis Module is expected to lyse synthetic cells expressesing PLA1 as w
 (lysis-pla1-requirements)=
 # Requirements
 
+Requires pT7 transcription and translation, when using `T7pro-PLA1-T7term` (e.g. [Base Cytosol](../base-cytosol/spec.md)). Requires σ70 transcription and translation, when using `LuxR-PLA1` (e.g. S30 Lysate).
+
 Requires a phospholipid membrane to lyse (e.g. Membrane: POPC, Membrane: POPC/Chol (9:1)).
 
 PLA1 imposes lysis on any phospholipid membrane in reach. It cannot distinguish the membrane that expressed it from a neighbor's. 
 
 Requires an upstream sensing circuit (e.g. Detector: 3OC6-HSL (LuxR), [Detector: tetR-aTc](../detector-tetr-atc/spec.md)) only where lysis needs to be conditional. Expressed constitutively, PLA1 lyses vesicles as it is expressed.
 
-Requires pT7 transcription and translation, when using `T7pro-PLA1-T7term` (e.g. [Base Cytosol](../base-cytosol/spec.md)).
-
-Requires σ70 transcription and translation, when using `LuxR-PLA1` (e.g. S30 Lysate).
-
-Do not add Gramicidin A to a colorimetric cascade. See [Expected Behavior](#lysis-pla1-expected-behavior) for why.
-
 (lysis-pla1-implementations)=
 # Implementations
 
-- pH Demo: the lysis step, expressed from the `pT7-toehold9-PLA1` template.
+- [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md): the lysis step, expressed from the `pT7-toehold9-PLA1` template.
 
 # Supported by
 

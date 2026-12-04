@@ -7,7 +7,7 @@ status: draft
 (embed-photocrosslinking-overview)=
 # Overview
 
-Embedding: Photocrosslinking holds a sample in a PEG-nb gel that sets under 405 nm light. The precursor stays liquid until it is exposed, so the sample can be loaded and checked before the gel forms. This page covers [Gel: PEG-nb](../../modules/gel-peg-nb/spec.md). A digital light processing (DLP) projector exposes the plate at 405 nm for 60 s.
+Embedding: Photocrosslinking holds a sample in a PEG-norbornene (PEG-nb) gel that sets when exposed to 405 nm light. The gel precursor stays liquid until the photocrosslinker lithium phenyl-2,4,6-trimethylbenzoylphosphinate (LAP) is exposed to light, so samples can be loaded and inspected before setting the gel. This page covers [Gel: PEG-nb](../../modules/gel-peg-nb/spec.md). A digital light processing (DLP) projector exposes the plate at 405 nm for 60 s.
 
 :::{attention} 🚧 Draft
 This page is a work in progress and not yet ready for use.
@@ -15,10 +15,10 @@ This page is a work in progress and not yet ready for use.
 
 :::{figure} ./resources/photopatterning-setup.jpg
 :label: fig-photopatterning-setup
-:width: 40%
+:width: 60%
 :align: center
 
-Photograph of photopatterning in a 96-well plate: a digital light processing projector on a stand exposes the plate to 405 nm light.
+Photograph of photopatterning in a 96-well plate: a digital light processing projector (DLP) on a stand exposes the plate to 405 nm light.
 :::
 
 :::{table} Precursor, per 1 mL.
@@ -41,10 +41,6 @@ The precursor materials are listed under Materials on [Gel: PEG-nb](../../module
 | 96-well or 384-well plate | Plating |
 :::
 
-:::{attention} Plate vendor and exposure dose are not stated
-@Editor: give the vendor of the plate and the irradiance of the projector at the sample.
-:::
-
 (embed-photocrosslinking-protocol)=
 # Protocol
 
@@ -63,14 +59,10 @@ Prepare the precursor in a dark room, and wrap the vial in foil for storage.
     - [ ] Vortex again for 2 to 4 min and check that every component has dissolved.
     - [ ] Repeat until the solution is clear.
 
-:::{attention} Best starting solvent is not settled
-@Editor: state which solvent is the best starting point for the precursor. The choice being flexible is not enough. The protocol step allows PBS, deionized water or any buffer. A stock-sheet note records that PBS did not work in one set of GUVs. The reagent table instead names glucose in 50 mM HEPES. Name every solvent that was tried, what happened with each, and recommend one.
-:::
-
 (embed-photocrosslinking-mix-with-the-sample-and-plate)=
 ## Mix with the Sample and Plate
 
-- [ ] **Mix the sample with the precursor.**
+- [ ] **Mix the sample with the gel precursor.**
     - [ ] Combine 15 µL of sample with 15 µL of precursor.
 - [ ] **Plate the mixture.**
     - [ ] Dispense 30 µL per well into a 96-well or 384-well plate. Plate each sample in duplicate.
@@ -78,9 +70,7 @@ Prepare the precursor in a dark room, and wrap the vial in foil for storage.
 
 (embed-photocrosslinking-expose)=
 ## Expose
-
-- [ ] **Photopattern the gel.**
-    - [ ] Expose the plate for exactly 60 s at 405 nm with a DLP projector.
+- [ ] **Expose the plate** for exactly 60 s at 405 nm with a DLP projector.
 
 :::{hint} The precursor can be diluted in the well
 :class: dropdown
