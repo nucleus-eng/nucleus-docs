@@ -50,7 +50,18 @@ Schematic representation of unilamellar liposomes held in a hydrogel matrix. Fig
 ::::
 ::::{tab-item} Equipment
 :::{table} Equipment.
-| Item | Used for 
+| Item | Used for |
+| --- | --- |
+| Microwave | Melting ULGA |
+| Bead bath | Holding ULGA at temperature |
+| Dry bath | Melting LGA, holding LGA at temperature |
+| Vortex mixer | Melting LGA |
+| 96-well or 384-well plate | Plating |
+:::
+::::
+:::::
+
+(embed-thermal-setting-protocol)=
 # Protocol
 
 - [ ] **Prepare the outer solution.** Use the same outer solution that the synthetic cells were prepared in.
