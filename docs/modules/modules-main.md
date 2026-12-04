@@ -28,7 +28,7 @@ Modules validated in [Nucleus Cytosol](./base-cytosol/spec.md).
 | Cell (Substrate)   | [Substrate LUV: CPRG](./substrate-cprg-luv/spec.md) | 3        |
 | Cell (Substrate)   | [Substrate SUV: CPRG](./substrate-cprg-suv/spec.md) | 1        |
 | Cascade            | [pH Cascade](./ph-cascade/spec.md)                  | 1        |
-| Reporter           | [Color Change](./color-change/spec.md)              | 6        |
+| Reporter           | [Color Change](./reporter-color-change/spec.md)     | 6        |
 | Detector           | [3OC6-HSL (EsaR)](./detector-esar/spec.md)          | 1        |
 | Lysis              | [PLA1](./lysis-pla1/spec.md)                        | 0        |
 :::

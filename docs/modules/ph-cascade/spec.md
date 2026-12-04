@@ -14,13 +14,13 @@ This page is a work in progress and not yet ready for use.
 (ph-cascade-overview)=
 # Overview
 
-The pH Cascade turns an acidic outer solution into a visible color change with two liposome populations. Acidic pH makes the [pH Sensing Cells](../ph-sensing-cell/spec.md) express phospholipase A1 (PLA1). PLA1 lyses the neighboring substrate liposomes ([Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) or [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md)), which release chlorophenol red-β-D-galactopyranoside (CPRG) into the outer solution. [β-galactosidase](../reporter-lacz-enzyme/spec.md) (LacZ) in the outer solution converts the yellow CPRG into the purple chlorophenol red (CPR). The cascade senses acidic pH, about 6.0 to 6.5.
+The pH Cascade uses two liposome populations to detect acidic pH (about 6.0 to 6.5) in the outer solution and visibly change color change color in response. Acidic pH triggers the [pH Sensing Cells](../ph-sensing-cell/spec.md) to express phospholipase A1 (PLA1), which then lyses the [neighboring substrate liposomes](../substrate-cprg-suv/spec.md), releasing chlorophenol red-β-D-galactopyranoside (CPRG) into the outer solution. [β-galactosidase](../reporter-lacz-enzyme/spec.md) (LacZ) in the outer solution then converts the yellow CPRG into the purple chlorophenol red (CPR).
 
 :::{figure} schematic.png
 :align: center
 :width: 75%
 
-Schematic representation of the pH Cascade. A pH Sensing Cell with its DNA sits next to a substrate liposome (Substrate LUV: CPRG or Substrate SUV: CPRG), with β-galactosidase in the outer solution. The cell expresses PLA1, and PLA1 lyses the substrate liposome. The released CPRG is converted by β-galactosidase into CPR.
+Schematic representation of the pH Cascade. A pH Sensing Cell with its DNA sits next to a substrate liposome and β-galactosidase in the outer solution. The pH Sensing Cell expresses PLA1 that then lyses the substrate liposome, releasing CPRG, which is then converted by β-galactosidase into CPR.
 :::
 
 (ph-cascade-reference-composition)=
@@ -34,8 +34,8 @@ Schematic representation of the pH Cascade. A pH Sensing Cell with its DNA sits 
 ```mermaid
 flowchart TD
     PH_SENSING_CELL["pH Sensing Cell"]
-    COLOR_CHANGE["Color Change"]
-    OUTER_SOLUTION["Outer solution: energy solution, water, buffer and suspension"]
+    REPORTER_COLOR_CHANGE["Color Change"]
+    OUTER_SOLUTION["Outer solution"]
     LGA_GEL["Low-gelling agarose"]
 
     P1_ASSEMBLE_ASSAY_0(["Assemble the assay (packing) — no page"])
@@ -44,7 +44,7 @@ flowchart TD
     PH_CASCADE["pH Cascade"]
 
     PH_SENSING_CELL --> P1_ASSEMBLE_ASSAY_0
-    COLOR_CHANGE --> P1_ASSEMBLE_ASSAY_0
+    REPORTER_COLOR_CHANGE --> P1_ASSEMBLE_ASSAY_0
     OUTER_SOLUTION --> P1_ASSEMBLE_ASSAY_0
     P1_ASSEMBLE_ASSAY_0 --> PH_CASCADE_SOLUTION_ASSAY
 
@@ -56,12 +56,12 @@ flowchart TD
     classDef leaf     fill:#e5e7eb,stroke:#6b7280,color:#111827;
     classDef composed fill:#6b7280,stroke:#374151,color:#ffffff;
     classDef process  fill:#ffffff,stroke:#374151,color:#111827;
-    class PH_SENSING_CELL,COLOR_CHANGE,OUTER_SOLUTION,LGA_GEL leaf;
+    class PH_SENSING_CELL,REPORTER_COLOR_CHANGE,OUTER_SOLUTION,LGA_GEL leaf;
     class PH_CASCADE_SOLUTION_ASSAY,PH_CASCADE composed;
     class P1_ASSEMBLE_ASSAY_0,P2_EMBED_IN_GEL_0 process;
 
     click PH_SENSING_CELL "/docs/modules/ph-sensing-cell/spec"
-    click COLOR_CHANGE "/docs/modules/color-change/spec"
+    click REPORTER_COLOR_CHANGE "/docs/modules/reporter-color-change/spec"
     click P2_EMBED_IN_GEL_0 "/docs/processes/embed-thermal-setting/main"
     click PH_CASCADE "./spec"
 ```
@@ -107,10 +107,10 @@ flowchart TB
 
 ::::{tab-item} DNA
 
-:::{table} DNA of the pH Cascade. All three constructs are in the pH Sensing Cell.
+:::{table} DNA used in the pH Cascade. All three constructs are in the pH Sensing Cell.
 :label: comp-ph-cascade-dna
 
-| Name | Length | Supply | File |
+| Name | Length | Form | File |
 | --- | --- | --- | --- |
 | `pT7-toehold9-PLA1-linear` | 1203 bp | Linear DNA template, added to the cell cytosol at 2 nM | [pT7-toehold9-PLA1-linear.gb](https://github.com/nucleus-eng/DNA/blob/bf3d5aeea79c652b3f7af08f32409dbc7b3431b0/effectors/detector-ph/pT7-toehold9-PLA1-linear.gb) |
 | `pH-responsive-ssDNA-2` | 49 nt | Single-stranded oligo, annealed with the trigger strand | [pH-responsive-ssDNA-2.gb](https://github.com/nucleus-eng/DNA/blob/bf3d5aeea79c652b3f7af08f32409dbc7b3431b0/detectors/detector-ph/pH-responsive-ssDNA-2.gb) |
@@ -123,7 +123,7 @@ flowchart TB
 
 ::::{tab-item} pH Sensing Cell
 
-The [pH Sensing Cell](../ph-sensing-cell/spec.md) is 50 mL/L of a 60 µL assay.
+The [pH Sensing Cell](../ph-sensing-cell/spec.md) is 50 mL/L (5 %) of a 60 µL assay.
 
 :::{table} Inner solution of the pH Sensing Cell.
 :label: comp-ph-cascade-cell-cytosol
@@ -155,7 +155,7 @@ The [pH Sensing Cell](../ph-sensing-cell/spec.md) is 50 mL/L of a 60 µL assay.
 
 ::::{tab-item} Substrate LUV: CPRG
 
-The [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) is 35 mL/L of a 60 µL solution assay and 50 mL/L of a 60 µL gel assay.
+The [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) is 35 mL/L (3.5 %) of a 60 µL solution assay and 50 mL/L (5 %) of a 60 µL gel assay.
 
 :::{table} Inner solution of Substrate LUV: CPRG.
 :label: comp-ph-cascade-luv-inner-solution
@@ -164,7 +164,7 @@ The [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) is 35 mL/L of a 60 µL 
 | --- | --- | --- | --- |
 | CPRG | 30 mg/mL | 14.25 mg/mL | 237.5 |
 | Optiprep | 1000 mL/L | 100 mL/L | 50 |
-| Tris1M-HEPES1.15M buffer stock | 2520 mOsm | 1071 mOsm | 212.5 |
+| Tris 1 M, HEPES 1.15 M buffer stock | 2520 mOsm/kg | 1071 mOsm/kg | 212.5 |
 | Total volume (µL) | | | 500 |
 :::
 
@@ -181,45 +181,52 @@ The [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) is 35 mL/L of a 60 µL 
 
 ::::{tab-item} Substrate SUV: CPRG
 
-The [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) is used in place of the LUV. Its membrane is the same as the LUV's.
+The [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) is used in place of the LUV. Its membrane is the same as the LUV's. Its inner solution is taken to have the LUV's final concentrations, scaled to 1 mL.
 
 :::{table} Inner solution of Substrate SUV: CPRG.
 :label: comp-ph-cascade-suv-inner-solution
 
-| Component | Final concentration | Volume for one preparation (µL) |
-| --- | --- | --- |
-| CPRG | not documented | not documented |
-| Other components | not documented | not documented |
-| Total volume (µL) | | 1000 |
+| Component | Stock concentration | Final concentration | Volume for one preparation (µL) |
+| --- | --- | --- | --- |
+| CPRG | 30 mg/mL | 14.25 mg/mL | 475 |
+| Optiprep | 1000 mL/L | 100 mL/L | 100 |
+| Tris 1 M, HEPES 1.15 M buffer stock | 2520 mOsm/kg | 1071 mOsm/kg | 425 |
+| Total volume (µL) | | | 1000 |
 :::
 
-:::{attention}
-@Developer: Give the composition of the SUV inner solution.
+:::{table} Membrane of Substrate SUV: CPRG. Volumes are for the lipid stocks that make 2 µmol of total lipid, the same film as Substrate LUV: CPRG.
+:label: comp-ph-cascade-suv-membrane
+
+| Component | Target (mmol/mol) | Molecular Weight (g/mol) | Stock concentration (mg/mL) | Volume to add (µL) |
+| --- | --- | --- | --- | --- |
+| POPC | 899.1 | 760.076 | 25 | 54.67 |
+| Cholesterol | 99.9 | 386.654 | 50 | 1.55 |
+| Liss-Rhod PE | 1 | 1301.71 | 1 | 2.60 |
 :::
 ::::
 
 ::::{tab-item} Outer Solution
 
-:::{table} Outer solution of the pH Cascade, as a fraction of the assay volume. The pH 7.6 arm takes the Tris1M-HEPES1.15M buffer stock, and the pH 6.3 arm takes the buffer mix for pH 6.3.
+:::{table} Outer solution of the pH Cascade, as a fraction of the assay volume. The pH 7.6 arm takes the Tris 1M, HEPES 1.15 M buffer stock, and the pH 6.3 arm takes the buffer mix for pH 6.3.
 :label: comp-ph-cascade-outer-solution
 
 | Component | Fraction (mL/L) |
 | --- | --- |
 | Energy solution (2×) | 500 |
 | Ultrapure water | 260 |
-| Tris1M-HEPES1.15M buffer stock, or buffer mix for pH 6.3 | 120 |
+| Tris 1M, HEPES 1.15 M buffer stock; or buffer mix for pH 6.3 | 120 |
 | pH Sensing Cells and substrate liposomes in suspension buffer | 120 |
 | Total | 1000 |
 :::
 
-In a solution assay the 120 mL/L is 3 µL of cells (50 mL/L), 2.1 µL of substrate liposomes (35 mL/L) and 2.1 µL of suspension buffer (35 mL/L) in 60 µL. In a gel assay it is 3 µL of cells (50 mL/L), 3 µL of substrate liposomes (50 mL/L) and 1.2 µL of suspension buffer (20 mL/L).
+In a solution assay the 120 mL/L is 3 µL of cells (50 mL/L), 2.1 µL of substrate liposomes (35 mL/L) and 2.1 µL of suspension buffer (35 mL/L) in 60 µL. In a gel assay it is 3 µL of cells (50 mL/L), 3 µL of substrate liposomes (50 mL/L) and 1.2 µL of suspension buffer (20 mL/L)
 
-:::{table} Buffer mix for pH 6.3. It replaces the Tris1M-HEPES1.15M buffer stock in the acidic arm.
+:::{table} Buffer mix for pH 6.3. It replaces the Tris 1M, HEPES 1.15 M buffer stock in the acidic arm.
 :label: comp-ph-cascade-buffer-mix
 
 | Component | Fraction (mL/L) | Volume (µL) |
 | --- | --- | --- |
-| Tris1M-HEPES1.15M buffer stock | 388.9 | 466.67 |
+| Tris 1M, HEPES 1.15 M buffer stock | 388.9 | 466.67 |
 | 2 M HEPES stock | 480.2 | 576.19 |
 | 37 % HCl | 66.7 | 80 |
 | Ultrapure water | 64.3 | 77.14 |
@@ -245,16 +252,26 @@ In a solution assay the 120 mL/L is 3 µL of cells (50 mL/L), 2.1 µL of substra
 | Total volume (µL) | | 4000 | |
 :::
 
-:::{table} Enzyme added for the readout. β-galactosidase is added as a 3× solution in the [basic buffer](../reporter-lacz-enzyme/spec.md) at pH 9.9, and dilutes the assay volume from 60 µL to 90 µL.
+:::{table} Enzyme added for the readout. β-galactosidase is added as a 3× solution in the basic buffer at pH 9.9 (see the Basic Buffer tab), and dilutes the assay volume from 60 µL to 90 µL.
 :label: comp-ph-cascade-enzyme
 
 | Component | Stock concentration | 3× concentration | Final concentration |
 | --- | --- | --- | --- |
 | β-galactosidase | 1000 U/mL | 3.6 U/mL | 1.2 U/mL |
 :::
+::::
 
-:::{attention}
-@Editor: The gel configuration adds low-gelling agarose to the outer solution (see [Embedding: Thermal Setting](../../processes/embed-thermal-setting/main.md)). No Module page for the gel is part of this set, so the gel has no tab here.
+::::{tab-item} Basic Buffer
+
+β-galactosidase acts only at neutral or basic pH, and the pH Cascade senses acidic pH, so the enzyme is added in a basic buffer.
+
+:::{table} Basic buffer that carries the enzyme. Its pH is 9.9, and its osmolarity is 1165 mOsm/kg, measured.
+:label: comp-ph-cascade-basic-buffer
+
+| Component | Amount |
+| --- | --- |
+| Tris base, 1 M | 1 mL |
+| HCl, 37 % | 2.5 µL |
 :::
 ::::
 
@@ -266,23 +283,17 @@ In a solution assay the 120 mL/L is 3 µL of cells (50 mL/L), 2.1 µL of substra
 (ph-cascade-cells)=
 ## Cells
 
-The pH Cascade is expected to turn from yellow to purple in solution in the pH 6.3 arm, and to stay yellow in the pH 7.6 arm, when β-galactosidase is added at the readout in the basic buffer (pH 9.9), which raises the pH so that the enzyme can act. The color was visible by eye after 5.5 h at 37 °C with 1.2 U/mL β-galactosidase. A run with 2 U/mL was read after 2 h. Gramicidin A is not part of the composition: it caused a portion of the CPRG-loaded liposomes to rupture prematurely, which gave nonspecific color, and PLA1 expression driven by proton diffusion into a subset of liposomes with relatively permeable membranes appeared to be sufficient to start lysis. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Colorimetric Readout](../../processes/colorimetric-readout/main.md).
+The pH Cascade is expected to turn from yellow to purple in solution in the pH 6.3 arm, and to stay yellow in the pH 7.6 arm, when β-galactosidase is added at the readout in the basic buffer (pH 9.9), which raises the pH so that the enzyme can act. The color was visible by eye after 5.5 h at 37 °C with 1.2 U/mL β-galactosidase. A run with 2 U/mL was read after 2 h. Gramicidin A is not part of the composition: it caused a portion of the CPRG-loaded liposomes to rupture prematurely, which gave nonspecific color, and PLA1 expression driven by proton diffusion into a subset of liposomes with relatively permeable membranes appeared to be sufficient to start lysis. Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
 
 (ph-cascade-gels)=
 ## Gels
 
-The pH Cascade with Substrate SUV: CPRG in 3.5 mg/mL low-gelling agarose is expected to show the same color pattern as in solution. In 7 mg/mL low-gelling agarose with 2 U/mL β-galactosidase, color developed without PLA1 (see [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md)). Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Colorimetric Readout](../../processes/colorimetric-readout/main.md).
+The pH Cascade with Substrate SUV: CPRG in 3.5 mg/mL low-gelling agarose is expected to show the same color pattern as in solution. In 7 mg/mL low-gelling agarose with 2 U/mL β-galactosidase, color developed without PLA1 (see [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md)). Data are in the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), read by [Color Change: Neutralization](../../processes/color-change-neutralization/main.md).
 
 (ph-cascade-requirements)=
 # Requirements
 
 Requires a control that separates sensing-driven color from CPRG leakage. A control without pH Sensing Cells shows leakage that happens without PLA1 (see [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md)).
-
-Requires that gramicidin A is not added (see Expected Behavior).
-
-:::{attention}
-@Developer: State whether the outer solution osmolarity of 1170 mOsm/kg to 1180 mOsm/kg for the liposome suspension is a requirement, and give its tolerance.
-:::
 
 (ph-cascade-implementations)=
 # Implementations
@@ -296,7 +307,7 @@ Requires that gramicidin A is not added (see Expected Behavior).
 - [Encapsulation: Freeze-Thaw](../../processes/encapsulate-freeze-thaw/main.md) makes the substrate liposomes, as LUVs or SUVs.
 - [Protocol: Inverted Emulsion](../../processes/assemble-base-cell/protocol-guv.md) makes the pH Sensing Cells.
 - [Embedding: Thermal Setting](../../processes/embed-thermal-setting/main.md) places both populations in a gel.
-- [Colorimetric Readout](../../processes/colorimetric-readout/main.md) develops and reads the color.
+- [Color Change: Neutralization](../../processes/color-change-neutralization/main.md) develops and reads the color.
 
 (ph-cascade-materials)=
 # Materials
@@ -326,7 +337,7 @@ Requires that gramicidin A is not added (see Expected Behavior).
 # Constituent Modules
 
 - [pH Sensing Cell](../ph-sensing-cell/spec.md) — population that expresses PLA1 at acidic pH
-- [Color Change](../color-change/spec.md) — lyses the substrate liposomes when PLA1 is present and reports the released CPRG as a color, through [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) or [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) and [Reporter: LacZ Enzyme](../reporter-lacz-enzyme/spec.md)
+- [Color Change](../reporter-color-change/spec.md) — lyses the substrate liposomes when PLA1 is present and reports the released CPRG as a color, through [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) or [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) and [Reporter: LacZ Enzyme](../reporter-lacz-enzyme/spec.md)
 
 # Supported by
 

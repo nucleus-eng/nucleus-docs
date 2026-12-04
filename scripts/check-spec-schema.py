@@ -613,7 +613,7 @@ def member_property_findings(docs):
 # THE ONE PAIRING CLASS, NAMED HERE BECAUSE NOTHING IN A SOURCE MARKS ONE. Color
 # Change is the class whose members pair an enzyme with its substrate. A second
 # pairing class would be added to this tuple, not inferred.
-PAIRING_CLASSES = ("color-change",)
+PAIRING_CLASSES = ("reporter-color-change",)
 
 
 def _page_target(path, page):

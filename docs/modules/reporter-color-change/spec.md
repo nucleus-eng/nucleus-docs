@@ -11,12 +11,12 @@ site:
 This page is a work in progress and not yet ready for use.
 :::
 
-(color-change-overview)=
+(reporter-color-change-overview)=
 # Overview
 
-Reporter: Color Change outputs a visible color change in response to a signal. As designed, Phospholipase A1 (PLA1) is expressed in the presence of a signal, which then lyses a membrane holding chlorophenol red-β-D-galactopyranoside (CPRG, yellow), which is then catalyzed by β-galactosidase (LacZ) and converted to chlorophenol red (CPR, purple). Where each component is localized (e.g., "one vessicle" has dye OR enzyme in the synthetic cell and the other component in outer solution, "two vessicle" has dye in one liposome and enzyme in another") depends on the implementation. See the [pH Cascade](../ph-cascade/spec.md), with PLA1 expressed in a [pH Sensing Cell](../ph-sensing-cell/spec.md), CPRG in separate liposomes, and the enzyme in the outer solution, for a concrete implementation.
+Reporter: Color Change outputs a visible color change in response to a signal. As designed, Phospholipase A1 (PLA1) is expressed in the presence of that signal. PLA1 then lyses a membrane holding chlorophenol red-β-D-galactopyranoside (CPRG, yellow), which is then catalyzed by β-galactosidase (LacZ) and converted to chlorophenol red (CPR, purple). This module can be implemented with multiple designs, as long as CPRG and β-galactosidase are initially in separate compartments (e.g., "one vessicle" has dye OR enzyme in the synthetic cell and the other component in outer solution, "two vessicle" has dye in one liposome and enzyme in another") and that lysing the membranes in the composite system bring CPRG and β-galactosidase together. See the [pH Cascade](../ph-cascade/spec.md), with PLA1 expressed in a [pH Sensing Cell](../ph-sensing-cell/spec.md), CPRG in separate liposomes, and the enzyme in the outer solution, for a concrete implementation.
 
-(color-change-reference-composition)=
+(reporter-color-change-reference-composition)=
 # Reference Composition
 
 :::::{tab-set}
@@ -31,7 +31,7 @@ flowchart TD
     MEMBRANE["Base Membrane: POPC/Chol"]
     REPORTER_LACZ_ENZYME["Reporter: LacZ Enzyme"]
 
-    P1_REPORT_COLOR_0(["Colorimetric Readout (mixing)"])
+    P1_REPORT_COLOR_0(["Color Change: Neutralization (mixing)"])
     COLOR["Color: CPR"]
 
     REPORTER_LACZ_ENZYME --> P1_REPORT_COLOR_0
@@ -48,30 +48,21 @@ flowchart TD
     class COLOR composed;
     class P1_REPORT_COLOR_0 process;
 
+    click GATED_PLA1_DNA "/docs/modules/lysis-pla1/spec"
     click MEMBRANE "/docs/modules/membrane-popc-chol/spec"
     click REPORTER_LACZ_ENZYME "/docs/modules/reporter-lacz-enzyme/spec"
-    click P1_REPORT_COLOR_0 "/docs/processes/colorimetric-readout/main"
+    click P1_REPORT_COLOR_0 "/docs/processes/color-change-neutralization/main"
 ```
 
 ::::
 <!-- /gen:composition-diagram -->
-::::{tab-item} Membrane
-
-:::{table} The membrane that PLA1 lyses.
-:label: comp-color-change-membrane
-
-| Membrane | Holds | Module |
-| --- | --- | --- |
-| POPC/cholesterol bilayer | CPRG, until PLA1 lyses it | [Base Membrane: POPC/Chol](../membrane-popc-chol/spec.md) |
-:::
-::::
 
 ::::{tab-item} DNA
 
 Constructs that express PLA1 under each signal gate. The gate is the regulatory DNA that the construct carries.
 
 :::{table} DNA constructs that express PLA1, by signal gate.
-:label: comp-color-change-dna
+:label: comp-reporter-color-change-dna
 
 | Name | Length | Gate | Format | File |
 | --- | --- | --- | --- | --- |
@@ -84,17 +75,44 @@ Constructs that express PLA1 under each signal gate. The gate is the regulatory 
 
 ::::
 
+
+::::{tab-item} Membrane
+
+:::{table} The membrane that PLA1 lyses.
+:label: comp-reporter-color-change-membrane
+
+| Membrane | Holds | Module |
+| --- | --- | --- |
+| POPC/cholesterol bilayer | CPRG, until PLA1 lyses it | [Base Membrane: POPC/Chol](../membrane-popc-chol/spec.md) |
+:::
+::::
 :::::
 
-(color-change-expected-behavior)=
+(reporter-color-change-expected-behavior)=
 # Expected Behavior
 
-(color-change-cells)=
+(reporter-color-change-absorbance)=
+## Absorbance
+
+CPRG (415 nm) and CPR (570 nm) can be measured at different wavelengths by UV-Vis Spectrophotometry. The ratio of absorbance of a sample at those two wavelengths can be used to estimate the raio of the two species. Use a standard curve to absolutely quantify their concentrations. CPR is a pH indicator, so its absorbance at 570 nm depends on the pH of the sample. 
+
+:::{table} Absorbance peaks and extinction coefficients of CPRG and CPR.
+:label: tbl-reporter-color-change-absorbance
+
+| Compound | Color | Absorbance peak | Extinction coefficient | Source |
+| --- | --- | --- | --- | --- |
+| CPRG | Yellow | 270 nm and 415 nm | Not reported | [Cayman Chemical, item 29707](https://www.caymanchem.com/product/29707) |
+| CPR, basic form | Purple | 572 nm | ≥45 000 M⁻¹ cm⁻¹ at 573 nm to 579 nm in 0.1 M NaOH | [Sigma-Aldrich, product 199524](https://www.sigmaaldrich.com/US/en/product/aldrich/199524) |
+:::
+
+Kinetic reads at 575 nm follow CPRG conversion over hours in [Co-Encapsulated Cell-Free PLA1 Expression in beta-Galactosidase GUVs](https://devnotes.nucleus.engineering/articles/01a12e24-46dc-761d-b020-f1f77cce78ba), [Triggered Lysis of beta-Galactosidase-Loaded GUVs by Cell-Free Expressed Phospholipase A1](https://devnotes.nucleus.engineering/articles/01a12d42-ca2e-70e7-b78b-66fcf11c400a) and [TetO-Regulated PLA1 Sensor in Vesicles: aTc Titration and Spatial Patterning](https://devnotes.nucleus.engineering/articles/01a1304b-1c56-7352-a082-ba84a2684f82).
+
+(reporter-color-change-cells)=
 ## Cells
 
-In the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), color is expected to stay yellow when the gating signal is absent (pH 7.6) and to turn purple when it is present (pH 6.3), after β-galactosidase is added during [color development](../../processes/colorimetric-readout/main.md).
+In the [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md), color is expected to stay yellow when the gating signal is absent (pH 7.6) and to turn purple when it is present (pH 6.3), after β-galactosidase is added during [color development](../../processes/color-change-neutralization/main.md).
 
-(color-change-requirements)=
+(reporter-color-change-requirements)=
 # Requirements
 
 Requires pT7 transcription and translation to express PLA1 (e.g. [Base Cytosol](../base-cytosol/spec.md)).
@@ -103,12 +121,14 @@ Requires a signal that gates PLA1 expression (e.g. [Detector: pH-Sensing](../det
 
 Requires a membrane (e.g., [Base Membrane](../membrane-popc-chol/spec.md)) with low leakiness.
 
-(color-change-implementations)=
+Requires neutral or basic pH for color to develop (see [Color Change: Neutralization](../../processes/color-change-neutralization/main.md)).
+
+(reporter-color-change-implementations)=
 # Implementations
 
 - [Colorimetric pH Sensor](../../implementations/colorimetric-ph-sensor/main.md)
 
-(color-change-constituent-modules)=
+(reporter-color-change-constituent-modules)=
 # Constituent Modules
 
 - [Reporter: LacZ Enzyme](../reporter-lacz-enzyme/spec.md) — converts released CPRG from yellow to purple

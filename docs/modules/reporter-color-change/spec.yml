@@ -2,14 +2,17 @@
 # `type:` names the module's own type in the published type order.
 # Operators: mixing = one compartment; packing = each keeps its own.
 
-module: color-change
+module: reporter-color-change
 title: "Color Change"
 type: ColorReporter
 
+# Base Cytosol is not an input. The page names it under Requirements as one example of a pT7
+# transcription and translation system, and the PLA1 template below links to Lysis: PLA1, which
+# composes Base Cytosol with the PLA1 DNA.
 inputs:
   gated-pla1-dna:
     title: "PLA1 template"
-    page: null
+    page: ../lysis-pla1/spec.md
   # The abstract meet of Substrate LUV: CPRG and Substrate SUV: CPRG. It has no page of its own;
   # the page lists the two populations under Constituent Modules.
   substrate-cprg:
@@ -28,8 +31,8 @@ process_steps:
   # so the implementations differ in the delivery, not in this step.
   - id: report-color
     process:
-      title: "Colorimetric Readout"
-      page: ../../processes/colorimetric-readout/main.md
+      title: "Color Change: Neutralization"
+      page: ../../processes/color-change-neutralization/main.md   # Scoped to the pH Cascade.
     operator: mixing
     operands: [reporter-lacz-enzyme, substrate-cprg, membrane, gated-pla1-dna]
     produces:

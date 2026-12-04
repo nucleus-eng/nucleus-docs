@@ -32,6 +32,8 @@ Every heading on a page under `docs/` has a unique label on the line above it, w
 
 Every internal link to a section uses that label, as `#<page-directory>-<section-slug>`, and never a bare `#slug`. A heading name such as Overview, Requirements or Expected Behavior is shared across many pages, MyST resolves a fragment by its global identifier and ignores the file path, and so a bare slug can land on a different page without any warning. A link to a whole page needs no fragment: `[Reporter: deGFP](../reporter-degfp/spec.md)`. Same-page links follow the same rule.
 
+Every new table has a label on the line after its caption, written `:label: tbl-<page-directory>-<slug>`. For example, `tbl-encapsulate-freeze-thaw-routes` labels the route table on the `encapsulate-freeze-thaw` page. A protocol step or another page links to the table as `#tbl-<page-directory>-<slug>`, in the same way as a heading label. A Bill of Materials table keeps its `bom-<process-directory>` label. An existing table without a label needs one only when something links to it.
+
 Renaming *or removing* a heading is a link change, because inbound anchors do not follow it. Deleting a section this guide bans — revision history, future work — is the common case.
 
 

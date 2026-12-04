@@ -102,8 +102,8 @@ LACZ_LIST = [{"title": "CPRG", "page": "../substrate-cprg/spec.md"},
 
 
 def test_an_enzyme_paired_by_page_passes():
-    docs = [src("color-change"), src("lacz", substrates=LACZ_LIST),
-            src("reporter-lacz", "color-change", inputs={
+    docs = [src("reporter-color-change"), src("lacz", substrates=LACZ_LIST),
+            src("reporter-lacz", "reporter-color-change", inputs={
                 "lacz": {"title": "LacZ", "page": "../lacz/spec.md"},
                 "substrate-cprg": {"title": "Substrate: CPRG", "page": "../substrate-cprg/spec.md"}})]
     out, checked = css.substrate_findings(docs)
@@ -113,9 +113,9 @@ def test_an_enzyme_paired_by_page_passes():
 def test_an_inherited_list_and_a_title_match_pass():
     # The enzyme input points at a module that refines the one with the list,
     # and the substrate has no page, so the match is by title, ignoring case.
-    docs = [src("color-change"), src("xyle", substrates=[{"title": "Catechol", "page": None}]),
+    docs = [src("reporter-color-change"), src("xyle", substrates=[{"title": "Catechol", "page": None}]),
             src("xyle-dna", "xyle"),
-            src("reporter-xyle", "color-change", inputs={
+            src("reporter-xyle", "reporter-color-change", inputs={
                 "enzyme": {"title": "XylE DNA", "page": "../xyle-dna/spec.md"},
                 "catechol": {"title": "catechol", "page": None}})]
     out, checked = css.substrate_findings(docs)
@@ -123,8 +123,8 @@ def test_an_inherited_list_and_a_title_match_pass():
 
 
 def test_a_substrate_not_on_the_list_is_reported():
-    docs = [src("color-change"), src("lacz", substrates=LACZ_LIST),
-            src("reporter-lacz", "color-change", inputs={
+    docs = [src("reporter-color-change"), src("lacz", substrates=LACZ_LIST),
+            src("reporter-lacz", "reporter-color-change", inputs={
                 "lacz": {"title": "LacZ", "page": "../lacz/spec.md"},
                 "catechol": {"title": "Catechol", "page": None}})]
     out, _ = css.substrate_findings(docs)
@@ -135,8 +135,8 @@ def test_a_substrate_not_on_the_list_is_reported():
 
 
 def test_a_member_with_no_listed_enzyme_is_not_checked():
-    docs = [src("color-change"),
-            src("reporter-xyle", "color-change", inputs={
+    docs = [src("reporter-color-change"),
+            src("reporter-xyle", "reporter-color-change", inputs={
                 "catecholase-dna": {"title": "Catecholase DNA template", "page": None},
                 "catechol": {"title": "Catechol", "page": None}})]
     out, checked = css.substrate_findings(docs)

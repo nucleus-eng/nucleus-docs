@@ -239,6 +239,21 @@ def strip_cross_references(text: str) -> str:
     return re.sub(r"\{(?:ref|numref|eq)\}`([^`<]*?<)?([^`>]+)>?`", repl, text)
 
 
+# A link to an anchor on the same page: [text](#label). Not an image.
+ANCHOR_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(#[^)\s]+\)")
+
+
+def strip_anchor_links(text: str) -> str:
+    """Reduce a same-page link, `[text](#label)`, to its text.
+
+    A step can point at a table or section on its own page, such as the route
+    table in the Overview. The PDF holds only the protocol, so that label does
+    not exist there and typst stops with "label does not exist". A lab-ready
+    sheet does not need clickable cross-references, so keep the words and drop
+    the link. Links to other pages are rewritten earlier, in absolutize_links."""
+    return ANCHOR_LINK_RE.sub(r"\1", text)
+
+
 SITE_CONFIG = Path("site.yml")
 
 # An inline Markdown link that is not an image: (text, target).
@@ -315,7 +330,7 @@ def build_protocol_markdown(title: str, hazard: Optional[List[str]],
         text = "\n".join(lines)
         if page is not None:
             text = absolutize_links(text, page, base_url)
-        return strip_cross_references(text)
+        return strip_anchor_links(strip_cross_references(text))
 
     fm = (
         "---\n"

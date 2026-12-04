@@ -65,7 +65,7 @@ project:
           hidden: true
         - file: ./docs/modules/ph-cascade/spec.md
           hidden: true
-        - file: ./docs/modules/color-change/spec.md
+        - file: ./docs/modules/reporter-color-change/spec.md
           hidden: true
         - file: ./docs/modules/gel-ulga/spec.md
           hidden: true
@@ -108,7 +108,7 @@ project:
           hidden: true
         - file: ./docs/processes/encapsulate-freeze-thaw/main.md
           hidden: true
-        - file: ./docs/processes/colorimetric-readout/main.md
+        - file: ./docs/processes/color-change-neutralization/main.md
           hidden: true
         - file: ./docs/processes/embed-thermal-setting/main.md
           hidden: true

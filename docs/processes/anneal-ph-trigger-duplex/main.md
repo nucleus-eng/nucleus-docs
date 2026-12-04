@@ -11,7 +11,7 @@ This page is a work in progress and not yet ready for use.
 (anneal-ph-trigger-duplex-overview)=
 # Overview
 
-Anneal pH Trigger Duplex hybridizes the pH-responsive strand (`pH-responsive-ssDNA-2`) and the trigger strand (`trigger-ssDNA-3`) in IDT duplex buffer. Each strand is dissolved to 100 µM in IDT duplex buffer, and the two stocks are mixed at a 3:1 volume ratio (pH-responsive : trigger), giving 75 µM pH-responsive strand and 25 µM trigger strand before annealing. An earlier design target called for 14.4 µM pH-responsive strand and 4.8 µM trigger strand ([Module Development Plan: DevCell-based pH sensor](https://devnotes.nucleus.engineering/articles/chicago-m1-5-1)); the executed protocol used the higher concentrations given here. The duplex is the sensing element of the [pH-Sensing Detector](../../modules/detector-ph/spec.md), which the [pH Sensing Cell](../../modules/ph-sensing-cell/spec.md) carries: acidification releases the trigger strand, which activates a toehold switch RNA ([Hwang et al., 2025](https://doi.org/10.1101/2025.11.16.688650)). The cooling program runs from 95 °C to 25 °C in about 7 h. The pH Sensing Cell uses the annealed duplex at a stock concentration of 25 µM. This is the concentration of the trigger strand.
+Anneal pH Trigger Duplex is a Protocol used to prepare the pH responsive element of the [pH Sensor Module](../../modules/detector-ph/spec.md). The pH-responsive strand (`pH-responsive-ssDNA-2`) is annealed to the trigger strand (`trigger-ssDNA-3`) in IDT duplex buffer. Each strand is dissolved to 100 µM in IDT duplex buffer and mixed at a 3:1 ratio (75 µM pH-responsive, 25 µM trigger). Acidification releases the trigger strand, which complements with a toehold switch RNA to activate expression of a downstream target gene ([Hwang et al., 2025](https://doi.org/10.1101/2025.11.16.688650)). The annealing program incubates the strands at a slow ramp from 95 °C to 25 °C in about 7 h. 
 
 ::::{attention} Genetically Encoded Components
 :class: dropdown
@@ -59,7 +59,7 @@ The two oligonucleotides, a thermocycler, and nuclease-free tubes are also requi
 | --- | --- | --- | --- |
 | Denature | 95 °C | 95 °C | 5 min hold |
 | Cool to Tm | 95 °C | 52 °C (Tm) | 2 min |
-| Slow cool | 52 °C (Tm) | 42 °C (Tm − 10 °C) | 30 min |
+| Anneal | 52 °C (Tm) | 42 °C (Tm − 10 °C) | 30 min |
 | Cool to room temperature | 42 °C | 25 °C | 2 min |
 :::
 
