@@ -5,6 +5,10 @@ The lab-ready PDF copied checklist lines as written, so a relative link such as
 own disk (#277). These pin the rewrite: a page link becomes its published URL,
 any other relative target is reduced to its text, and absolute links and
 anchors are left alone.
+
+A same-page anchor link is a separate case. The PDF holds only the protocol, so
+an anchor to a table in the Overview points at a label that is not there, and
+typst fails the render. `strip_anchor_links` reduces it to its text.
 """
 
 import importlib.util
@@ -87,6 +91,26 @@ def test_site_url_is_none_without_the_key(tmp_path):
     config.write_text("site:\n  template: book-theme\n", encoding="utf-8")
     assert bp.site_url(config) is None
     assert bp.site_url(tmp_path / "absent.yml") is None
+
+
+def test_same_page_anchor_link_keeps_only_its_text():
+    text = "Use the volume in [the route table in the Overview](#tbl-routes)."
+    assert bp.strip_anchor_links(text) == "Use the volume in the route table in the Overview."
+
+
+def test_anchor_stripping_leaves_urls_published_pages_and_images_alone():
+    text = (f"[vendor](https://www.stemcell.com/x#top) [page]({BASE}/docs/processes/x/main#y) "
+            "![fig](schematic.png) - [ ] a checklist box")
+    assert bp.strip_anchor_links(text) == text
+
+
+def test_protocol_markdown_carries_no_same_page_anchor_link():
+    checklist = ["- [ ] Pellet the liposomes. Centrifuge at the speed in "
+                 "[the table in the Overview](#tbl-routes)."]
+    md = bp.build_protocol_markdown("Encapsulation: Freeze-Thaw", None, checklist,
+                                    "encapsulate-freeze-thaw", page=PAGE, base_url=BASE)
+    assert "](#" not in md
+    assert "at the speed in the table in the Overview." in md
 
 
 def test_protocol_markdown_carries_no_relative_link():
