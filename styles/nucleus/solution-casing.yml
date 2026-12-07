@@ -1,0 +1,13 @@
+extends: existence
+message: "Use 'inner solution' and 'outer solution' (house casing), capitalizing only the first word of a sentence. Found '%s'."
+level: error
+ignorecase: false
+nonword: true
+# Vale has no lookbehind, so the second token carries the character and space before the term.
+# The first token flags a capital S anywhere: 'Outer Solution' is wrong even at the start of a sentence.
+# The second token flags a capital first letter only when a word comes before it on the line.
+# A term that opens a sentence, heading, table cell, list item or tab title has no word before it, so
+# 'Outer solution' there is not matched.
+tokens:
+  - '\b(?:[Oo]uter|[Ii]nner) Solutions?\b'
+  - '[A-Za-z0-9,;)\]] (?:Outer|Inner) solutions?\b'
