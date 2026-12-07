@@ -110,6 +110,12 @@ process_steps:
       30, 6 and 1 mM). tRNA is in nuclease-free water and gives none. The sums are
       HEPES-KOH 59.6 mM, potassium chloride 17.4 mM, magnesium acetate 8.58 mM,
       magnesium chloride 1.2 mM, TCEP 1.30 mM and glycerol 36 mL/L, and they are
-      written on spec.md. They are not `finals`, because no source states them.
+      written on spec.md. Glycerol is written there as 490 mM and 45 ug/uL: 36 mL/L
+      times a density of 1.261 g/mL is 45.4 g/L, and 45.4 g/L over a molar mass of
+      92.094 g/mol is 0.493 M, both rounded to two significant figures, the precision
+      of the 36 mL/L. The density and the molar mass come from the Wikipedia article
+      on glycerol (https://en.wikipedia.org/wiki/Glycerol), which is a secondary
+      source. The sums are not `finals`. No source states them, and the schema writes
+      `finals` only where a source states one, so a derived figure does not go there.
       The storage buffer of the RNase inhibitor is documented nowhere, so the sums
       leave it out.

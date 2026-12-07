@@ -82,7 +82,7 @@ PMix is added at 1.2 µL per 10 µL reaction, a 0.12× dilution from its stock: 
 | | Valine (Val) | 117.1 g/mol | 0.3 mM | 35.1 ng/µL |
 | Stabilizers | Spermidine | 145.25 g/mol | 2 mM | 290 ng/µL |
 | | TCEP-HCl | 286.65 g/mol | 1.30 mM | 373 ng/µL |
-| | Glycerol | | 36 mL/L | |
+| | Glycerol | 92.094 g/mol | 490 mM | 45 µg/µL |
 | Cofactors | Creatine Phosphate | 327.14 g/mol | 20 mM | 6.54 µg/µL |
 | | Folinic Acid | 511.5 g/mol | 0.02 mM | 10.2 ng/µL |
 | Ribonucleics | tRNA |  |  | 3.5 µg/µL |
@@ -126,6 +126,8 @@ PMix is added at 1.2 µL per 10 µL reaction, a 0.12× dilution from its stock: 
 :::
 
 The buffer rows above are sums over the components. SMix fills 0.30 of the reaction, PMix 0.12, ribosomes 0.18 and tRNA 0.10, from the volumes in [Assemble Base Cytosol](../../processes/assemble-base-cytosol/main.md). PMix is in [Protein Buffer](../../processes/make-protein/prep-consumables/main.md) with 30 % glycerol, and ribosomes are in the Ribosome Buffer of [Make Ribosomes](../../processes/make-ribosomes/main.md). tRNA is in nuclease-free water, so its formulation adds no buffer. The sums leave out the storage buffer of the optional RNase inhibitor.
+
+Glycerol is the one buffer component that a source gives as a volume fraction. The Protein Buffer is 30 % glycerol, so PMix brings 36 mL/L (3.6 % v/v) into the reaction. The Final Reaction table converts that figure to a molar and a mass concentration with a density of 1.261 g/mL and a molar mass of 92.094 g/mol. Both values come from the [Wikipedia article on glycerol](https://en.wikipedia.org/wiki/Glycerol), which is a secondary source. 36 mL/L times 1.261 g/mL is 45.4 g/L, and 45.4 g/L divided by 92.094 g/mol is 0.493 M. The table rounds both results to two significant figures, the precision of the 36 mL/L.
 
 :::{table} Buffer contributions to Base Cytosol at reaction concentration. Each value is the concentration in the component's buffer times the fraction of the reaction that the component fills. A blank cell means the buffer has none of that molecule.
 :label: tbl-base-cytosol-buffer-contributions
