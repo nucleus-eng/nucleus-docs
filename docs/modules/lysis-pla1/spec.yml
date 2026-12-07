@@ -19,7 +19,7 @@
 # stitching, written `::`, joins operands in order into one polymer; it is
 # associative and not commutative,
 # and it is homogeneous — DNA stitched to DNA is DNA (signature.md:214, main ada4ea5;
-# this read :286 until 2026-09-21, which is a paragraph about undeclared types). So
+# this read :286 earlier, which is a paragraph about undeclared types). So
 # `LuxR-PLA1` is `luxR-cassette :: pla1-cds`, a DIFFERENT DNA Module that contains
 # PLA1, not this Module in a different setting. See the open entry below.
 #
@@ -57,7 +57,7 @@ process_steps:
       id: lysis-pla1
       title: "Lysis: PLA1"
       page: ../lysis-pla1/spec.md
-    # SCALE-FREE, 2026-10-05. "5 % of the reaction" was already a volume fraction and
+    # SCALE-FREE. "5 % of the reaction" was already a volume fraction and
     # is now written as one. It is the shape R38 generalized from.
     finals:
       pla1-dna: {value: 14, unit: "ng/µL"}

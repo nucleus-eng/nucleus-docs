@@ -65,7 +65,7 @@ process_steps:
       id: membrane-pore-cx43
       title: "Membrane Pore: Cx43"
       page: ../membrane-pore-cx43/spec.md
-    # SCALE-FREE, 2026-10-05, under R36/R37/R38. Volumes out, fractions in:
+    # SCALE-FREE, under R36/R37/R38. Volumes out, fractions in:
     # fraction x stock = final, and 0.05 x 40 000 U/mL returns the 2000 U/mL this
     # source states. NOTE this is HALF ../membrane-pore-ahly/spec.yml's RNase
     # inhibitor at twice the scale, which the volumes hid: both pages wrote "1 uL".
