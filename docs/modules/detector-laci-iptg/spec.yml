@@ -15,7 +15,7 @@
 # THIS MODULE IS BUILT ON PURExpress, NOT ON BASE CYTOSOL. Solutions A and B are a
 # commercial kit and have no module page, so they are operands with `page: null`
 # rather than a reference to ../base-cytosol/spec.md. That is a real difference
-# between this Module and every other detector in the corpus, not a shortcut.
+# between this Module and every other detector, not a shortcut.
 #
 # IPTG IS EXCLUDED. It is the analyte this Module detects, not a constituent. See
 # the questions at the foot of this file.
@@ -84,7 +84,7 @@ process_steps:
     notes: >
       Both DNA constructs have confirmed files in nucleus-eng/DNA —
       detectors/pOpen-lacI.gb at 2877 bp and detectors/pOpen-pT7-lacO.gb at 2958 bp.
-      That is unusual in this corpus: most construct-bearing pages flag their
+      That is unusual: most construct-bearing pages flag their
       sequences as absent from that repository.
 
 open:
@@ -111,5 +111,5 @@ open:
       module page, so their composition is not machine-readable anywhere in this
       corpus. Every other detector builds on ../base-cytosol/spec.md, whose five
       constituents are named. This Module's equivalent is two opaque operands, and a
-      tool comparing detectors across the corpus will see the difference as missing
+      tool comparing detectors will see the difference as missing
       data rather than as a different kit.

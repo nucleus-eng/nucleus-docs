@@ -114,7 +114,7 @@ open:
       that check can fail on a construct that does contain it. The two are the same
       question only when nobody has rotated the origin into the middle of the feature.
       What is not settled is where the stitched Modules get their pages. No page in
-      this corpus is currently the owner of `LuxR-PLA1` or `TetO-PLA1` as objects in
+      this set of docs is currently the owner of `LuxR-PLA1` or `TetO-PLA1` as objects in
       their own right; both are listed as constructs on pages about something else.
   - id: no-result-isolates-this-module
     question: >

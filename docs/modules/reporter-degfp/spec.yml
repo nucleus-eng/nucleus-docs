@@ -89,7 +89,7 @@ process_steps:
     notes: >
       This construct has a confirmed file in nucleus-eng/DNA —
       reporters/pOpen-deGFP.gbk, 2812 bp — which puts it in the minority. Most
-      construct-bearing pages in this corpus flag their sequences as absent from that
+      construct-bearing pages flag their sequences as absent from that
       repository. ../detector-laci-iptg/spec.yml is the other page written in this
       pass whose constructs resolve.
 
@@ -122,7 +122,7 @@ open:
     question: >
       OPENED AS `page: null` RATHER THAN AS A NEW PAGE. This
       Module is read on combined green 488 nm and red 561 nm fluorescence
-      channels, per its own page. No process directory in this corpus describes
+      channels, per its own page. No process directory describes
       that, and 21 of 76 steps already name a process with no page, so the gap is
       recorded rather than papered over.
       WRITING ONE TO SATISFY A VALIDATOR IS WHAT CAUSED THE DEFECT THIS REPLACES.

@@ -33,7 +33,7 @@ signature:
   produces:
     type: Measurement
     note: >
-      A reading, not a Component. This corpus has no page for that type.
+      A reading, not a Component. No page exists for that type.
 
 open:
   - id: an-assay-returns-a-reading
