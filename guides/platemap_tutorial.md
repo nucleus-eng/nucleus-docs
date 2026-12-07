@@ -30,6 +30,7 @@ Create a blank plate map in the spreadsheet editor of your choice. An example of
 - `Type` — **must be** one of:
     - `Sample`
     - `Standard` — use for Fluorescein
+    - `Blank`
     - `Control`, `Positive Control` or `Negative Control`
     
     :::{note}
