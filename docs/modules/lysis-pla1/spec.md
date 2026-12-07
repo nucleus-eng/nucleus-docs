@@ -138,6 +138,11 @@ Do not add Gramicidin A to a colorimetric cascade. See [Expected Behavior](#lysi
 
 - pH Demo: the lysis step, expressed from the `pT7-toehold9-PLA1` template.
 
+(lysis-pla1-constituent-modules)=
+# Constituent Modules
+
+- [Base Cytosol](../base-cytosol/spec.md) — the cytosol the PLA1 template and OptiPrep are added to in the aTc-gated, pH-gated, theophylline-gated and ungated runs
+
 # Supported by
 
 [DevNotes](https://devnotes.nucleus.engineering) that support this specification include:
