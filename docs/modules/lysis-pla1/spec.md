@@ -17,7 +17,7 @@ This page is a work in progress and not yet ready for use.
 :::
 
 :::{attention} PLA1 is characterized only through a color readout
-One configuration removes the sensing circuit: constitutive expression in Base Cytosol, described under Expected Behavior.
+One configuration removes the sensing circuit: constitutive expression in Base Cytosol.
 
 No result isolates PLA1 from the CPRG/LacZ readout. No result comes from a direct measure of membrane rupture or of enzyme activity. No efficiency figure exists for PLA1 in any configuration.
 :::
