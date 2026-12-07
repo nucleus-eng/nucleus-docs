@@ -106,7 +106,7 @@ The lipid–oil mixture can be used immediately after cooling to room temperatur
 - [ ] Dispose of chloroform waste following applicable chemical safety guidelines.
 
 (build-base-cell-2-assemble-the-outer-solution)=
-## 2. Assemble the Outer Solution
+## 2. Assemble the outer solution
 
 - [ ] Mix 2 M glucose and water as below. This makes 1 mL of 1140 mM glucose, which is enough for three encapsulations.
 
@@ -129,7 +129,7 @@ The outer solution must read 100 mOsm/kg to 150 mOsm/kg lower than the inner sol
 :::
 
 (build-base-cell-3-assemble-the-inner-solution)=
-## 3. Assemble the Inner Solution
+## 3. Assemble the inner solution
 
 The inner solution is Base Cytosol with Optiprep. Each reaction is 40 µL: 10 µL goes to the osmometer, and the remaining 30 µL is what one encapsulation takes.
 

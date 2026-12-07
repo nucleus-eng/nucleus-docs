@@ -117,7 +117,7 @@ The duplex is annealed in IDT duplex buffer by [Anneal pH Trigger Duplex](../../
 :::
 ::::
 
-::::{tab-item} Outer Solution
+::::{tab-item} Outer solution
 
 :::{table} Suspension buffer, the outer solution in which the pH Sensing Cell is prepared. Its pH is 8, and its osmolarity is 1170 mOsm/kg to 1180 mOsm/kg.
 :label: comp-ph-sensing-cell-outer-solution

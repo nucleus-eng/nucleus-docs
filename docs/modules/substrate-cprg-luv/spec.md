@@ -21,7 +21,7 @@ This page is a work in progress and not yet ready for use.
 
 :::::{tab-set}
 
-::::{tab-item} Inner Solution
+::::{tab-item} Inner solution
 
 :::{table} Inner solution of Substrate LUV: CPRG.
 :label: comp-substrate-cprg-luv-inner-solution
@@ -50,7 +50,7 @@ The Tris 1 M, HEPES, 1.15 M buffer stock is 1 M Tris and 1.15 M HEPES at pH 8, a
 :::
 ::::
 
-::::{tab-item} Outer Solution
+::::{tab-item} Outer solution
 
 :::{table} Outer solution (pH about 8, its osmolarity between 1170 mOsm/kg and 1180 mOsm/kg).
 :label: comp-substrate-cprg-luv-outer-solution

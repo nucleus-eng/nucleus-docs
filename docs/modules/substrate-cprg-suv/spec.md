@@ -21,7 +21,7 @@ This page is a work in progress and not yet ready for use.
 
 :::::{tab-set}
 
-::::{tab-item} Inner Solution
+::::{tab-item} Inner solution
 
 :::{table} Inner solution of Substrate SUV: CPRG.
 :label: comp-substrate-cprg-suv-inner-solution
@@ -50,7 +50,7 @@ The final concentrations are taken from [Substrate LUV: CPRG](../substrate-cprg-
 :::
 ::::
 
-::::{tab-item} Outer Solution
+::::{tab-item} Outer solution
 
 :::{table} Outer solution (pH about 8, its osmolarity between 1170 mOsm/kg and 1180 mOsm/kg).
 :label: comp-substrate-cprg-suv-outer-solution
