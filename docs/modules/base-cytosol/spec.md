@@ -51,9 +51,11 @@ PMix is added at 1.2 µL per 10 µL reaction, a 0.12× dilution from its stock: 
 
 | Category | Molecule | Molecular Weight | Concentration (molar) | Concentration (mass) |
 |----------|----------|------------------|-----------------------|----------------------|
-| Buffers | HEPES-KOH | 238.3 g/mol | 50 mM | 11.9 µg/µL |
+| Buffers | HEPES-KOH | 238.3 g/mol | 59.6 mM | 14.2 µg/µL |
 | | Potassium Glutamate | 203.23 g/mol | 100 mM | 20.3 µg/µL |
-| | Magnesium Acetate | 214.45 g/mol | 7.5 mM | 1.61 µg/µL |
+| | Potassium Chloride | 74.55 g/mol | 17.4 mM | 1.30 µg/µL |
+| | Magnesium Acetate | 214.45 g/mol | 8.58 mM | 1.84 µg/µL |
+| | Magnesium Chloride | 203.3 g/mol | 1.2 mM | 244 ng/µL |
 | Nucleotides | rATP |  | 2 mM |  |
 | | rGTP | | 2 mM | |
 | | rCTP | | 1 mM | |
@@ -79,7 +81,8 @@ PMix is added at 1.2 µL per 10 µL reaction, a 0.12× dilution from its stock: 
 | | Tyrosine (Tyr) | 181.2 g/mol | 0.3 mM | 54.4 ng/µL |
 | | Valine (Val) | 117.1 g/mol | 0.3 mM | 35.1 ng/µL |
 | Stabilizers | Spermidine | 145.25 g/mol | 2 mM | 290 ng/µL |
-| | TCEP-HCl | 286.65 g/mol | 1 mM | 287 ng/µL |
+| | TCEP-HCl | 286.65 g/mol | 1.30 mM | 373 ng/µL |
+| | Glycerol | | 36 mL/L | |
 | Cofactors | Creatine Phosphate | 327.14 g/mol | 20 mM | 6.54 µg/µL |
 | | Folinic Acid | 511.5 g/mol | 0.02 mM | 10.2 ng/µL |
 | Ribonucleics | tRNA |  |  | 3.5 µg/µL |
@@ -120,6 +123,26 @@ PMix is added at 1.2 µL per 10 µL reaction, a 0.12× dilution from its stock: 
 | | NDK | 93.0 kDa | 0.0206 µM | 1.9 ng/µL |
 | | PPiase | 118.2 kDa | 0.0162 µM | 1.9 ng/µL |
 | Transcription | T7RNAP | 98.9 kDa | 0.188 µM | 18.7 ng/µL |
+:::
+
+The buffer rows above are sums over the components. SMix fills 0.30 of the reaction, PMix 0.12, ribosomes 0.18 and tRNA 0.10, from the volumes in [Assemble Base Cytosol](../../processes/assemble-base-cytosol/main.md). PMix is in [Protein Buffer](../../processes/make-protein/prep-consumables/main.md) with 30 % glycerol, and ribosomes are in the Ribosome Buffer of [Make Ribosomes](../../processes/make-ribosomes/main.md). tRNA is in nuclease-free water, so its formulation adds no buffer. The sums leave out the storage buffer of the optional RNase inhibitor.
+
+:::{table} Buffer contributions to Base Cytosol at reaction concentration. Each value is the concentration in the component's buffer times the fraction of the reaction that the component fills. A blank cell means the buffer has none of that molecule.
+:label: tbl-base-cytosol-buffer-contributions
+
+| Molecule | SMix | PMix (Protein Buffer) | Ribosomes (Ribosome Buffer) | RNase inhibitor (optional) |
+| -------- | ---- | --------------------- | --------------------------- | -------------------------- |
+| HEPES-KOH | 50 mM | 6 mM | 3.6 mM | Not documented |
+| Potassium Glutamate | 100 mM | | | Not documented |
+| Potassium Chloride | | 12 mM | 5.4 mM | Not documented |
+| Magnesium Acetate | 7.5 mM | | 1.08 mM | Not documented |
+| Magnesium Chloride | | 1.2 mM | | Not documented |
+| TCEP-HCl | 1 mM | 0.12 mM | 0.18 mM | Not documented |
+| Glycerol | | 36 mL/L | | Not documented |
+:::
+
+:::{attention}
+@Editor: state the composition of the RNase inhibitor's storage buffer. The concentrations above leave it out.
 :::
 ::::
 
