@@ -37,7 +37,7 @@ Release: 23 July 2025
 
 # Tutorials
 
-- [Nucleus Hub](https://www.notion.so/Nucleus-Hub-22dae616eb51802f9e99f51193a30a15?pvs=21) is added to help users get started with [Nucleus Hub](https://bnext.bio/hub).
+- [Nucleus Hub](https://www.notion.so/Nucleus-Hub-22dae616eb51802f9e99f51193a30a15?pvs=21) is added to help users get started with Nucleus Hub.
 - [Developer Notes](https://www.notion.so/Developer-Notes-22dae616eb5180bc9e76dc87f9af0e0e?pvs=21) is added to help users get started with [DevNotes](https://devnotes.bnext.bio/). If you’re interested in learning more about DevNotes, read [here](https://devnotes.bnext.bio/contribute).
 
 # Software
