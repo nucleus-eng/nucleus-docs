@@ -71,7 +71,7 @@ The lipid–oil mixture can be used immediately after cooling to room temperatur
 - [ ]  Dispose of chloroform waste following applicable chemical safety guidelines.
 
 (reporter-degfp-assemble-outer-solutions)=
-### Assemble Outer Solutions
+### Assemble outer solutions
 
 - [ ]  Prepare 1.5 mL microcentrifuge tubes labeled with the appropriate reaction.
 - [ ]  Mix glucose stock solution and water according to the following table:

@@ -50,7 +50,7 @@ flowchart TD
 ::::
 <!-- /gen:composition-diagram -->
 
-::::{tab-item} Inner Solution
+::::{tab-item} Inner solution
 
 :::{table}
 :label: comp-inner-solution
@@ -81,7 +81,7 @@ flowchart TD
 See [Base Membrane](../membrane-popc-chol/spec.md) for the full membrane spec.
 ::::
 
-::::{tab-item} Outer Solution
+::::{tab-item} Outer solution
 
 :::{table}
 :label: comp-outer-solution

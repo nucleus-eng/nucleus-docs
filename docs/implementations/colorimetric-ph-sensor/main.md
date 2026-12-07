@@ -21,7 +21,7 @@ The Colorimetric pH Sensor is an Implementation combining [pH Sensing Cells](../
 (colorimetric-ph-sensor-solution-assay)=
 ## Solution Assay
 
-The solution assay runs in a 384-well square plate with 60 µL per well. The pH 6.3 condition replaces the Tris 1M, HEPES 1.15M buffer stock with a buffer mix for pH 6.3, the composition of which can be found in the Outer Solution tab of the [pH Cascade](../../modules/ph-cascade/spec.md).
+The solution assay runs in a 384-well square plate with 60 µL per well. The pH 6.3 condition replaces the Tris 1M, HEPES 1.15M buffer stock with a buffer mix for pH 6.3, the composition of which can be found in the outer solution tab of the [pH Cascade](../../modules/ph-cascade/spec.md).
 
 :::{table} Assembly of a 60 µL well in the solution assay.
 :label: tbl-colorimetric-ph-sensor-well

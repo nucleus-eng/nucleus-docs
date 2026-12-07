@@ -205,7 +205,7 @@ The [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) is used in place of the
 :::
 ::::
 
-::::{tab-item} Outer Solution
+::::{tab-item} Outer solution
 
 :::{table} Outer solution of the pH Cascade, as a fraction of the assay volume. The pH 7.6 arm takes the Tris 1M, HEPES 1.15 M buffer stock, and the pH 6.3 arm takes the buffer mix for pH 6.3.
 :label: comp-ph-cascade-outer-solution

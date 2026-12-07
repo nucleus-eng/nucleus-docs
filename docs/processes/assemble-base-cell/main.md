@@ -40,9 +40,9 @@ See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membr
 
 | **Component**  | **Volume (µL)** |
 | -------------- | --------------- |
-| Inner Solution | 30              |
+| Inner solution | 30              |
 | Lipid-oil      | 150             |
-| Outer Solution | 300             |
+| Outer solution | 300             |
 
 :::
 
@@ -109,7 +109,7 @@ The lipid–oil mixture can be used immediately after cooling to room temperatur
 - [ ] Dispose of chloroform waste following applicable chemical safety guidelines.
 
 (assemble-base-cell-assemble-outer-solutions)=
-## Assemble Outer Solutions
+## Assemble outer solutions
 
 - [ ] Prepare 1.5 mL microcentrifuge tubes labeled with the appropriate reaction.
 - [ ] Prepare outer solution by mixing glucose stock solution and water. The table is a starting recipe; the target is a reading, set in the note below:
@@ -117,7 +117,7 @@ The lipid–oil mixture can be used immediately after cooling to room temperatur
 :::{table} Outer solution, starting recipe: 1140 mM glucose. A glucose concentration is not a reading of osmotic concentration: this solution is expected to read about 1275 mOsm/kg, scaled from one reading in [Nucleus Base Cell Testing](https://devnotes.nucleus.engineering/articles/base-cell-01) and not measured. Adjust it to your inner solution's reading, as the note below says.
 :name: os-prep
 
-| **Component**     | **Outer Solution (µL)** |
+| **Component**     | **Outer solution (µL)** |
 | ----------------- | ----------------------- |
 | **Glucose (2 M)** | 570                     |
 | **Water**         | 430                     |
@@ -132,7 +132,7 @@ Measure the osmotic concentration of your inner solution, and adjust the outer s
 :::
 
 (assemble-base-cell-encapsulate-inner-solution)=
-## Encapsulate Inner Solution
+## Encapsulate inner solution
 
 - [ ] Allow lipid-oil mixture to come to room temperature as you perform these next steps.
 - [ ] For each liposome encapsulation, set up a 1.5 mL tube rack with two 1.5 mL microcentrifuge tubes. Number the tubes according to the number of reactions assembled. Label the two tubes for each reaction:
