@@ -60,7 +60,6 @@ process_steps:
     # SCALE-FREE, 2026-10-05. "5 % of the reaction" was already a volume fraction and
     # is now written as one. It is the shape R38 generalized from.
     finals:
-      pla1-dna: {value: 14, unit: "ng/µL"}
       base-cytosol: {value: 1, unit: "fold"}
     fractions:
       optiprep: 0.05
