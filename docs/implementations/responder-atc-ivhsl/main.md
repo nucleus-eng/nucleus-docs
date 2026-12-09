@@ -36,7 +36,7 @@ aTc activates BjaI expression by relieving TetR repression. BjaI converts SAM an
 
 ::::{tab-item} Module Dependencies
 
-The Detector and Emitter Modules are composed at the DNA level: their DNA is stitched into one construct. The cytosol then receives that construct, and the membrane closes around the result.
+The Detector and Emitter Modules are composed at the DNA level: their DNA is stitched into one construct. The Detector also contributes its protein, TetR, which enters directly when the cytosol is assembled. The cytosol then receives the construct and the protein, and the membrane closes around the result.
 
 ```mermaid
 flowchart TD
@@ -52,12 +52,13 @@ flowchart TD
     P3_ENCAPSULATE_0(["Encapsulation: Phase Transfer (packing)"])
     RESPONDER_CELL["Responder Cell"]
 
-    DETECTOR_TETR_ATC --> P1_STITCH_0
-    EMITTER_IVHSL --> P1_STITCH_0
+    DETECTOR_TETR_ATC -->|"DNA"| P1_STITCH_0
+    EMITTER_IVHSL -->|"DNA"| P1_STITCH_0
     P1_STITCH_0 --> RESPONDER_DNA
 
     BASE_CYTOSOL --> P2_ASSEMBLE_0
     RESPONDER_DNA --> P2_ASSEMBLE_0
+    DETECTOR_TETR_ATC -->|"TetR protein"| P2_ASSEMBLE_0
     P2_ASSEMBLE_0 --> RESPONDER_CYTOSOL
 
     RESPONDER_CYTOSOL --> P3_ENCAPSULATE_0
@@ -244,7 +245,6 @@ Every component of the M9-cell solution is diluted by the factor 1 − f, includ
 
 - [Assemble Base Cytosol](../../processes/assemble-base-cytosol/main.md)
 - [Encapsulation: Phase Transfer](../../processes/assemble-base-cell/main.md)
-- [Build a Base Cell](../../processes/build-base-cell/main.md)
 
 (responder-atc-ivhsl-protocol-as-run)=
 # Protocol as run
