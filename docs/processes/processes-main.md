@@ -87,6 +87,7 @@ flowchart LR
 
 - [Protein Gel](./protein-gel/main.md)
 - [Pierce660 Assay](./pierce660/main.md)
+- [Microscopy Readout](./microscopy-readout/main.md)
 
 ## Cascade Processes
 

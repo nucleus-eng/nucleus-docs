@@ -245,6 +245,7 @@ Every component of the M9-cell solution is diluted by the factor 1 − f, includ
 
 - [Assemble Base Cytosol](../../processes/assemble-base-cytosol/main.md)
 - [Encapsulation: Phase Transfer](../../processes/assemble-base-cell/main.md)
+- [Microscopy Readout](../../processes/microscopy-readout/main.md)
 
 (responder-atc-ivhsl-protocol-as-run)=
 # Protocol as run
