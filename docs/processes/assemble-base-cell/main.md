@@ -11,8 +11,6 @@ Emulsion phase transfer is a general method for encapsulating an aqueous inner s
 
 Each [Module specification](../../modules/modules-main.md) gives its own reference composition, outer solution requirements, and expected behavior once encapsulated. This page covers the encapsulation process given those parameters.
 
-The outer solution is a glucose solution in water. It sets the osmotic gradient while the liposomes form. Where a Module goes on to a co-culture, the liposomes are then added to the growth medium of the other cells, so the medium around them differs from the formation outer solution. The [Responder: aTc → GFP](../../implementations/responder-atc-ivhsl/main.md) Implementation, with its [Detector: tetR-aTc](../../modules/detector-tetr-atc/spec.md) and [Emitter: IV-HSL](../../modules/emitter-ivhsl/spec.md) Modules, uses this process that way.
-
 ::::::{danger} Hazardous Materials
 :class: dropdown
 :icon: false
@@ -30,10 +28,10 @@ The outer solution is a glucose solution in water. It sets the osmotic gradient 
 | ------------ | --------------------- | ------------------------ | --------------------------- | ------------------ |
 | POPC         | 699.3                 | 760.076                  | 25                          | 162.01             |
 | Cholesterol  | 299.7                 | 386.654                  | 50                          | 17.66              |
-| Liss-Rhod PE | 1                     | 1301.71                  | 1                           | 9.92               |
+| Fluorescent lipid | 1                   | Set by the label         | 1                           | Set by the label   |
 :::
 
-The fluorescent lipid label is a choice. To use 18:0 Cyanine 5.5 PE in place of Liss-Rhod PE, add 10.41 µL of a 1 mg/mL stock (MW 1366.32 g/mol, 1 mmol/mol) and keep the POPC and cholesterol volumes. See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membrane spec and every dye option.
+The fluorescent lipid is a label of your choice. Its molecular weight and volume depend on the label. At 1 mmol/mol and a 1 mg/mL stock, 18:1 Liss-Rhod PE (1301.71 g/mol) takes 9.92 µL and 18:0 Cyanine 5.5 PE (1366.32 g/mol) takes 10.41 µL. Keep the POPC and cholesterol volumes. See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membrane spec and every dye option.
 
 ::::
 
@@ -45,7 +43,7 @@ The fluorescent lipid label is a choice. To use 18:0 Cyanine 5.5 PE in place of 
 | -------------- | --------------- |
 | Inner Solution | 30              |
 | Lipid-oil      | 150             |
-| Outer Solution (glucose) | 300     |
+| Outer Solution | 300     |
 
 :::
 
