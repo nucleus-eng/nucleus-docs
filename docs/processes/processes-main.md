@@ -35,7 +35,7 @@ flowchart TB
 ```
 
 - [Encapsulation: Phase Transfer](./assemble-base-cell/main.md)
-    - [Protocol: Inverted Emulsion](./assemble-base-cell/protocol-guv.md), a second protocol for giant unilamellar vesicles
+    - [Protocol: Inverted Emulsion](./assemble-base-cell/protocol-guv.md), a draft alternative for giant unilamellar vesicles, not yet ready for use
 
 ## Base Cytosol Processes
 

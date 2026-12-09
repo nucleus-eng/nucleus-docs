@@ -1,6 +1,7 @@
 ---
 title: "Encapsulation: Phase Transfer"
 subtitle: "Process"
+status: validated-published
 ---
 
 (assemble-base-cell-overview)=
@@ -9,6 +10,8 @@ subtitle: "Process"
 Emulsion phase transfer is a general method for encapsulating an aqueous inner solution (e.g., [Cytosol](../../modules/base-cytosol/spec.md)) inside a lipid bilayer to form liposomes. In this protocol, you will prepare your lipid mixture, form a water-in-oil emulsion from your inner solution and lipid mixture, and transfer that emulsion across an oil–water interface into an outer solution, yielding liposomes.
 
 Each [Module specification](../../modules/modules-main.md) gives its own reference composition, outer solution requirements, and expected behavior once encapsulated. This page covers the encapsulation process given those parameters.
+
+The outer solution is a glucose solution in water. It sets the osmotic gradient while the liposomes form. Where a Module goes on to a co-culture, the liposomes are then added to the growth medium of the other cells, so the medium around them differs from the formation outer solution. The [Responder: aTc → GFP](../../implementations/responder-atc-ivhsl/main.md) Implementation, with its [Detector: tetR-aTc](../../modules/detector-tetr-atc/spec.md) and [Emitter: IV-HSL](../../modules/emitter-ivhsl/spec.md) Modules, uses this process that way.
 
 ::::::{danger} Hazardous Materials
 :class: dropdown
@@ -30,7 +33,7 @@ Each [Module specification](../../modules/modules-main.md) gives its own referen
 | Liss-Rhod PE | 1                     | 1301.71                  | 1                           | 9.92               |
 :::
 
-See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membrane spec.
+The fluorescent lipid label is a choice. To use 18:0 Cyanine 5.5 PE in place of Liss-Rhod PE, add 10.41 µL of a 1 mg/mL stock (MW 1366.32 g/mol, 1 mmol/mol) and keep the POPC and cholesterol volumes. See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membrane spec and every dye option.
 
 ::::
 
@@ -42,7 +45,7 @@ See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membr
 | -------------- | --------------- |
 | Inner Solution | 30              |
 | Lipid-oil      | 150             |
-| Outer Solution | 300             |
+| Outer Solution (glucose) | 300     |
 
 :::
 
@@ -63,6 +66,7 @@ See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membr
 | POPC                            | Lipid      | 16:0-18:1 PC 25 mg/mL                                                                                                                  | Avanti Lipids         | A80557      | $435.00 | -20 °C                  | [link](https://www.avantiresearch.com/en-gb/products/product/850457-160-181-pc-popc)                                                                                                                                      |
 | Cholesterol                     | Lipid      | Cholesterol (plant)                                                                                                                    | Avanti Research       | A80100      | $261.00 | -20 °C                  | [link](https://www.avantiresearch.com/en-gb/products/product/700100-cholesterol-plant)                                                                                                                                    |
 | Liss-Rhod PE                    | Lipid      | 18:1 Liss Rhod PE                                                                                                                      | Avanti Research       | A81150      | —       | -20 °C                  | —                                                                                                                                                                                                                         |
+| Cy5.5 PE (alternative label)    | Lipid      | 18:0 Cyanine 5.5 PE                                                                                                                    | Avanti Research       | A81346      | —       | -20 °C                  | —                                                                                                                                                                                                                         |
 | Glucose                         | Chemical   | D-(+)-Glucose, 99%                                                                                                                     | Thermo Scientific     | A16828-36   | $41.65  | RT                      | [link](https://www.thermofisher.com/order/catalog/product/A16828.36)                                                                                                                                                      |
 | Chloroform                      | Chemical   | Chloroform, suitable for HPLC, ≥99.8%, contains 0.5-1.0% ethanol as stabilizer                                                         | Sigma-Aldrich         | 366927      | $94.30  | RT (flammables cabinet) | [link](https://www.sigmaaldrich.com/US/en/product/sigald/366927)                                                                                                                                                          |
 | Mineral oil                     | Chemical   | Mineral oil, mixed weight                                                                                                              | Thermo Scientific     | AC415080010 | $53.40  | RT                      | [link](https://www.thermofisher.com/order/catalog/product/AC415080010)                                                                                                                                                    |

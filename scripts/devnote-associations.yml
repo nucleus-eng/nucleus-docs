@@ -103,7 +103,8 @@ exclude:
   modules:
   - detector-tetr-atc
   processes: []
-  implementations: []
+  implementations:
+  - responder-atc-ivhsl
   skipped: false
 01a12d42-ca2e-70e7-b78b-66fcf11c400a:
   title: Triggered Lysis of beta-Galactosidase-Loaded GUVs by Cell-Free Expressed Phospholipase A1
@@ -122,7 +123,8 @@ exclude:
   modules:
   - detector-tetr-atc
   processes: []
-  implementations: []
+  implementations:
+  - responder-atc-ivhsl
   skipped: false
 01a12e24-46dc-761d-b020-f1f77cce78ba:
   title: Co-Encapsulated Cell-Free PLA1 Expression in beta-Galactosidase GUVs
@@ -189,7 +191,8 @@ exclude:
   - purexpress
   processes:
   - assemble-base-cell
-  implementations: []
+  implementations:
+  - responder-atc-ivhsl
   skipped: false
 Bhasin-20260421:
   title: Using platemaps to analyze and share data
