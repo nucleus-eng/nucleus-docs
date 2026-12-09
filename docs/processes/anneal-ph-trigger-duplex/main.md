@@ -11,7 +11,7 @@ This page is a work in progress and not yet ready for use.
 (anneal-ph-trigger-duplex-overview)=
 # Overview
 
-Anneal pH Trigger Duplex is a Protocol used to prepare the pH responsive element of the [pH Sensor Module](../../modules/detector-ph/spec.md). The pH-responsive strand (`pH-responsive-ssDNA-2`) is annealed to the trigger strand (`trigger-ssDNA-3`) in IDT duplex buffer. Each strand is dissolved to 100 µM in IDT duplex buffer and mixed at a 3:1 ratio (75 µM pH-responsive, 25 µM trigger). Acidification releases the trigger strand, which complements with a toehold switch RNA to activate expression of a downstream target gene ([Hwang et al., 2025](https://doi.org/10.1101/2025.11.16.688650)). The annealing program incubates the strands at a slow ramp from 95 °C to 25 °C in about 7 h. 
+Anneal pH Trigger Duplex is a Protocol used to prepare the pH responsive element of the [pH Sensor Module](../../modules/detector-ph/spec.md). The pH-responsive strand (`pH-responsive-ssDNA-2`) is annealed to the trigger strand (`trigger-ssDNA-3`) in IDT duplex buffer. Each strand is dissolved to 100 µM in IDT duplex buffer and mixed at a 3:1 ratio (75 µM pH-responsive, 25 µM trigger). Acidification releases the trigger strand, which complements with a toehold switch RNA to activate expression of a downstream target gene ([Hwang et al., 2026](https://doi.org/10.1002/adma.75654)). The annealing program incubates the strands at a slow ramp from 95 °C to 25 °C in about 7 h. 
 
 ::::{attention} Genetically Encoded Components
 :class: dropdown

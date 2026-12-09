@@ -14,7 +14,7 @@ This page is a work in progress and not yet ready for use.
 (detector-ph-overview)=
 # Overview
 
-The pH-Sensing Detector detects acidic pH (about pH 6.5) and expresses a downstream target gene in response. Two oligonucleotides in a duplex act as the sensor: (1) the pH-responsive ssDNA, a triplex-forming strand that releases (2) a trigger ssDNA upon acidification. These strands modulate the repression of the downstream gene by a toehold switch sequence. The length of complimentary sequence between the pH-responsive strand and the trigger strand sets the pH at which the trigger is released ([Hwang et al., 2025](https://doi.org/10.1101/2025.11.16.688650)). The trigger can then bind the toehold switch, activating translation of the target gene.
+The pH-Sensing Detector detects acidic pH (about pH 6.5) and expresses a downstream target gene in response. Two oligonucleotides in a duplex act as the sensor: (1) the pH-responsive ssDNA, a triplex-forming strand that releases (2) a trigger ssDNA upon acidification. These strands modulate the repression of the downstream gene by a toehold switch sequence. The length of complementary sequence between the pH-responsive strand and the trigger strand sets the pH at which the trigger is released ([Hwang et al., 2026](https://doi.org/10.1002/adma.75654)). The trigger can then bind the toehold switch, activating translation of the target gene.
 
 (detector-ph-reference-composition)=
 # Reference Composition
