@@ -11,7 +11,7 @@ site:
 The aTc →  GFP Responder Implementation combines the [TetR-aTc Detector Module](../../modules/detector-tetr-atc/spec.md) and the [IV-HSL Emitter Module](../../modules/emitter-ivhsl/spec.md) ([Smith, Hartmann, and Booth., 2023](https://doi.org/10.1038/s41589-023-01374-7)) to produce a synthetic cell that emits isovaleryl-l-homoserine lactone (IV-HSL; [Lindemann et al., 2011](https://doi.org/10.1073/pnas.1114125108)) in response to anhydrotetracycline (aTc; [Lutz and Bujard, 1997](https://doi.org/10.1093/nar/25.6.1203)). The module is implemented as a single genetic construct encoding the BjaI enzyme under control of the tet operator. A co-cultured *E. coli* receiver strain carrying `bjaR-GFP-native` reports IV-HSL production by expressing GFP.
 
 :::{figure} cell-performance-endpoint.png
-8 h endpoint images of Responder Cells in co-culture with _E. coli_ Receiver Cells in M9 media. **Left** liposome (orange) and *E. coli*-expressed GFP (green) channels. **Right** *E. coli*-expressed GFP (green) channel. **+** positive control; **−** negative control (no DNA); **induced** responder cell module, induced with aTc in the outer solution; **uninduced** responder cell module, without inducer.
+Endpoint images at 8 h of Responder Cells co-cultured with *E. coli* receiver cells in M9 medium. **Left:** liposome (orange) and receiver GFP (green) channels. **Right:** receiver GFP channel alone. **+** positive control. **−** negative control (no DNA). **Induced:** Responder Cells with aTc in the outer solution. **Uninduced:** Responder Cells without aTc.
 :::
 
 :::{attention} Not yet validated
@@ -324,31 +324,31 @@ Responder Cells were constructed and co-cultured with *E. coli* containing the `
 
 :::::{tab-item} Endpoints
 :::{figure} cell-performance-endpoint.png
-8 h endpoint images of Responder Cells in co-culture with _E. coli_ Receiver Cells in M9 media. **Left** liposome (orange) and *E. coli*-expressed GFP (green) channels. **Right** *E. coli*-expressed GFP (green) channel. **+** positive control; **−** negative control (no DNA); **induced** responder cell module, induced with aTc in the outer solution; **uninduced** responder cell module, without inducer.
+Endpoint images at 8 h of Responder Cells co-cultured with *E. coli* receiver cells in M9 medium. **Left:** liposome (orange) and receiver GFP (green) channels. **Right:** receiver GFP channel alone. **+** positive control. **−** negative control (no DNA). **Induced:** Responder Cells with aTc in the outer solution. **Uninduced:** Responder Cells without aTc.
 :::
 :::::
 
 :::::{tab-item} Positive control
 :::{figure} cell-timeseries-pos.png
-Responder Cell positive control timeseries (45 min to 360 min). Responder Cells in co-culture with _E. coli_ Receiver Cells + IV-HSL in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+Positive control, 45 to 360 min. EggPC liposomes with PURE and IV-HSL, co-cultured with *E. coli* receiver cells in M9 medium, with aTc. Liposome membrane (orange) and receiver GFP (green).
 :::
 :::::
 
-:::::{tab-item} Negative control 
+:::::{tab-item} Negative control
 :::{figure} cell-timeseries-neg.png
-Responder Cell negative control timeseries (45 min to 360 min). EggPC liposomes containing PURE and no DNA in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+Negative control, 45 to 360 min. EggPC liposomes with PURE and no DNA, co-cultured with *E. coli* receiver cells in M9 medium, with aTc. Liposome membrane (orange) and receiver GFP (green).
 :::
 :::::
 
 :::::{tab-item} Induced
 :::{figure} cell-timeseries-induced.png
-Responder Cell sample timeseries (45 min to 360 min; induced). Responder Cells in co-culture with _E. coli_ Receiver Cells, responder module DNA, IV-CoA and SAM, in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+Induced sample, 45 to 360 min. Responder Cells (EggPC liposomes with PURE, responder DNA, IV-CoA and SAM) co-cultured with *E. coli* receiver cells in M9 medium, with aTc. Liposome membrane (orange) and receiver GFP (green).
 :::
 :::::
 
 :::::{tab-item} Uninduced
 :::{figure} cell-timeseries-uninduced.png
-Responder Cell sample timeseries  (45 min to 360 min; uninduced). Responder Cells in co-culture with _E. coli_ Receiver Cells, responder module DNA, IV-CoA and SAM, in M9 media. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+Uninduced sample, 45 to 360 min. Responder Cells (EggPC liposomes with PURE, responder DNA, IV-CoA and SAM) co-cultured with *E. coli* receiver cells in M9 medium, without aTc. Liposome membrane (orange) and receiver GFP (green).
 :::
 :::::
 
