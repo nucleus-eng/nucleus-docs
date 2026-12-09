@@ -10,6 +10,10 @@ site:
 
 The aTc →  GFP Responder Implementation combines the [TetR-aTc Detector Module](../../modules/detector-tetr-atc/spec.md) and the [IV-HSL Emitter Module](../../modules/emitter-ivhsl/spec.md) ([Smith, Hartmann, and Booth., 2023](https://doi.org/10.1038/s41589-023-01374-7)) to produce a synthetic cell that emits isovaleryl-l-homoserine lactone (IV-HSL; [Lindemann et al., 2011](https://doi.org/10.1073/pnas.1114125108)) in response to anhydrotetracycline (aTc; [Lutz and Bujard, 1997](https://doi.org/10.1093/nar/25.6.1203)). The module is implemented as a single genetic construct encoding the BjaI enzyme under control of the tet operator. A co-cultured *E. coli* receiver strain carrying `bjaR-GFP-native` reports IV-HSL production by expressing GFP.
 
+:::{figure} cell-performance-endpoint.png
+8 h endpoint images of Responder Cells in co-culture with _E. coli_ Receiver Cells in M9 media. **Left** liposome (orange) and *E. coli*-expressed GFP (green) channels. **Right** *E. coli*-expressed GFP (green) channel. **+** positive control; **−** negative control (no DNA); **induced** responder cell module, induced with aTc in the outer solution; **uninduced** responder cell module, without inducer.
+:::
+
 :::{attention} Not yet validated
 This implementation has not been validated in Nucleus Cytosol.
 :::
@@ -36,7 +40,7 @@ aTc activates BjaI expression by relieving TetR repression. BjaI converts SAM an
 
 ::::{tab-item} Module Dependencies
 
-The Detector and Emitter Modules are composed at the DNA level: their DNA is stitched into one construct. The Detector also contributes its protein, TetR, which enters directly when the cytosol is assembled. The cytosol then receives the construct and the protein, and the membrane closes around the result.
+The Detector and Emitter Modules are composed at the DNA level. DNA assembly stitches the Detector's `pT7-tetO-tetO` to the Emitter's `bjaI`, which gives the Responder DNA, `pT7-tetO-tetO-bjaI`. The Detector also contributes its protein, TetR, and the Emitter contributes its substrates, SAM and IV-CoA. Both enter directly when the cytosol is assembled. The cytosol then receives the construct, the protein and the substrates, and the membrane closes around the result.
 
 ```mermaid
 flowchart TD
@@ -46,19 +50,20 @@ flowchart TD
     MEMBRANE_POPC_CHOL["Base Membrane: POPC/Chol"]
 
     P1_STITCH_0(["DNA Assembly (stitching) — no page"])
-    RESPONDER_DNA["Responder DNA"]
+    RESPONDER_DNA["Responder DNA<br/>pT7-tetO-tetO-bjaI"]
     P2_ASSEMBLE_0(["Assemble Base Cytosol (mixing)"])
     RESPONDER_CYTOSOL["Responder cytosol"]
     P3_ENCAPSULATE_0(["Encapsulation: Phase Transfer (packing)"])
     RESPONDER_CELL["Responder Cell"]
 
-    DETECTOR_TETR_ATC -->|"DNA"| P1_STITCH_0
-    EMITTER_IVHSL -->|"DNA"| P1_STITCH_0
+    DETECTOR_TETR_ATC -->|"pT7-tetO-tetO"| P1_STITCH_0
+    EMITTER_IVHSL -->|"bjaI"| P1_STITCH_0
     P1_STITCH_0 --> RESPONDER_DNA
 
     BASE_CYTOSOL --> P2_ASSEMBLE_0
     RESPONDER_DNA --> P2_ASSEMBLE_0
     DETECTOR_TETR_ATC -->|"TetR protein"| P2_ASSEMBLE_0
+    EMITTER_IVHSL -->|"SAM, IV-CoA"| P2_ASSEMBLE_0
     P2_ASSEMBLE_0 --> RESPONDER_CYTOSOL
 
     RESPONDER_CYTOSOL --> P3_ENCAPSULATE_0
@@ -314,42 +319,41 @@ Repression efficiency follows the order: `pT7-tetO-tetO-bjaI` > `tetO-pT7-tetO-b
 
 Responder Cells were constructed and co-cultured with *E. coli* containing the `bjaR-GFP-native` IV-HSL receiver plasmid. Time-series confocal microscopy (Revvity Operetta CLS) was performed over 6 h / collecting red (Rhodamine-B), green (GFP), and brightfield images at 40× magnification across multiple fields per well at approximately 15 min intervals.
 
-:::{figure} cell-performance-endpoint.png
-8 h endpoint images of EggPC liposomes containing PURE in M9 media. **Left** liposome (orange) and *E. coli*-expressed GFP (green) channels. **Right** *E. coli*-expressed GFP (green) channel. **+** positive control; **−** negative control (no DNA); **induced** responder cell module, induced with aTc in the outer solution; **uninduced** responder cell module, without inducer.
-:::
-
-:::::::{hint} Timeseries microscopy (45 min to 360 min) 
-:class: dropdown
 
 ::::::{tab-set}
 
-:::::{tab-item} Positive control
-:::{figure} cell-timeseries-pos.png
-Responder Cell positive control timeseries. EggPC liposomes containing PURE + IV-HSL in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+:::::{tab-item} Endpoints
+:::{figure} cell-performance-endpoint.png
+8 h endpoint images of Responder Cells in co-culture with _E. coli_ Receiver Cells in M9 media. **Left** liposome (orange) and *E. coli*-expressed GFP (green) channels. **Right** *E. coli*-expressed GFP (green) channel. **+** positive control; **−** negative control (no DNA); **induced** responder cell module, induced with aTc in the outer solution; **uninduced** responder cell module, without inducer.
 :::
 :::::
 
-:::::{tab-item} Negative control
+:::::{tab-item} Positive control
+:::{figure} cell-timeseries-pos.png
+Responder Cell positive control timeseries (45 min to 360 min). Responder Cells in co-culture with _E. coli_ Receiver Cells + IV-HSL in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+:::
+:::::
+
+:::::{tab-item} Negative control 
 :::{figure} cell-timeseries-neg.png
-Responder Cell negative control timeseries. EggPC liposomes containing PURE in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+Responder Cell negative control timeseries (45 min to 360 min). EggPC liposomes containing PURE and no DNA in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
 :::
 :::::
 
 :::::{tab-item} Induced
 :::{figure} cell-timeseries-induced.png
-Responder Cell sample timeseries (induced). EggPC liposomes containing PURE, responder module DNA, IV-CoA and SAM, in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+Responder Cell sample timeseries (45 min to 360 min; induced). Responder Cells in co-culture with _E. coli_ Receiver Cells, responder module DNA, IV-CoA and SAM, in M9 media; aTc induced. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
 :::
 :::::
 
 :::::{tab-item} Uninduced
 :::{figure} cell-timeseries-uninduced.png
-Responder Cell sample timeseries (uninduced). EggPC liposomes containing PURE, responder module DNA, IV-CoA and SAM, in M9 media. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
+Responder Cell sample timeseries  (45 min to 360 min; uninduced). Responder Cells in co-culture with _E. coli_ Receiver Cells, responder module DNA, IV-CoA and SAM, in M9 media. Liposome membrane (orange) and *E. coli*-expressed GFP (green).
 :::
 :::::
 
 ::::::
 
-:::::::
 
 (responder-atc-ivhsl-credits)=
 # Credits
