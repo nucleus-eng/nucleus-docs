@@ -1,6 +1,7 @@
 ---
 title: "Encapsulation: Phase Transfer"
 subtitle: "Process"
+status: validated-published
 ---
 
 (assemble-base-cell-overview)=
@@ -27,10 +28,10 @@ Each [Module specification](../../modules/modules-main.md) gives its own referen
 | ------------ | --------------------- | ------------------------ | --------------------------- | ------------------ |
 | POPC         | 699.3                 | 760.076                  | 25                          | 162.01             |
 | Cholesterol  | 299.7                 | 386.654                  | 50                          | 17.66              |
-| Liss-Rhod PE | 1                     | 1301.71                  | 1                           | 9.92               |
+| Fluorescent lipid | 1                   | Set by the label         | 1                           | Set by the label   |
 :::
 
-See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membrane spec.
+The fluorescent lipid is a label of your choice. Its molecular weight and volume depend on the label. At 1 mmol/mol and a 1 mg/mL stock, 18:1 Liss-Rhod PE (1301.71 g/mol) takes 9.92 µL and 18:0 Cyanine 5.5 PE (1366.32 g/mol) takes 10.41 µL. Keep the POPC and cholesterol volumes. See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membrane spec and every dye option.
 
 ::::
 
@@ -42,7 +43,7 @@ See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membr
 | -------------- | --------------- |
 | Inner Solution | 30              |
 | Lipid-oil      | 150             |
-| Outer Solution | 300             |
+| Outer Solution | 300     |
 
 :::
 
@@ -63,6 +64,7 @@ See [Base Membrane](../../modules/membrane-popc-chol/spec.md) for the full membr
 | POPC                            | Lipid      | 16:0-18:1 PC 25 mg/mL                                                                                                                  | Avanti Lipids         | A80557      | $435.00 | -20 °C                  | [link](https://www.avantiresearch.com/en-gb/products/product/850457-160-181-pc-popc)                                                                                                                                      |
 | Cholesterol                     | Lipid      | Cholesterol (plant)                                                                                                                    | Avanti Research       | A80100      | $261.00 | -20 °C                  | [link](https://www.avantiresearch.com/en-gb/products/product/700100-cholesterol-plant)                                                                                                                                    |
 | Liss-Rhod PE                    | Lipid      | 18:1 Liss Rhod PE                                                                                                                      | Avanti Research       | A81150      | —       | -20 °C                  | —                                                                                                                                                                                                                         |
+| Cy5.5 PE (alternative label)    | Lipid      | 18:0 Cyanine 5.5 PE                                                                                                                    | Avanti Research       | A81346      | —       | -20 °C                  | —                                                                                                                                                                                                                         |
 | Glucose                         | Chemical   | D-(+)-Glucose, 99%                                                                                                                     | Thermo Scientific     | A16828-36   | $41.65  | RT                      | [link](https://www.thermofisher.com/order/catalog/product/A16828.36)                                                                                                                                                      |
 | Chloroform                      | Chemical   | Chloroform, suitable for HPLC, ≥99.8%, contains 0.5-1.0% ethanol as stabilizer                                                         | Sigma-Aldrich         | 366927      | $94.30  | RT (flammables cabinet) | [link](https://www.sigmaaldrich.com/US/en/product/sigald/366927)                                                                                                                                                          |
 | Mineral oil                     | Chemical   | Mineral oil, mixed weight                                                                                                              | Thermo Scientific     | AC415080010 | $53.40  | RT                      | [link](https://www.thermofisher.com/order/catalog/product/AC415080010)                                                                                                                                                    |

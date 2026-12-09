@@ -14,7 +14,7 @@ site:
 **Position.** Refines `Membrane`. Refined by nothing declared.
 <!-- /gen:position -->
 
-The Base Membrane specifies a phospholipid bilayer composed of POPC, cholesterol, and a fluorescent lipid label. Liss-Rhod PE or 18:1 Cy5-PC can serve as the label. The Base Membrane is the recommended default membrane for making synthetic cells by using [Encapsulation: Phase Transfer](../../processes/assemble-base-cell/main.md).
+The Base Membrane specifies a phospholipid bilayer composed of POPC, cholesterol, and a fluorescent lipid label. Liss-Rhod PE, 18:1 Cy5-PC or 18:0 Cyanine 5.5 PE can serve as the label. The Base Membrane is the recommended default membrane for making synthetic cells by using [Encapsulation: Phase Transfer](../../processes/assemble-base-cell/main.md).
 
 :::{figure} schematic.png
 :width: 50%
@@ -45,6 +45,7 @@ Schematic of a POPC/Chol liposome.
 | --- | --- | --- | --- | --- |
 | Liss-Rhod PE | Avanti A81150 | 1301.71 | 1 | 9.92 |
 | 18:1 Cy5-PC | Avanti A85483 | 1316.26 | 1 | 10.03 |
+| 18:0 Cyanine 5.5 PE | Avanti A81346 | 1366.32 | 1 | 10.41 |
 :::
 
 :::{table} Recipes of the Base Membrane. The default is the first row.
@@ -117,6 +118,13 @@ Developed by b.next, with dye menu and recipes from Mary Kelly (Chicago Node, Ka
 :footer: London Exchange Meeting Participants · Workshops and Courses
 
 ![](https://pub.curvenote.com/01a08bf0-438a-7f89-8da9-7e1682f18642/public/thumbnail-5e1ebd3aefe4386efbd2de0f12b74635.webp)
+:::
+
+:::{card} SecYEG-Based Membrane Translation Module in Synthetic Cells
+:link: https://devnotes.nucleus.engineering/articles/019eae62-056c-7285-a994-aeb800ecdaa5
+:footer: Yen-Yu Hsu · Nucleus Core
+
+![](https://pub.curvenote.com/01a08cd2-12e5-77f7-ae0b-ffdbecb813d5/public/%20Schematic-SecYEG%20tr-8e0db9f6dcac44b44e156fbccbbaed6f.webp)
 :::
 
 :::{card} The Developer Cell Control Module: Protein Degradation by ClpXP

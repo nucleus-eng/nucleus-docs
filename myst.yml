@@ -104,6 +104,8 @@ project:
           hidden: true
         - file: ./docs/processes/pierce660/main.md
           hidden: true
+        - file: ./docs/processes/microscopy-readout/main.md
+          hidden: true
         - file: ./docs/processes/anneal-ph-trigger-duplex/main.md
           hidden: true
         - file: ./docs/processes/encapsulate-freeze-thaw/main.md
