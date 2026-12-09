@@ -21,3 +21,7 @@ The following materials are available for download. All materials are hosted on 
 | DNA Distribution | Workshop genetic constructs | [GitHub](https://github.com/bnext-bio/nucleus/tree/main/dna-distribution/nucleus-pure-workshop-01) |
 | Schedule | Five-day workshop agenda | [link](https://drive.google.com/file/d/1AT9Bft0udC4CHKze8Qcp2ugeBCbBXRGN/view?usp=drive_link) |
 | Bill of Materials | Consumables and reagents list for the full workshop | [link](https://drive.google.com/file/d/1fonZ3BunwNFRBsgZqN3qKoqv4dXw0AGd/view?usp=drive_link) |
+
+:::{note}
+The bench protocols in these materials are workshop copies. The maintained versions are in the Nucleus docs: [Make OnePot Protein Mix](../../docs/processes/make-1pot/main.md) and [Assemble Base Cytosol](../../docs/processes/assemble-base-cytosol/main.md).
+:::

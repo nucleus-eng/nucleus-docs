@@ -21,3 +21,7 @@ The following materials are available for download. All materials are hosted on 
 | Bill of Materials                     | Consumables and reagents list for the full workshop                       | [link](https://drive.google.com/file/d/1IYDTbg4SJDD9Z0eaW17Y7zWI7zg6Mn_7/view?usp=sharing)        |
 
 Protocol v0.1.3 (updated April 2025).
+
+:::{note}
+The bench protocol in these materials is a workshop copy. The maintained version is in the Nucleus docs: [Encapsulation: Phase Transfer](../../docs/processes/assemble-base-cell/main.md).
+:::
