@@ -17,7 +17,7 @@ This page is a work in progress and not yet ready for use.
 :::
 
 :::{attention} PLA1 is characterized only through a color readout
-One configuration removes the sensing circuit: constitutive expression in Base Cytosol, described under Expected Behavior. It supplies the only DNA dose and timing figures attributable to PLA1 alone.
+One configuration removes the sensing circuit: constitutive expression in Base Cytosol.
 
 No result isolates PLA1 from the CPRG/LacZ readout. No result comes from a direct measure of membrane rupture or of enzyme activity. No efficiency figure exists for PLA1 in any configuration.
 :::
@@ -91,7 +91,6 @@ PLA1 is expressed from one of the DNA constructs listed rather than added as a p
 
 | Configuration | Construct | Working concentration |
 | --- | --- | --- |
-| Constitutive | `T7pro-PLA1-T7term` | 14 ng/µL |
 | aTc induced| `TetO-PLA1` | 1 nM |
 | 3OC6-HSL induced | `LuxR-PLA1` | 15 ng/µL |
 | pH induced | Toehold-switch-gated PLA1 template | 2 nM |

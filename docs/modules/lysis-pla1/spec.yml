@@ -60,7 +60,6 @@ process_steps:
     # SCALE-FREE, 2026-10-05. "5 % of the reaction" was already a volume fraction and
     # is now written as one. It is the shape R38 generalized from.
     finals:
-      pla1-dna: {value: 14, unit: "ng/µL"}
       base-cytosol: {value: 1, unit: "fold"}
     fractions:
       optiprep: 0.05
@@ -71,8 +70,7 @@ process_steps:
       made of; this step states only how much of it is here, which no constituent
       page can state.
       PLA1 is expressed from the construct rather than added as a reagent, so this
-      Module has no working concentration of the protein and the DNA dose is the
-      only dose there is.
+      Module has no working concentration of the protein.
 
 measured_by:
   - process:
