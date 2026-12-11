@@ -21,20 +21,13 @@ membrane pore is a membrane but reads as a function. -->
 
 # Overview
 
-One paragraph. State what the formulation is, what it is for, and how it differs from its
-siblings. Lead with the thing itself, then place it against the alternatives a reader might
-confuse it with:
+One paragraph. State what the formulation is, what it is for, and how it differs from its siblings. Lead with the thing itself, then place it against the alternatives a reader might confuse it with:
 
-"The Chicago Membrane is a 90:10 POPC:cholesterol phospholipid bilayer used in every liposome
-in the Chicago DevStudio Demo. Compare to Base Membrane (70:30 POPC:cholesterol), which uses
-more cholesterol, and London Membrane, which is pure POPC. Optionally, this membrane can
-include 0.1 mol% fluorescently tagged lipids to aid visualization."
+"The Chicago Membrane is a 90:10 POPC:cholesterol phospholipid bilayer used in every liposome in the Chicago DevStudio Demo. Compare to Base Membrane (70:30 POPC:cholesterol), which uses more cholesterol, and London Membrane, which is pure POPC. Optionally, this membrane can include 0.1 mol% fluorescently tagged lipids to aid visualization."
 
 For a chassis or cell, name the demo it serves and the constituents it combines:
 
-"The London Chassis is used for the London Node's DevStudio Demo and combines S30 Lysate with
-a 100% POPC membrane. This cell is extended in downstream demo variants by adding sensing and
-reporter modules."
+"The London Chassis is used for the London Node's DevStudio Demo and combines S30 Lysate with a 100% POPC membrane. This cell is extended in downstream demo variants by adding sensing and reporter modules."
 
 <!-- Status banner — keep consistent with the `status:` frontmatter field (CLAUDE.md "Page
 status"). Delete the banner entirely once `status: validated-published`. -->
@@ -79,8 +72,7 @@ with no numbers are not sufficient. See CLAUDE.md "Composition table depth". -->
 | TODO | TODO | TODO | TODO | TODO | TODO |
 :::
 
-TODO: one sentence pointing at the membrane's own spec for the full formulation, if this page
-is not that spec.
+TODO: one sentence pointing at the membrane's own spec for the full formulation, if this page is not that spec.
 
 ::::
 
@@ -94,8 +86,7 @@ is not that spec.
 | TODO | TODO |
 :::
 
-TODO: state the osmolarity target, and that it should be matched empirically with a
-vapor-pressure osmometer rather than assumed.
+TODO: state the osmolarity target, and that it should be matched empirically with a vapor-pressure osmometer rather than assumed.
 
 ::::
 

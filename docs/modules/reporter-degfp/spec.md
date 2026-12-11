@@ -175,6 +175,11 @@ Requires pT7 transcription and translation (e.g. [Base Cytosol](../base-cytosol/
 
 ::::
 
+(reporter-degfp-constituent-modules)=
+# Constituent Modules
+
+- [Base Cytosol](../base-cytosol/spec.md) — the cytosol the other constituents are added to
+
 (reporter-degfp-credits)=
 # Credits
 
