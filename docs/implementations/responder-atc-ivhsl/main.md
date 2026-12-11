@@ -280,9 +280,9 @@ Three construct variants were evaluated: `pT7-tetO-bjaI` (single operator), `tet
 
 :::{figure} performance-induction.png
 :align: center
-:width: 75%
+:width: 100%
 
-GFP induction kinetics in *E. coli* receiver cells carrying `bjaR-GFP-native` after addition of 1 µL (left) or 2 µL (right) of a PURE reaction containing `pT7-tetO-tetO-bjaI`, with and without TetR. The no-DNA negative control was run with 1 µL only. Each line is one well.
+GFP induction kinetics in *E. coli* receiver cells carrying `bjaR-GFP-native` after addition of 1 µL (top) or 2 µL (bottom) of a PURE reaction containing `pT7-tetO-tetO-bjaI`. Solid lines with filled markers are reactions with TetR. Dashed lines with open markers are reactions without TetR. The dotted grey line is the no-DNA negative control, which was run with 1 µL only. Each line is one well, with a marker every 30 min.
 :::
 
 :::{note}
@@ -296,18 +296,18 @@ Excessive addition of PURE reaction to the M9-cell solution negatively impacts G
 ::::{tab-item} Comparison
 :::{figure} performance-repression-comparison.png
 :align: center
-:width: 75%
+:width: 100%
 
-GFP kinetics in *E. coli* receiver cells after addition of 1 µL of PURE reaction with each of the three tetO construct variants, with and without TetR. The same no-DNA negative control is drawn in every panel. Each line is one well.
+GFP kinetics in *E. coli* receiver cells after addition of 1 µL of PURE reaction with each of the three tetO DNA designs, one color per design. Solid lines with filled markers are reactions with TetR. Dashed lines with open markers are reactions without TetR. The dotted grey line is the no-DNA negative control. Each line is one well, with a marker every 30 min.
 :::
 ::::
 
 ::::{tab-item} Endpoint
 :::{figure} performance-repression-endpoint.png
 :align: center
-:width: 75%
+:width: 100%
 
-GFP fluorescence at 6 h from the same run, for each construct variant with and without TetR. Each bar is one well. The dotted line is the no-DNA negative control. TetR lowers GFP 2.1-fold for the single operator, 3.3-fold for the sandwich operator and 5.6-fold for the train operator.
+GFP fluorescence at 6 h from the same run, one color per DNA design. Filled bars are reactions with TetR and open bars are reactions without TetR. Each bar is one well. The dotted line is the no-DNA negative control. TetR lowers GFP 2.1-fold for `pT7-tetO-bjaI`, 3.3-fold for `tetO-pT7-tetO-bjaI` and 5.6-fold for `pT7-tetO-tetO-bjaI`.
 :::
 ::::
 
