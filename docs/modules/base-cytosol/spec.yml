@@ -83,6 +83,39 @@ process_steps:
         X = 0 case of Assemble Cytosol. The slot is what the five operands leave
         of 10 µL: 3.0 + 1.0 + 1.2 + 1.8 + 0.5 = 7.5. Template DNA and Optiprep
         for phase transfer are what it takes.
+    # THE VOLUME OF EACH OPERAND OVER THE 10 uL REACTION, from the Composition
+    # table on the process page: 3.0, 1.0, 1.2, 1.8 and 0.5 uL. The remaining 0.25
+    # is the headroom above. Each fraction is the reciprocal of the stock fold on
+    # spec.md (3.33, 10, 8.33, 5.55 and 20), and it is what carries a buffer
+    # concentration into the reaction.
+    fractions:
+      smix: 0.3
+      trna: 0.1
+      pmix: 0.12
+      ribosomes: 0.18
+      rnase-inhibitor: 0.05
     notes: >
       RNase inhibitor is a range, 0 to 2000 U/mL, so it can be left out
       entirely. The protocol adds 0.5 uL per 10 uL reaction.
+
+      The buffers of the operands carry salts into the reaction, each at its
+      buffer concentration times the operand's fraction above. SMix gives HEPES-KOH
+      50 mM, potassium glutamate 100 mM, magnesium acetate 7.5 mM and TCEP 1 mM
+      (../smix/spec.yml, 0.3 of 166.67, 333.33, 25 and 3.33 mM). PMix is in Protein
+      Buffer with 30 % glycerol and gives HEPES-KOH 6 mM, potassium chloride 12 mM,
+      magnesium chloride 1.2 mM, TCEP 0.12 mM and glycerol 36 mL/L (../pmix/spec.yml,
+      0.12 of 50, 100, 10 and 1 mM and 300 mL/L). Ribosomes are in Ribosome Buffer
+      and give HEPES-KOH 3.6 mM, potassium chloride 5.4 mM, magnesium acetate
+      1.08 mM and TCEP 0.18 mM (../../processes/make-ribosomes/main.md, 0.18 of 20,
+      30, 6 and 1 mM). tRNA is in nuclease-free water and gives none. The sums are
+      HEPES-KOH 59.6 mM, potassium chloride 17.4 mM, magnesium acetate 8.58 mM,
+      magnesium chloride 1.2 mM, TCEP 1.30 mM and glycerol 36 mL/L, and they are
+      written on spec.md. Glycerol is written there as 490 mM and 45 ug/uL: 36 mL/L
+      times a density of 1.261 g/mL is 45.4 g/L, and 45.4 g/L over a molar mass of
+      92.094 g/mol is 0.493 M, both rounded to two significant figures, the precision
+      of the 36 mL/L. The density and the molar mass come from the Wikipedia article
+      on glycerol (https://en.wikipedia.org/wiki/Glycerol), which is a secondary
+      source. The sums are not `finals`. No source states them, and the schema writes
+      `finals` only where a source states one, so a derived figure does not go there.
+      The storage buffer of the RNase inhibitor is documented nowhere, so the sums
+      leave it out.
