@@ -10,8 +10,11 @@ site:
 
 The aTc →  GFP Responder Implementation combines the [TetR-aTc Detector Module](../../modules/detector-tetr-atc/spec.md) and the [IV-HSL Emitter Module](../../modules/emitter-ivhsl/spec.md) ([Smith, Hartmann, and Booth., 2023](https://doi.org/10.1038/s41589-023-01374-7)) to produce a synthetic cell that emits isovaleryl-l-homoserine lactone (IV-HSL; [Lindemann et al., 2011](https://doi.org/10.1073/pnas.1114125108)) in response to anhydrotetracycline (aTc; [Lutz and Bujard, 1997](https://doi.org/10.1093/nar/25.6.1203)). The module is implemented as a single genetic construct encoding the BjaI enzyme under control of the tet operator. A co-cultured *E. coli* receiver strain carrying `bjaR-GFP-native` reports IV-HSL production by expressing GFP.
 
-:::{figure} cell-performance-endpoint.png
-Endpoint images at 8 h of Responder Cells co-cultured with *E. coli* receiver cells in M9 medium. **Left:** liposome (orange) and receiver GFP (green) channels. **Right:** receiver GFP channel alone. **+** positive control. **−** negative control (no DNA). **Induced:** Responder Cells with aTc in the outer solution. **Uninduced:** Responder Cells without aTc.
+:::{figure} cell-performance-endpoint-overlay.png
+:align: center
+:width: 50%
+
+Endpoint images at 8 h of Responder Cells co-cultured with *E. coli* receiver cells in M9 medium, showing liposomes (orange) and receiver GFP (green). Top row: Responder Cells without aTc (uninduced) and with aTc in the outer solution (induced). Bottom row: positive control (+) and negative control (−, no DNA).
 :::
 
 :::{attention} Not yet validated
@@ -40,7 +43,7 @@ aTc activates BjaI expression by relieving TetR repression. BjaI converts SAM an
 
 ::::{tab-item} Module Dependencies
 
-The Detector and Emitter Modules are composed at the DNA level. DNA assembly stitches the Detector's `pT7-tetO-tetO` to the Emitter's `bjaI`, which gives the Responder DNA, `pT7-tetO-tetO-bjaI`. The Detector also contributes its protein, TetR, and the Emitter contributes its substrates, SAM and IV-CoA. Both enter directly when the cytosol is assembled. The cytosol then receives the construct, the protein and the substrates, and the membrane closes around the result.
+The Detector and Emitter Modules are composed at the DNA level. DNA assembly stitches the Detector's `pT7-tetO-tetO` to the Emitter's `bjaI`, which gives the Responder DNA, `pT7-tetO-tetO-bjaI`. The DNA Assembly step does not have a process page yet. The Detector also contributes its protein, TetR, and the Emitter contributes its substrates, SAM and IV-CoA. Both enter directly when the cytosol is assembled. The cytosol then receives the construct, the protein and the substrates, and the membrane closes around the result.
 
 ```mermaid
 flowchart TD
@@ -49,7 +52,7 @@ flowchart TD
     BASE_CYTOSOL["Base Cytosol"]
     MEMBRANE_POPC_CHOL["Base Membrane: POPC/Chol"]
 
-    P1_STITCH_0(["DNA Assembly (stitching) — no page"])
+    P1_STITCH_0(["DNA Assembly (stitching)"])
     RESPONDER_DNA["Responder DNA<br/>pT7-tetO-tetO-bjaI"]
     P2_ASSEMBLE_0(["Assemble Base Cytosol (mixing)"])
     RESPONDER_CYTOSOL["Responder cytosol"]
@@ -209,7 +212,7 @@ In co-culture, the liposomes are not in the formation outer solution alone. The 
 | Component | Fraction of the well | Notes |
 | --- | --- | --- |
 | Formation outer solution | f | The glucose solution in the table above, carried over with the liposomes |
-| M9-cell solution | 1 − f | M9 with 100 µg/mL carbenicillin and the receivers. The recipe is in the Usage section. |
+| M9-cell solution | 1 − f | M9 with 100 µg/mL carbenicillin and the receivers. The recipe is in Protocol as run. |
 :::
 
 Every component of the M9-cell solution is diluted by the factor 1 − f, including the carbenicillin and the 0.4 % glucose of the M9 recipe. The osmotic concentration of the well lies between that of M9 and that of the formation outer solution.
@@ -258,7 +261,7 @@ Every component of the M9-cell solution is diluted by the factor 1 − f, includ
 The cytosol characterization assembled the responder module in a PURE reaction, following [Assemble Base Cytosol](../../processes/assemble-base-cytosol/main.md). The reaction composition is in the Cytosol tab of the Overview. The readout steps were:
 
 - [ ] Prepare M9 media containing cells and antibiotics:
-    - [ ] Prepare M9 Media containing 1× M9 salts, 0.34 mg/mL 1-thiamine hydrochloride, 0.2% casamino acids, 2 mM MgSO₄, 100 µM CaCl₂ and 4 mg/mL (0.4 % w/v) glucose.
+    - [ ] Prepare M9 Media containing 1× M9 salts, 0.34 mg/mL 1-thiamine hydrochloride, 0.2 % casamino acids, 2 mM MgSO₄, 100 µM CaCl₂ and 4 mg/mL (0.4 % w/v) glucose.
     - [ ] Use a pipette tip to scrape some of the frozen bacteria off of the top and inoculate a 1.5 mL eppendorf containing the M9 media with 100 µg/mL carbenicillin.
     - [ ] Gently mix the tube by inverting 5 times. The solution in the tube will be named **M9-cell solution** in the following part.
 - [ ] Incubate samples and controls containing PURE reactions at 37 °C for 1.5 h.
@@ -279,7 +282,7 @@ Three construct variants were evaluated: `pT7-tetO-bjaI` (single operator), `tet
 :align: center
 :width: 75%
 
-GFP induction kinetics in *E. coli* receiver cells carrying `bjaR-GFP-native` after addition of PURE reaction sample or control.
+GFP induction kinetics in *E. coli* receiver cells carrying `bjaR-GFP-native` after addition of 1 µL (left) or 2 µL (right) of a PURE reaction containing `pT7-tetO-tetO-bjaI`, with and without TetR. The no-DNA negative control was run with 1 µL only. Each line is one well.
 :::
 
 :::{note}
@@ -295,7 +298,7 @@ Excessive addition of PURE reaction to the M9-cell solution negatively impacts G
 :align: center
 :width: 75%
 
-Repression of BjaI expression across three tetO construct variants. Positive controls contain no TetR.
+GFP kinetics in *E. coli* receiver cells after addition of 1 µL of PURE reaction with each of the three tetO construct variants, with and without TetR. The same no-DNA negative control is drawn in every panel. Each line is one well.
 :::
 ::::
 
@@ -304,27 +307,27 @@ Repression of BjaI expression across three tetO construct variants. Positive con
 :align: center
 :width: 75%
 
-Endpoint GFP expression in *E. coli* receiver cells for each construct variant with and without TetR repressor.
+GFP fluorescence at 6 h from the same run, for each construct variant with and without TetR. Each bar is one well. The dotted line is the no-DNA negative control. TetR lowers GFP 2.1-fold for the single operator, 3.3-fold for the sandwich operator and 5.6-fold for the train operator.
 :::
 ::::
 
 :::::
 
-Positive controls (samples without any TetR) exhibited similar GFP fluorescence, indicating that all DNA constructs (`pT7-tetO-tetO-bjaI`, `tetO-pT7-tetO-bjaI`, and `pT7-tetO-bjaI`) are effective for BjaI expression.
+The unrepressed reactions (positive controls without TetR) reached similar GFP fluorescence at 6 h, 9141 to 9852 RFU, indicating that all DNA constructs (`pT7-tetO-tetO-bjaI`, `tetO-pT7-tetO-bjaI`, and `pT7-tetO-bjaI`) are effective for BjaI expression.
 
 Repression efficiency follows the order: `pT7-tetO-tetO-bjaI` > `tetO-pT7-tetO-bjaI` > `pT7-tetO-bjaI`. Based on this, `pT7-tetO-tetO-bjaI` was selected for use in the subsequent liposome experiment to construct the responder cells.
 
 (responder-atc-ivhsl-cells)=
 ## Cells
 
-Responder Cells were constructed and co-cultured with *E. coli* containing the `bjaR-GFP-native` IV-HSL receiver plasmid. Time-series confocal microscopy (Revvity Operetta CLS) was performed over 6 h / collecting red (Rhodamine-B), green (GFP), and brightfield images at 40× magnification across multiple fields per well at approximately 15 min intervals.
+Responder Cells were constructed and co-cultured with *E. coli* containing the `bjaR-GFP-native` IV-HSL receiver plasmid. Time-series confocal microscopy (Revvity Operetta CLS) was performed over 6 h, collecting red (Rhodamine-B), green (GFP), and brightfield images at 40× magnification across multiple fields per well at approximately 15 min intervals.
 
 
 ::::::{tab-set}
 
 :::::{tab-item} Endpoints
 :::{figure} cell-performance-endpoint.png
-Endpoint images at 8 h of Responder Cells co-cultured with *E. coli* receiver cells in M9 medium. **Left:** liposome (orange) and receiver GFP (green) channels. **Right:** receiver GFP channel alone. **+** positive control. **−** negative control (no DNA). **Induced:** Responder Cells with aTc in the outer solution. **Uninduced:** Responder Cells without aTc.
+Endpoint images at 8 h of Responder Cells co-cultured with *E. coli* receiver cells in M9 medium. Left half: liposome (orange) and receiver GFP (green) channels. Right half: receiver GFP channel alone. In each half, the top row shows Responder Cells without aTc (uninduced) and with aTc in the outer solution (induced). The bottom row shows the positive control (+) and the negative control (−, no DNA).
 :::
 :::::
 
