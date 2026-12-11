@@ -71,7 +71,7 @@ process_steps:
       id: control-clpxp
       title: "ClpXP Control"
       page: ../control-clpxp/spec.md
-    # SCALE-FREE, 2026-10-05, under R36/R37/R38. Every figure below is a source fact in
+    # SCALE-FREE, under R36/R37/R38. Every figure below is a source fact in
     # a form that does not change with the scale somebody runs at. The per-component
     # VOLUMES are gone: they were derived, and writing a derived number down is the
     # thing #T23 already refuses for Conflict.

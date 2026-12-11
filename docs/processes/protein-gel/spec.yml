@@ -31,7 +31,7 @@ signature:
       to see protein bands by naked eye, which is sufficient to get a qualitative
       understanding of your protein purity and concentration." `main.md:64` offers a gel
       imager to "semi-quantitate" it, which is the upper bound rather than the default.
-      SO THIS IS NOT A MEASUREMENT, AND IT READ `measurement` UNTIL 2026-10-05. A
+      SO THIS IS NOT A MEASUREMENT, AND IT ONCE READ `measurement`. A
       Measurement is the quantitative case of an Observation. A band at the right
       molecular weight is the visual-score case exactly, and unlike
       ../color-change-neutralization there is no quantitative protocol beside it to fall back
