@@ -302,6 +302,13 @@ def test_label_not_directly_above_heading_does_not_suppress_the_slug():
 # --- end-to-end exit codes -------------------------------------------------
 
 
+@pytest.fixture(autouse=True)
+def no_button_pass(monkeypatch):
+    """Keep main() off the real tree: the {button} pass has its own tests in
+    test_check_links_buttons.py."""
+    monkeypatch.setattr(cl, "button_findings", lambda *a, **k: ([], [], 0))
+
+
 @pytest.fixture
 def stub_lychee(monkeypatch):
     """Stub _run_lychee, returning a different report per pass."""
