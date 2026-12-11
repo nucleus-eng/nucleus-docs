@@ -282,7 +282,7 @@ Three construct variants were evaluated: `pT7-tetO-bjaI` (single operator), `tet
 :align: center
 :width: 100%
 
-GFP induction kinetics in *E. coli* receiver cells carrying `bjaR-GFP-native` after addition of 1 µL (top) or 2 µL (bottom) of a PURE reaction containing `pT7-tetO-tetO-bjaI`. Solid lines with filled markers are reactions with TetR. Dashed lines with open markers are reactions without TetR. The dotted grey line is the no-DNA negative control, which was run with 1 µL only. Each line is one well, with a marker every 30 min.
+GFP induction kinetics in *E. coli* receiver cells carrying `bjaR-GFP-native` after addition of 1 µL (solid lines, circles) or 2 µL (dashed lines, squares) of a PURE reaction containing `pT7-tetO-tetO-bjaI`. Filled markers are reactions with TetR and open markers are reactions without TetR. The dotted grey line is the no-DNA negative control, which was run with 1 µL only. Each line is one well, with a marker every 30 min.
 :::
 
 :::{note}
