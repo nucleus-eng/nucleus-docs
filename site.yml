@@ -2,7 +2,8 @@ version: 1
 project:
   # open_access: true
   license:
-    content: CC-BY-4.0
+    content: CERN-OHL-P-2.0
+    code: MIT
   abbreviations:
     PURE: protein synthesis using recombinant elements
     GUV: giant unilamellar vesicle
