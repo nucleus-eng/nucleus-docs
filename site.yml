@@ -1,13 +1,15 @@
 version: 1
 project:
-  # open_access: true renders an open-padlock icon next to the content/code
-  # license icons in the header. With both license slots filled, that's three
-  # lock-themed glyphs in a row (two keyhole badges + one open padlock), which
-  # reads as repetitive rather than informative. Content is in fact open
-  # access; see about/license.md.
+  # open_access: true renders an open-padlock icon next to the content
+  # license icon in the header, which reads as redundant alongside it. Content
+  # is in fact open access; see about/license.md.
   license:
     content: CERN-OHL-P-2.0
-    code: MIT
+    # No `code:` entry: mystmd would render a second, visually identical
+    # generic license badge for it (MIT has no theme icon of its own, the
+    # same way CERN-OHL-P-2.0 doesn't), which reads as a duplicate rather
+    # than a second piece of information. MIT still appears in the Software
+    # Code row on about/license.md and in the repo's own LICENSE.md.
   abbreviations:
     PURE: protein synthesis using recombinant elements
     GUV: giant unilamellar vesicle
