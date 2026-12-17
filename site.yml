@@ -1,8 +1,15 @@
 version: 1
 project:
-  # open_access: true
+  # open_access: true renders an open-padlock icon next to the content
+  # license icon in the header, which reads as redundant alongside it. Content
+  # is in fact open access; see about/license.md.
   license:
-    content: CC-BY-4.0
+    content: CERN-OHL-P-2.0
+    # No `code:` entry: mystmd would render a second, visually identical
+    # generic license badge for it (MIT has no theme icon of its own, the
+    # same way CERN-OHL-P-2.0 doesn't), which reads as a duplicate rather
+    # than a second piece of information. MIT still appears in the Software
+    # Code row on about/license.md and in the repo's own LICENSE.md.
   abbreviations:
     PURE: protein synthesis using recombinant elements
     GUV: giant unilamellar vesicle
