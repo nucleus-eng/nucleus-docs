@@ -68,14 +68,21 @@ jobs:
         run: python3 scripts/build-materials-reference.py
       - name: Build HTML Assets
         run: myst build --html
-      - name: Add /license redirect to /about/license/
-        # legal documents reference docs.nucleus.engineering/license directly,
-        # so this short path must keep working even though the real content
-        # lives at /about/license/. myst build has no redirect config, so we
-        # copy a static redirect page into the build output after the fact.
+      - name: Add short-URL redirects
+        # Stable short URLs (e.g. /license) are referenced from outside the
+        # docs, like legal documents, and must keep working even when the
+        # real content moves. myst build has no redirect config, and the
+        # site deploys as plain static files, so each one is a prebuilt
+        # redirect page under redirects/<slug>/index.html, copied into the
+        # build output after the fact. Add a new short URL by adding a new
+        # redirects/<slug>/ directory; no workflow change needed.
         run: |
-          mkdir -p _build/html/license
-          cp redirects/license/index.html _build/html/license/index.html
+          set -euo pipefail
+          for dir in redirects/*/; do
+            slug="$(basename "$dir")"
+            mkdir -p "_build/html/$slug"
+            cp "$dir/index.html" "_build/html/$slug/index.html"
+          done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
