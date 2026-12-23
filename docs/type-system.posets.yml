@@ -5,7 +5,7 @@
 # is ignored rather than refused. A job wired to `--check` would print the report and
 # exit 0 -- a green run that was never the check. Nothing holds this file in step.
 #
-# The partial orders this corpus carries, for a program that cannot read
+# The partial orders these docs carry, for a program that cannot read
 # docs/modules/*.yml and needs the type order to decide satisfaction. It matches
 # operation ids against ours and needs the type order to decide satisfaction.
 # `unreachable` names the real orders that are NOT in this file.
@@ -114,4 +114,4 @@ not_orders:
 - name: measured_by / sensitivities / impositions / requires
   why: relations, not orders; nothing here is transitive
 - name: validation stars
-  why: ranks our confidence in a page, not the corpus
+  why: ranks our confidence in a page, not the docs as a whole

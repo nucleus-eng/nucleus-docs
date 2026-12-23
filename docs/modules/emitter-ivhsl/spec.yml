@@ -89,7 +89,7 @@ process_steps:
       id: emitter-ivhsl
       title: "IV-HSL Emitter"
       page: ../emitter-ivhsl/spec.md
-    # SCALE-FREE, 2026-10-05, under R36/R37/R38.
+    # SCALE-FREE, under R36/R37/R38.
     # `bjai_dna` GAINS A FIGURE IT HAD DROPPED. The string read "1.5 uL at
     # approximately 200 ng/uL" and ../emitter-ivhsl/spec.md:83 gives a final of
     # 10 ng/uL beside it. 0.05 x 200 returns exactly that.

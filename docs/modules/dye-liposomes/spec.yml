@@ -19,7 +19,7 @@ refines: Vesicle[liposome]
   # vesicle each refine liposomes, because each is built from lipids. Verified for this
   # Module: its membrane operand is a POPC bilayer. The size axis above and this one do
   # not nest -- ../vesicle/spec.md: "A GUV may be a liposome or a polymersome".
-  # GUV appended 2026-10-04: the class is determined by the process that
+  # GUV is appended: the class is determined by the process that
   # produces this page, and that is Encapsulation: Phase Transfer. It is LAST because
   # the first entry is the alignment parent and must be the FUNCTIONAL one;
   # size is form, not function.
@@ -57,7 +57,7 @@ process_steps:
       id: dye-liposomes
       title: "Dye Liposomes"
       page: ../dye-liposomes/spec.md
-    # SCALE-FREE, 2026-10-05. THE FRACTION IS NOT WRITTEN, because it would be a
+    # SCALE-FREE. THE FRACTION IS NOT WRITTEN, because it would be a
     # number the page's own table contradicts: 5 uL in 30 is 0.1667, and 0.1667 x 4 mM
     # is 0.667 mM against the 0.2 mM stated beside it. Writing it would put an
     # arithmetic error into a field a checker reads as fact.

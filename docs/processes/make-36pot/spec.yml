@@ -3,7 +3,7 @@
 # Signature read from the page, and from the steps that run it where any do.
 #
 # A REAGENT PREPARATION. It makes a constituent of ../../modules/base-cytosol rather
-# than a Module anybody encapsulates, which is why no module step names it: the corpus
+# than a Module anybody encapsulates, which is why no module step names it: the documentation
 # documents how to make the cytosol's parts and then treats the cytosol as bought.
 #
 # What it makes is Protein Mix, the Module at ../../modules/pmix, whose own source
@@ -11,13 +11,13 @@
 
 process: make-36pot
 title: "Make Protein Mix (36-pot)"
-# A COMPOSITE REFINES `make`, 2026-10-19. This runs other Processes in order,
+# A COMPOSITE REFINES `make`. This runs other Processes in order,
 # assembling AND running, so it spans the bench route and the function route and
 # its parent sits above both. `make` is that parent: what it produces is in the
 # result and was not in the domain.
 #
 # It read "A COMPOSITE REFINES NOTHING ... and `make` is not a Process" from
-# 2026-10-12 until 2026-10-19. No node then sat above both routes, and that gap
+# an earlier revision. No node then sat above both routes, and that gap
 # in the order was read as a fact about the composite.
 refines: make
 

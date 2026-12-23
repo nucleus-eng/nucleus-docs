@@ -5,7 +5,7 @@
 # buff-ex-spin-filters, prep-consumables -- and its page is `make-protein-main.md`
 # rather than `main.md`, which is why an inventory by `main.md` misses it.
 #
-# ITS CHILDREN ARE NOT PROCESS DIRECTORIES by this corpus's layout, so none of them can
+# ITS CHILDREN ARE NOT PROCESS DIRECTORIES by the layout of these docs, so none of them can
 # carry a source or be named by `refines:`. The relation is real and is currently
 # expressed only by nesting on disk.
 #

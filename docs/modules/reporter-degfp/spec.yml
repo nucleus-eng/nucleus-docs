@@ -25,12 +25,12 @@ type: Reporter
   # illumination sensitivities follow from, and it is shared with members of a
   # different branch. `refines:` takes a list, so nothing moved to make room.
   #
-  # REPOINTED FROM `chromophore` TO ITS REFINEMENT, 2026-10-07. Both sensitivities are
+  # REPOINTED FROM `chromophore` TO ITS REFINEMENT. Both sensitivities are
   # declared on `chromophore` and still arrive, because `fluorophore` refines it and
   # inheritance follows the chain. What the narrower parent adds is re-emission: this
   # Module is read on two wavelengths rather than one, which is true of a fluorescent
   # protein and not of a chromophore generally.
-# Added 2026-09-21 with the Reporter class: the fluorescence half.
+# Added with the Reporter class: the fluorescence half.
 
 # deGFP HAS NO PUBLISHED MAXIMA OF ITS OWN and is treated as equivalent to eGFP, which
 # is 488 nm excitation and about 509 nm emission. The 488 and 561 on the page are
@@ -72,7 +72,7 @@ process_steps:
       id: reporter-degfp
       title: "deGFP Reporter"
       page: ../reporter-degfp/spec.md
-    # SCALE-FREE, 2026-10-05, under R36/R37/R38. `fraction x stock = final`, and only
+    # SCALE-FREE, under R36/R37/R38. `fraction x stock = final`, and only
     # SOURCED figures are written. No fraction is given where this source states no
     # total, which is the point of R37: the composition does not need one.
     finals:
@@ -89,7 +89,7 @@ process_steps:
     notes: >
       This construct has a confirmed file in nucleus-eng/DNA —
       reporters/pOpen-deGFP.gbk, 2812 bp — which puts it in the minority. Most
-      construct-bearing pages in this corpus flag their sequences as absent from that
+      construct-bearing pages flag their sequences as absent from that
       repository. ../detector-laci-iptg/spec.yml is the other page written in this
       pass whose constructs resolve.
 
@@ -97,7 +97,7 @@ measured_by:
   - process:
       title: "Fluorescence Readout"
       page: null
-      # CORRECTED 2026-09-21. This said Colorimetric Readout and pointed at
+      # CORRECTED. This said Colorimetric Readout and pointed at
       # processes/colorimetric-readout/main.md. That page's own opening sentence
       # scopes itself to a chromogenic substrate, CPRG or catechol, hydrolyzed by
       # a reporter enzyme, LacZ or XylE, read by absorbance, and lists the four
@@ -108,7 +108,7 @@ measured_by:
 open:
   - id: fluorophore-is-not-a-type
     question: >
-      This Module refined `fluorophore` until 2026-10-11, when `refines` began naming
+      This Module refined `fluorophore` until `refines` began naming
       types and none answered to it. The claim is real: deGFP fluoresces, and a
       fluorophore is what the Reporter is made of rather than a kind of Reporter. No
       type for it is declared anywhere, so the entry was dropped rather than invented
@@ -122,7 +122,7 @@ open:
     question: >
       OPENED AS `page: null` RATHER THAN AS A NEW PAGE. This
       Module is read on combined green 488 nm and red 561 nm fluorescence
-      channels, per its own page. No process directory in this corpus describes
+      channels, per its own page. No process directory describes
       that, and 21 of 76 steps already name a process with no page, so the gap is
       recorded rather than papered over.
       WRITING ONE TO SATISFY A VALIDATOR IS WHAT CAUSED THE DEFECT THIS REPLACES.

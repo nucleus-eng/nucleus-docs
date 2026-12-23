@@ -55,7 +55,7 @@ process_steps:
       id: detector-tetr-atc
       title: "tetR-aTc Detector"
       page: ../detector-tetr-atc/spec.md
-    # SCALE-FREE, 2026-10-05, under R36/R37/R38.
+    # SCALE-FREE, under R36/R37/R38.
     # NO STOCK AND NO FRACTION. ../detector-tetr-atc/spec.md:96 gives these as
     # "Working concentration" in Base Cytosol and states no stock. The page does carry
     # a 10 uM TetR stock at :125, but that is the PURExpress reference build, and this

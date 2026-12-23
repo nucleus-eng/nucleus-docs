@@ -21,7 +21,7 @@ module: energy-ppk
 title: "Energy: PPK"
 type: Energy
 refines: Solution
-  # PLACED 2026-10-05. NOT a cytosol: it holds no expression machinery. Its operands are
+  # PLACED. NOT a cytosol: it holds no expression machinery. Its operands are
   # solutes -- HEPES, potassium glutamate, rNTPs, tRNA, TCEP -- dissolved in one phase,
   # which is ../solution/spec.md exactly.
   #
@@ -100,7 +100,7 @@ process_steps:
       id: smix-minus-cp
       title: "Custom SMix (SMix -CP)"
       page: null
-    # SCALE-FREE, 2026-10-05, under R36/R37/R38.
+    # SCALE-FREE, under R36/R37/R38.
     #
     # THE IN-REACTION COLUMN IS GONE AND IT WAS NOT DATA. Every one of the nine rows
     # above gave an in-reaction figure and an in-energy-solution figure, and the ratio
