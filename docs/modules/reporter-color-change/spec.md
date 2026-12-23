@@ -132,8 +132,11 @@ Requires neutral or basic pH for color to develop (see [Color Change: Neutraliza
 # Constituent Modules
 
 - [Reporter: LacZ Enzyme](../reporter-lacz-enzyme/spec.md) — converts released CPRG from yellow to purple
-- [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md) — holds CPRG until lysis
-- [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md) — alternative substrate population, used in place of the LUV
+- Substrate: CPRG, which has no page of its own — one of the two populations described below
+- [Base Membrane: POPC/Chol](../membrane-popc-chol/spec.md)
+- [Lysis: PLA1](../lysis-pla1/spec.md) — the PLA1 template, which composes Base Cytosol with the PLA1 DNA
+
+The substrate population is [Substrate LUV: CPRG](../substrate-cprg-luv/spec.md), which holds CPRG until lysis, or [Substrate SUV: CPRG](../substrate-cprg-suv/spec.md), an alternative population used in place of the LUV.
 
 # Supported by
 

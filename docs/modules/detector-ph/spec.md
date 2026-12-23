@@ -75,6 +75,11 @@ Requires pT7 transcription and translation (e.g. [Base Cytosol](../base-cytosol/
 
 - [Anneal pH Trigger Duplex](../../processes/anneal-ph-trigger-duplex/main.md) anneals the pH-responsive strand and the trigger strand.
 
+(detector-ph-constituent-modules)=
+# Constituent Modules
+
+- [Base Cytosol](../base-cytosol/spec.md) — the cytosol the other constituents are added to
+
 # Supported by
 
 [DevNotes](https://devnotes.nucleus.engineering) that support this specification include:

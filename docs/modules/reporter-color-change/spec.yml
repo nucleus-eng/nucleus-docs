@@ -14,7 +14,7 @@ inputs:
     title: "PLA1 template"
     page: ../lysis-pla1/spec.md
   # The abstract meet of Substrate LUV: CPRG and Substrate SUV: CPRG. It has no page of its own;
-  # the page lists the two populations under Constituent Modules.
+  # the page names the two populations in the sentence after its Constituent Modules list.
   substrate-cprg:
     title: "Substrate: CPRG"
     page: null

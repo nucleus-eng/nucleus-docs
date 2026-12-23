@@ -174,6 +174,11 @@ Requires the analyte to reach the repressor. 3-oxo-C6-HSL crosses a POPC membran
 
 :::
 
+(detector-esar-constituent-modules)=
+# Constituent Modules
+
+- [Base Cytosol](../base-cytosol/spec.md) — the cytosol the other constituents are added to
+
 # Supported by
 
 [DevNotes](https://devnotes.nucleus.engineering) that support this specification include:

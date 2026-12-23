@@ -256,6 +256,11 @@ Requires pT7 transcription and translation (e.g. [Base Cytosol](../base-cytosol/
 | Anhydrotetracycline (aTc) | Inducer | Cayman Chemical | 10009542 | |
 :::
 
+(detector-tetr-atc-constituent-modules)=
+# Constituent Modules
+
+- [Base Cytosol](../base-cytosol/spec.md) — the cytosol the other constituents are added to
+
 # Supported by
 
 [DevNotes](https://devnotes.nucleus.engineering) that support this specification include:
