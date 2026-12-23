@@ -30,13 +30,13 @@ Create a blank plate map in the spreadsheet editor of your choice. An example of
 - `Type` — **must be** one of:
     - `Sample`
     - `Standard` — use for Fluorescein
+    - `Blank`
     - `Control`, `Positive Control` or `Negative Control`
     
     :::{note}
     By default, kinetic analysis will only be run on wells with the `Sample`, `Control` or `Positive Control` types.
     :::
 
-- `Rxn Volume (uL)` — total volume of liquid in well
 ::::
 
 :::::{tab-set}
@@ -84,6 +84,7 @@ If you have any additional information you have about what you are plating, cons
 
 - `<artifact> ID` for material that can be cross-referenced against a specific reagent in your inventory; replace `<artifact>` with the identity of that material (e.g., `fluorescein stock 2`)
 - `[<artifact>] (<units>)` — indicate concentration (in well, not stock!) with square brackets
+- `Rxn Volume (uL)` — total volume of liquid in well. Without it, nothing can check that the components of a well account for its volume, so we recommend including it.
 
 ## Step 3 - export
 
