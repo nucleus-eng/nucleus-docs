@@ -174,6 +174,8 @@ Washing the assembled mix before concentrating removes residual salts (Na⁺, Im
 
 [Open in Google Sheets](https://docs.google.com/spreadsheets/d/1OLFNVuiL5-f6FAD-eY3rEHRrYya3oPlh2JK1UhwY7qs/edit?usp=sharing)
 
+[Make a copy in Google Sheets](https://docs.google.com/spreadsheets/d/1OLFNVuiL5-f6FAD-eY3rEHRrYya3oPlh2JK1UhwY7qs/copy) (requires a Google login and gives no quick view)
+
 {button}`download <resources/protein-mix-calculator.xlsx>`
 :::
 
