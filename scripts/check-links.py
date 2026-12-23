@@ -38,6 +38,19 @@ alone, so LICENSE.md and about/ were never read and a dead OpenMTA link sat in
 both. Listing what to skip, not what to read, means a new top-level directory is
 checked from its first commit.
 
+Download buttons: lychee reads markdown and HTML links, and a MyST role such as
+{button}`Download <target>` is neither, so those targets never reach either pass.
+A separate extraction pass (button_findings) reads each role target. It asks
+whether a reader can obtain the target, not whether the file is on disk now:
+
+  * A local target passes when the file exists.
+  * A local target under a generated/ directory also passes when its recipe is
+    tracked (the citing page and scripts/build-protocols.py), because CI builds
+    it from tracked inputs. Once the generators have run and that generated/
+    directory holds files, the target must exist, so a typo still fails.
+  * Any other missing local target is a hard failure.
+  * A web target goes through the same network classification as any web link.
+
 Usage:
     python3 scripts/check-links.py                    # both passes, default scope
     python3 scripts/check-links.py docs/ templates/   # both passes, given paths
@@ -439,6 +452,120 @@ def default_paths(tracked: list[str] | None = None) -> list[str]:
     )
 
 
+# --- MyST {button} download targets --------------------------------------------
+#
+# See the "Download buttons" note in the module docstring for the rule.
+
+BUTTON_RE = re.compile(r"\{button\}`[^`]*?<([^>`]+)>`")
+GENERATOR_RECIPE = "scripts/build-protocols.py"
+_FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})\s*(.*)$")
+
+
+def _markdown_files(paths: list[str]) -> list[pathlib.Path]:
+    files = []
+    for raw in paths:
+        p = pathlib.Path(raw)
+        if p.is_dir():
+            files.extend(sorted(p.rglob("*.md")))
+        elif p.suffix == ".md" and p.exists():
+            files.append(p)
+    return files
+
+
+def extract_button_targets(text: str) -> list[tuple[int, str]]:
+    """Return (line, target) for each {button} role outside a plain code fence.
+
+    A fence whose info string does not start with "{" is a code sample, such as
+    documentation about the role syntax, so its contents are not links.
+    """
+    found = []
+    code_fence = None
+    for number, line in enumerate(text.splitlines(), start=1):
+        fence = _FENCE_RE.match(line)
+        if code_fence is not None:
+            if fence and fence.group(1)[0] == code_fence[0] and (
+                len(fence.group(1)) >= len(code_fence) and not fence.group(2)
+            ):
+                code_fence = None
+            continue
+        if fence and not fence.group(2).startswith("{"):
+            code_fence = fence.group(1)
+            continue
+        for match in BUTTON_RE.finditer(line):
+            found.append((number, match.group(1).strip()))
+    return found
+
+
+def judge_button_target(
+    page: pathlib.Path, target: str, tracked: set[str], root: pathlib.Path
+) -> tuple[str, str] | None:
+    """Judge a local button target. None means a reader can obtain it."""
+    local = unquote(urlsplit(target).path)
+    base = root if local.startswith("/") else page.parent
+    resolved = base / local.lstrip("/")
+    if resolved.exists():
+        return None
+
+    gen_dir = next((a for a in [resolved, *resolved.parents] if a.name == "generated"), None)
+    if gen_dir is not None:
+        if gen_dir.is_dir() and any(gen_dir.iterdir()):
+            return HARD_FAIL, "generated file not found (generators ran, this name was not produced)"
+        page_rel = page.resolve().relative_to(root.resolve()).as_posix()
+        if page_rel in tracked and GENERATOR_RECIPE in tracked:
+            return None
+        return HARD_FAIL, f"generated file with no tracked recipe ({GENERATOR_RECIPE} or the page is untracked)"
+
+    return HARD_FAIL, "local file not found"
+
+
+def _tracked_files(root: pathlib.Path) -> set[str]:
+    result = subprocess.run(
+        ["git", "ls-files"], capture_output=True, text=True, cwd=root
+    )
+    if result.returncode != 0:
+        raise CannotRun(f"git ls-files failed: {result.stderr.strip()}")
+    return set(result.stdout.splitlines())
+
+
+def button_findings(
+    paths: list[str], offline_only: bool = False, root: pathlib.Path | None = None
+) -> tuple[list[dict], list[dict], int]:
+    """Check {button} targets. Returns (internal, external, target count)."""
+    root = root or pathlib.Path(_repo_root() or ".")
+    tracked = _tracked_files(root)
+    internal, web, count = [], [], 0
+    for page in _markdown_files(paths):
+        for line, target in extract_button_targets(page.read_text(encoding="utf-8")):
+            count += 1
+            if _is_web(target):
+                web.append((page, line, target))
+                continue
+            verdict = judge_button_target(page, target, tracked, root)
+            if verdict:
+                internal.append(
+                    {"file": str(page), "url": target, "line": line,
+                     "verdict": verdict[0], "reason": verdict[1]}
+                )
+
+    external = []
+    if web and not offline_only:
+        # Hand the web targets to lychee as ordinary links so the existing
+        # classifier judges them, then point each finding back at its page.
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            probe = pathlib.Path(tmp) / "button-targets.md"
+            probe.write_text("".join(f"<{t}>\n\n" for _, _, t in web), encoding="utf-8")
+            findings = collect_findings(_run_lychee([str(probe)], offline=False))
+        origin = {}
+        for page, line, target in web:
+            origin.setdefault(target, (page, line))
+        for f in findings:
+            page, line = origin.get(f["url"], (probe, "?"))
+            external.append({**f, "file": str(page), "line": line})
+    return internal, external, count
+
+
 def run_pass(label: str, paths: list[str], offline: bool) -> list[dict]:
     report = _run_lychee(paths, offline=offline)
     findings = collect_findings(report)
@@ -481,6 +608,10 @@ def main() -> int:
         paths = argv or default_paths()
         internal = run_pass("internal (offline)", paths, offline=True)
         external = [] if offline_only else run_pass("external", paths, offline=False)
+        b_internal, b_external, b_count = button_findings(paths, offline_only)
+        internal += b_internal
+        external += b_external
+        print(f"download buttons: {b_count} target(s), {len(b_internal) + len(b_external)} finding(s)")
     except CannotRun as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return EXIT_CANNOT_RUN

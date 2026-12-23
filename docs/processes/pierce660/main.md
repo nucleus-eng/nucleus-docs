@@ -102,10 +102,7 @@ An effective alternative is to _always_ reverse pipette your samples when using 
 :::{card}
 :header: **Manufacturer's Manual**
 
-<!-- TODO: host this PDF externally (e.g. S3 or vendor link) rather than
-     serving from the repo. Manufacturer PDFs should not be committed to
-     nucleus-docs. See Issue #87. -->
-{button}`download <resources/Private & Shared/Pierce660 Assay/Pierce660_Manual.pdf>`
+{button}`view <https://assets.thermofisher.com/TFS-Assets/LSG/manuals/MAN0016386_Pierce660nmProteinAssay_PI.pdf>`
 :::
 
 ::::
