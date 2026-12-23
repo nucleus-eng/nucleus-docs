@@ -339,6 +339,24 @@ def iter_tables(text: str):
             i += 1
 
 
+def frontmatter_title(path: Path) -> str:
+    """The ``title:`` value from a page's YAML frontmatter, unquoted, or ``""``
+    when the file is unreadable, has no frontmatter, or has no title."""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        return ""
+    if not lines or lines[0].strip() != "---":
+        return ""
+    for line in lines[1:]:
+        if line.strip() == "---":
+            break
+        key, sep, value = line.partition(":")
+        if sep and key.strip() == "title":
+            return value.strip().strip("\"'").strip()
+    return ""
+
+
 def index_materials(docs_root: Path,
                     exclude: Optional[Path] = None
                     ) -> Tuple[Dict[Tuple[str, str], dict], List[dict]]:
@@ -350,7 +368,7 @@ def index_materials(docs_root: Path,
     Returns ``(index, conflicts)`` where each index value is::
 
         {name, category, product, manufacturer, part, price, storage, link,
-         used_in: [slug, ...]}
+         used_in: [slug, ...], pages: {slug: path of the page}}
 
     and ``conflicts`` records cases where the same key carried a different
     non-empty value for a field across pages (for QA reporting). The first
@@ -390,11 +408,13 @@ def index_materials(docs_root: Path,
                 if key not in index:
                     entry = dict(mat)
                     entry["used_in"] = [slug]
+                    entry["pages"] = {slug: path}
                     index[key] = entry
                     continue
                 entry = index[key]
                 if slug not in entry["used_in"]:
                     entry["used_in"].append(slug)
+                entry["pages"].setdefault(slug, path)
                 for field in CANON_FIELDS:
                     new = mat[field]
                     old = entry[field]

@@ -24,12 +24,15 @@ from collections import defaultdict
 from pathlib import Path
 
 from bom_common import (  # noqa: E402  (sibling module, resolved via sys.path[0])
+    frontmatter_title,
     index_materials,
     norm_name,
 )
 
 DOCS_ROOT = Path("docs")
 OUT_PARTIAL = Path("guides/generated/materials-reference-table.md")
+
+LINK_PREFIX = "../"
 
 COLUMNS = ["Name", "Category", "Product", "Manufacturer",
            "Part #", "Price", "Storage", "Link", "Used in"]
@@ -40,7 +43,33 @@ def _cell(value: str) -> str:
     return (value or "").replace("|", "\\|").strip()
 
 
-def build_table(index) -> str:
+def used_in_cell(entry, fallbacks=None) -> str:
+    """Render the "Used in" cell: one link per page, labeled with the page's
+    frontmatter title and pointing at its ``.md`` path.
+
+    A page with no frontmatter title is still linked, but labeled with its
+    name (the directory slug); a page whose file is missing is plain text.
+    Either case is appended to ``fallbacks`` as ``(slug, reason)`` so the
+    caller can report it.
+    """
+    parts = []
+    for slug in sorted(entry.get("used_in", [])):
+        path = entry.get("pages", {}).get(slug)
+        if path is None or not Path(path).is_file():
+            if fallbacks is not None:
+                fallbacks.append((slug, "no page"))
+            parts.append(slug)
+            continue
+        title = frontmatter_title(Path(path))
+        if not title and fallbacks is not None:
+            fallbacks.append((slug, "no frontmatter title"))
+        label = (title or slug).replace("[", "\\[").replace("]", "\\]")
+        # The table is included from guides/, so the path is relative to it.
+        parts.append(f"[{label}]({LINK_PREFIX}{Path(path).as_posix()})")
+    return ", ".join(parts)
+
+
+def build_table(index, fallbacks=None) -> str:
     rows = []
     for entry in index.values():
         link = entry.get("link", "")
@@ -54,7 +83,7 @@ def build_table(index) -> str:
             "Price": entry.get("price", ""),
             "Storage": entry.get("storage", ""),
             "Link": link_md,
-            "Used in": ", ".join(sorted(entry.get("used_in", []))),
+            "Used in": used_in_cell(entry, fallbacks),
         })
     rows.sort(key=lambda r: (r["Category"].lower(), r["Name"].lower()))
 
@@ -103,8 +132,16 @@ def main() -> int:
     index, conflicts = index_materials(DOCS_ROOT)
 
     OUT_PARTIAL.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PARTIAL.write_text(build_table(index), encoding="utf-8")
+    fallbacks = []
+    OUT_PARTIAL.write_text(build_table(index, fallbacks), encoding="utf-8")
     print(f"✓ Wrote {OUT_PARTIAL} ({len(index)} materials).")
+
+    if fallbacks:
+        unique = sorted(set(fallbacks))
+        print(f"\n⚠️  {len(unique)} \"Used in\" link(s) fell back to the page "
+              f"name:")
+        for slug, reason in unique:
+            print(f"  - {slug}: {reason}")
 
     dups = near_duplicate_report(index)
     if dups:
