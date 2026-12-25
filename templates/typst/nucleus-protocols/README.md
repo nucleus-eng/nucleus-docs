@@ -30,7 +30,7 @@ These are in [`nucleus-eng/devnote-typst-template#21`](https://github.com/nucleu
 
 ## What prints from the site config
 
-The PDF takes `date`, `keywords` and `license` from the project and site config (`myst.yml`, `site.yml`) when the build runs inside this repo. At present that gives a build date, the site keywords and `CERN-OHL-P-2.0` on page 1, and the licence and source-code statements on the last page.
+The PDF takes `date`, `keywords` and `license` from the project and site config (`myst.yml`, `site.yml`) when the build runs inside this repo. At present that gives a build date, the site keywords and `CERN-OHL-P-2.0` on page 1, and the license and source-code statements on the last page.
 
 ## Fonts
 
