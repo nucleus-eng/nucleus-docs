@@ -3,8 +3,10 @@ title: "Protocol"
 subtitle: "Reporter: deGFP (Cytosol)"
 exports:
   - format: typst
-    template: https://github.com/antonrmolina/nucleus-typst-test/archive/refs/heads/main.zip
-    output: module-protocol-cytosol-degfp.pdf
+    template: ../../../templates/typst/nucleus-protocols
+    output: generated/module-protocol-cytosol-degfp.pdf
+    record: Nucleus Protocol
+    checklist: true
 ---
 
 (reporter-degfp-protocol-cytosol-overview)=

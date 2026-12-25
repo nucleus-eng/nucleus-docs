@@ -3,8 +3,9 @@ title: "Bill of Materials"
 subtitle: "Reporter: deGFP (Cytosols)"
 exports:
   - format: typst
-    template: https://github.com/antonrmolina/nucleus-typst-test/archive/refs/heads/main.zip
-    output: module-bom-reporter-cytosols-degfp.pdf
+    template: ../../../templates/typst/nucleus-protocols
+    output: generated/module-bom-reporter-cytosols-degfp.pdf
+    record: Nucleus BOM
 ---
 
 | **Name** | **Product** | **Manufacturer** | Storage Conditions |

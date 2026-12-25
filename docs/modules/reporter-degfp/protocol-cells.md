@@ -3,8 +3,10 @@ title: "Protocol"
 subtitle: "Reporter: deGFP (Cells)"
 exports:
   - format: typst
-    template: https://github.com/antonrmolina/nucleus-typst-test/archive/refs/heads/main.zip
-    output: module-protocol-cells-degfp.pdf
+    template: ../../../templates/typst/nucleus-protocols
+    output: generated/module-protocol-cells-degfp.pdf
+    record: Nucleus Protocol
+    checklist: true
 ---
 
 (reporter-degfp-protocol-cells-overview)=
