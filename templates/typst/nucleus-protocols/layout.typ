@@ -1,12 +1,10 @@
 // Nucleus DevNote layout.
 //
-// Vendored from nucleus-eng/devnote-typst-template at 8838b0d (2026-12-23). MIT; see LICENSE.
-// Changes made here are marked `LOCAL`. Keep them when syncing from upstream:
-//   1. `record`: the header label, so a protocol or a BOM is not headed "Nucleus DevNote".
-//   2. `checklist`: every list marker is an empty checkbox, so a protocol can be ticked off at the bench.
-//   3. A page with no headings prints no empty "Contents" label.
-//   4. List items are set as paragraphs, so each step has an address and numbered lines.
-//   5. A paragraph address is placed from the page margin, so an indented step does not print over the line numbers.
+// Vendored from nucleus-eng/devnote-typst-template at 8838b0d (2026-12-23), plus the changes in its
+// open pull request #21 (https://github.com/nucleus-eng/devnote-typst-template/pull/21). MIT; see LICENSE.
+// The changes from 8838b0d are: the `record` and `checklist` options, no empty "Contents" label, list
+// items set as paragraphs, and paragraph addresses placed from the page margin. When #21 merges, replace
+// this file with upstream's.
 //
 //
 // Principles: sets the author's text verbatim; every element earns its place;
@@ -34,8 +32,8 @@
   frontmatter: (),
   version: none, // archive revision this PDF was built from, e.g. a git hash
   number: none, // DevNote number, e.g. "003"
-  record: none, // LOCAL: header label; replaces "Nucleus DevNote" / "Nucleus DN <number>", e.g. "Nucleus Protocol"
-  checklist: false, // LOCAL: print every list marker as an empty checkbox, so a protocol can be ticked off at the bench
+  record: none, // label at the left of the header, e.g. "Nucleus Protocol"; replaces "Nucleus DevNote" and "Nucleus DN <number>"
+  checklist: false, // print every list marker as an empty checkbox, for a list that is ticked off at the bench
   paper-size: "us-letter",
   page-start: none,
   body,
@@ -108,7 +106,6 @@
   set page(paper: paper-size, foreground: margin-notes, margin: (left: ml + left-col, right: mr, top: 0.95in, bottom: 0.75in),
     header: context wide({
       set text(font: mono, size: 5.9pt)
-      // LOCAL: `record` replaces the fixed label.
       let label = if record != none { record } else if number != none [Nucleus DN #number] else [Nucleus DevNote]
       grid(columns: (left-col, 1fr, auto), column-gutter: 1em,
         upper(label),
@@ -171,16 +168,15 @@
       block(above: 11pt, below: 5pt, sticky: true, text(weight: "bold", style: "italic", it.body))
     }
   }
-  // LOCAL: a plain-text list item is not a paragraph, so it would carry no address and no line numbers.
-  // Lay the list out here instead, with each item's text set as a paragraph, so it is numbered like the rest.
+  let checkbox = box(width: 0.7em, height: 0.7em, stroke: 0.6pt + ink, radius: 1pt, inset: 0pt)
+  // Typst lays a list out as a grid, and the text of a plain list item is not a paragraph, so it would
+  // carry no address and no line numbers. Lay the list out here, with each item's text set as a paragraph.
+  // An item that already holds a paragraph break, such as one with a nested list, is left as it is.
   show list: it => {
-    let mark = if checklist { box(width: 0.7em, height: 0.7em, stroke: 0.6pt + ink, radius: 1pt, inset: 0pt) } else [–]
     let step(body) = if body.has("children") and body.children.any(c => c.func() in (parbreak, list, enum)) { body } else { par(body) }
     grid(columns: (1.3em, 1fr), row-gutter: if it.tight { 0.62em } else { 0.95em },
-      ..it.children.map(c => (mark, step(c.body))).flatten())
+      ..it.children.map(c => (if checklist { checkbox } else [–], step(c.body))).flatten())
   }
-  // LOCAL: the marker is an empty checkbox for a checklist.
-  set list(indent: 0pt, marker: if checklist { box(width: 0.7em, height: 0.7em, stroke: 0.6pt + ink, radius: 1pt, inset: 0pt) } else [–], body-indent: if checklist { 0.6em } else { 0.5em })
   set enum(indent: 0pt)
   set math.equation(numbering: "(1)")
   show math.equation: set block(spacing: 1em)
@@ -237,7 +233,6 @@
   })
 
   // Front matter, left column.
-  // LOCAL: no headings, no "Contents" label.
   let toc(w) = context if query(heading.where(level: 1)).len() > 0 { block(width: w, {
     micro[Contents]; v(3pt)
     for h in query(heading.where(level: 1)) {
@@ -334,7 +329,7 @@
         let address = if h.len() >= 2 and h.at(1) > 0 { str(h.at(0)) + "." + str(h.at(1)) + "." + str(n) } else if split { str(h.at(0)) + ".0." + str(n) } else { str(h.at(0)) + "." + str(n) }
         // Right-aligned and out of flow, so a longer address grows leftwards into the margin
         // instead of running into the line numbers.
-        // LOCAL: line numbers sit at the page margin, so the address must too, however far the paragraph is indented.
+        // Line numbers sit at the page margin, so the address does too, however far the paragraph is indented.
         let indent = here().position().x + 28pt - (ml + left-col)
         place(top + right, dx: -22pt - indent, text(size: 6.5pt, address))
       }),

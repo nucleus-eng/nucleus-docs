@@ -130,7 +130,7 @@ Note that `hidden: true` is used pervasively for *every* non-sidebar child page 
 
   Pick by what the page documents, not by where the module sits in the composition tree — Base Cell is a composed module but reads as a recipe, and a membrane pore is a membrane but reads as a function. Omit a section rather than stubbing it empty.
 - `implementation-template/implementation-template.md` — combined implementation format
-- `typst/nucleus-protocols/` — the typst template used to render lab-ready protocol/BOM PDFs and the `reporter-degfp` page exports (vendored in-repo from `nucleus-eng/devnote-typst-template`, with marked local changes; pubmatter pinned to 0.2.2 — see its README)
+- `typst/nucleus-protocols/` — the typst template used to render lab-ready protocol/BOM PDFs and the `reporter-degfp` page exports (vendored in-repo from `nucleus-eng/devnote-typst-template` plus its open pull request #21; pubmatter pinned to 0.2.2 — see its README)
 
 ### Lab-ready protocol pipeline
 

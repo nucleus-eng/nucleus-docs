@@ -32,7 +32,6 @@
 [# if options.number #]
   number: "[-options.number-]",
 [# endif #]
-// LOCAL: `record` and `checklist` are passed through to layout.typ.
 [# if options.record #]
   record: "[-options.record-]",
 [# endif #]

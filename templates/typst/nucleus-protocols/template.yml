@@ -30,7 +30,7 @@ options:
     description: Label at the left of the page header, for example "Nucleus Protocol". Replaces "Nucleus DevNote".
   - id: checklist
     type: boolean
-    description: Print every list marker as an empty checkbox, for a protocol that is ticked off at the bench.
+    description: Print every list marker as an empty checkbox, for a list that is ticked off at the bench.
 doc:
   - id: title
     required: true
