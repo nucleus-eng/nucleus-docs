@@ -50,10 +50,13 @@ from bom_common import (  # noqa: E402  (sibling module, resolved via sys.path[0
     table_to_csv,
 )
 
-# Branded in-repo typst template (owned + version-pinned; see its README). The
+# In-repo typst template (owned + version-pinned; see its README). The
 # absolute path is written into each intermediate's `exports.template` so MyST
 # resolves it regardless of the intermediate's location.
 TYPST_TEMPLATE_DIR = Path("templates/typst/nucleus-protocols")
+# Page-header labels (the template's `record` option) for each PDF kind.
+PROTOCOL_RECORD = "Nucleus Protocol"
+BOM_RECORD = "Nucleus BOM"
 
 PROCESSES_ROOT = Path("docs/processes")
 MODULES_ROOT = Path("docs/modules")
@@ -339,6 +342,8 @@ def build_protocol_markdown(title: str, hazard: Optional[List[str]],
         "  - format: typst\n"
         f"    template: {TYPST_TEMPLATE_DIR.resolve()}\n"
         f"    output: {slug}-protocol.pdf\n"
+        f"    record: {PROTOCOL_RECORD}\n"
+        "    checklist: true\n"
         "---\n\n"
     )
     parts = [fm]
@@ -359,6 +364,7 @@ def build_bom_markdown(title: str, bom_rows: List[str], slug: str) -> str:
         "  - format: typst\n"
         f"    template: {TYPST_TEMPLATE_DIR.resolve()}\n"
         f"    output: {slug}-bom.pdf\n"
+        f"    record: {BOM_RECORD}\n"
         "---\n\n"
     )
     return fm + "\n".join(bom_rows) + "\n"

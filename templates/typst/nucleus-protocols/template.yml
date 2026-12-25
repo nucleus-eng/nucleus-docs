@@ -1,25 +1,36 @@
 myst: v1
 kind: typst
-title: b.next Template
-description: Nucleus Developer Notes Template
+title: Nucleus Protocols
+description: Lab-ready protocol and bill of materials PDFs. Based on the Nucleus DevNote template; numbered lines and paragraphs, apparatus in a left column, one accent colour.
 template: template.typ
 files:
   - template.typ
-  - bnext.typ
-  - logo.png
+  - layout.typ
 authors:
   - name: Franklin Koch
     github: fwkoch
     affiliations:
       - Curvenote
-version: 0.0.1
+version: 0.1.0
 license: MIT
 tags:
   - preprint
   - article
   - paper
-thumbnail: ./thumbnail.png
-github: https://github.com/myst-templates/bnext
+github: https://github.com/nucleus-eng/devnote-typst-template
+options:
+  - id: version
+    type: string
+    description: Revision this PDF was built from (for example a git hash). Printed in the page header.
+  - id: number
+    type: string
+    description: DevNote number, for example "003". Printed in the page header.
+  - id: record
+    type: string
+    description: Label at the left of the page header, for example "Nucleus Protocol". Replaces "Nucleus DevNote".
+  - id: checklist
+    type: boolean
+    description: Print every list marker as an empty checkbox, for a protocol that is ticked off at the bench.
 doc:
   - id: title
     required: true
@@ -32,3 +43,9 @@ doc:
   - id: doi
   - id: github
   - id: first_page
+parts:
+  - id: abstract
+    description: >
+      An abstract is a short summary of your research paper or report.
+    max_words: 500
+    required: false

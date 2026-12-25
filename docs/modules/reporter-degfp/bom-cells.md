@@ -3,8 +3,9 @@ title: "Bill of Materials"
 subtitle: "Reporter: deGFP (Cells)"
 exports:
   - format: typst
-    template: https://github.com/antonrmolina/nucleus-typst-test/archive/refs/heads/main.zip
+    template: ../../../templates/typst/nucleus-protocols
     output: module-bom-reporter-cells-degfp.pdf
+    record: Nucleus BOM
 ---
 
 | **Name** | **Product** | **Manufacturer** | Storage |

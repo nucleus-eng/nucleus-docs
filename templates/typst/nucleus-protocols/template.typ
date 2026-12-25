@@ -1,28 +1,51 @@
-#import "bnext.typ": *
+#import "layout.typ": *
 
 [-IMPORTS-]
 
-#let tableStyle = (
-  map-cells: cell => {
-    if (cell.y == 0) {
-      return (..cell, content: strong(text(cell.content, 8pt)))
-    }
-    (..cell, content: text(cell.content, 8pt))
-  },
-  auto-vlines: false,
-  map-hlines: line => {
-    if (line.y == 0 or line.y == 1) {
-      line.stroke = gray + 1pt;
-    } else {
-      line.stroke = 0pt;
-    }
-    return line
-  },
-)
+#let tableStyle = (auto-vlines: false)
+// Keep a figure or table on one page
+#let breakableDefault = false
+#let gutter = 0pt
+// Set MyST's tables with Typst's own table, which keeps rules and text aligned
+// and needs no package. These shadow the tablex names MyST's generated code calls.
+#let cellx = table.cell
+#let tablex(columns: 1, header-rows: 0, repeat-header: false, ..args) = {
+  let cells = args.pos()
+  let n = if type(columns) == int { columns } else { columns.len() }
+  table(columns: columns, align: left,
+    stroke: (x, y) => (top: if y <= header-rows { 0.8pt }, bottom: 0.5pt),
+    table.header(repeat: repeat-header, ..cells.slice(0, n * header-rows)),
+    ..cells.slice(n * header-rows))
+}
+// MyST tab sets have no paper equivalent: print each tab in turn under its own label
+#let tabSet(body) = body
+// A tab can hold more than a page, so it may split; its label stays with what follows.
+#let tabItem(body, heading: none) = block(width: 100%, {
+  if heading != none { block(sticky: true, pad(left: gutter, text(weight: "bold", heading))) }
+  body
+})
 
-#show: template.with(
+#show: devnote.with(
+[# if options.version #]
+  version: "[-options.version-]",
+[# endif #]
+[# if options.number #]
+  number: "[-options.number-]",
+[# endif #]
+// LOCAL: `record` and `checklist` are passed through to layout.typ.
+[# if options.record #]
+  record: "[-options.record-]",
+[# endif #]
+[# if options.checklist #]
+  checklist: true,
+[# endif #]
   frontmatter: (
     title: "[-doc.title-]",
+  [# if parts.abstract #]
+    abstract: [
+  [-parts.abstract-]
+    ],
+  [# endif #]
   [# if doc.subtitle #]
     subtitle: "[-doc.subtitle-]",
   [# endif #]
@@ -89,5 +112,5 @@
 [-CONTENT-]
 
 [# if doc.bibtex #]
-#bibliography("[-doc.bibtex-]", title: text(10pt, "References"), style: "ieee")
+#bibliography("[-doc.bibtex-]", title: [References], style: "ieee")
 [# endif #]
