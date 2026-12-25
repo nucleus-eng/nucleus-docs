@@ -4,7 +4,7 @@ subtitle: "Reporter: deGFP (Cells)"
 exports:
   - format: typst
     template: ../../../templates/typst/nucleus-protocols
-    output: module-bom-reporter-cells-degfp.pdf
+    output: generated/module-bom-reporter-cells-degfp.pdf
     record: Nucleus BOM
 ---
 

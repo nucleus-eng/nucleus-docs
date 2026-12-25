@@ -152,25 +152,25 @@ Requires pT7 transcription and translation (e.g. [Base Cytosol](../base-cytosol/
 :::{card}
 :header: **Step-by-Step Cytosol Protocol**
 :footer: *Implemented using Nucleus Cytosol*
-{button}`Download <module-protocol-cytosol-degfp.pdf>`
+{button}`Download <generated/module-protocol-cytosol-degfp.pdf>`
 :::
 
 :::{card}
 :header: **Cytosol Materials**
 :footer: *Implemented using Nucleus Cytosol*
-{button}`Download <module-bom-reporter-degfp.pdf>`
+{button}`Download <generated/module-bom-reporter-cytosols-degfp.pdf>`
 :::
 
 :::{card}
 :header: **Step-by-Step Cell Protocol**
 :footer: *Implemented using Nucleus Cytosol*
-{button}`Download <module-protocol-cells-degfp.pdf>`
+{button}`Download <generated/module-protocol-cells-degfp.pdf>`
 :::
 
 :::{card}
 :header: **Cell Materials**
 :footer: *Implemented using Nucleus Cytosol*
-{button}`Download <module-bom-reporter-cells-degfp.pdf>`
+{button}`Download <generated/module-bom-reporter-cells-degfp.pdf>`
 :::
 
 ::::

@@ -4,7 +4,7 @@ subtitle: "Reporter: deGFP (Cells)"
 exports:
   - format: typst
     template: ../../../templates/typst/nucleus-protocols
-    output: module-protocol-cells-degfp.pdf
+    output: generated/module-protocol-cells-degfp.pdf
     record: Nucleus Protocol
     checklist: true
 ---

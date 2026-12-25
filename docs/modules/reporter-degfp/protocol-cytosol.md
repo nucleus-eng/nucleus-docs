@@ -4,7 +4,7 @@ subtitle: "Reporter: deGFP (Cytosol)"
 exports:
   - format: typst
     template: ../../../templates/typst/nucleus-protocols
-    output: module-protocol-cytosol-degfp.pdf
+    output: generated/module-protocol-cytosol-degfp.pdf
     record: Nucleus Protocol
     checklist: true
 ---

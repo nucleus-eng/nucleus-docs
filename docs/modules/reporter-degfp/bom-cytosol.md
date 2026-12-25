@@ -4,7 +4,7 @@ subtitle: "Reporter: deGFP (Cytosols)"
 exports:
   - format: typst
     template: ../../../templates/typst/nucleus-protocols
-    output: module-bom-reporter-cytosols-degfp.pdf
+    output: generated/module-bom-reporter-cytosols-degfp.pdf
     record: Nucleus BOM
 ---
 

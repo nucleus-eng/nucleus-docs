@@ -18,6 +18,13 @@ a ``bom-<slug>`` table or a ``resources/<slug>-bom.csv``, the script produces
 only the ``<slug>-bom.pdf`` + ``<slug>-materials.csv`` pair — module specs have
 no ``# Protocol`` section, so there is no checklist to render.
 
+A page that declares its own typst export (an ``exports:`` entry with an
+``output:`` PDF in its frontmatter, as the ``docs/modules/reporter-degfp/``
+protocol and BOM pages do) is rendered with MyST as it stands. Its ``output:``
+must sit under ``generated/`` so the PDF is gitignored; any other location is an
+error, because a PDF there could be committed and then deployed in place of a
+fresh build.
+
 ``<slug>`` is the containing directory name. Generated artifacts are never
 committed (``generated/`` is gitignored); they are rebuilt on every deploy so
 they cannot drift from the source page. See issue #10 for the full design.
@@ -460,6 +467,104 @@ def find_module_bom_pages(args: Optional[List[str]]) -> List[Path]:
     return result
 
 
+# An ``output: <file>.pdf`` line inside a page's ``exports:`` block.
+EXPORT_OUTPUT_RE = re.compile(r"^\s+output:\s*[\"']?([^\"'\s#]+\.pdf)[\"']?\s*$")
+
+
+def page_export_outputs(text: str) -> List[str]:
+    """PDF paths named by ``output:`` under ``exports:`` in a page's frontmatter,
+    as written (relative to the page). Reads only the lines it needs, so it does
+    not depend on a YAML parser."""
+    if not text.startswith("---"):
+        return []
+    end = text.find("\n---", 3)
+    if end == -1:
+        return []
+    outputs: List[str] = []
+    in_exports = False
+    for line in text[3:end].splitlines():
+        if re.match(r"^exports:\s*$", line):
+            in_exports = True
+        elif in_exports and line and not line[0].isspace() and not line.startswith("-"):
+            in_exports = False  # the next top-level key
+        elif in_exports:
+            m = EXPORT_OUTPUT_RE.match(line)
+            if m:
+                outputs.append(m.group(1))
+    return outputs
+
+
+def find_page_exports(args: Optional[List[str]]) -> List[Tuple[Path, List[str]]]:
+    """Pages that declare a PDF export in their own frontmatter, as
+    ``(page, outputs)``. The intermediates in ``generated/`` carry the same
+    block and are rendered by the process and module passes, so they are skipped.
+    ``args`` follows the convention of ``find_process_pages``, but scans
+    ``docs/`` by default."""
+    if args is None:
+        targets = [Path("docs")]
+    elif not args:
+        return []
+    else:
+        targets = [Path(a) for a in args]
+    pages: List[Path] = []
+    for target in targets:
+        if target.is_file() and target.suffix == ".md":
+            pages.append(target)
+        else:
+            pages.extend(target.glob("**/*.md"))
+    result: List[Tuple[Path, List[str]]] = []
+    seen = set()
+    for page in sorted(pages):
+        if page in seen or "generated" in page.parts:
+            continue
+        seen.add(page)
+        outputs = page_export_outputs(page.read_text(encoding="utf-8"))
+        if outputs:
+            result.append((page, outputs))
+    return result
+
+
+def export_outputs_outside_generated(page: Path, outputs: List[str]) -> List[str]:
+    """Outputs that would not land in a gitignored ``generated/`` directory."""
+    bad = []
+    for out in outputs:
+        resolved = (page.parent / out).resolve()
+        if "generated" not in resolved.relative_to(Path.cwd().resolve()).parent.parts:
+            bad.append(out)
+    return bad
+
+
+def render_page_exports(jobs: List[Tuple[Path, List[str]]], attempts: int = 3) -> Tuple[List[Path], str]:
+    """Render the page-level exports of ``jobs`` with one MyST call per attempt,
+    so the project loads once. Retries only the pages whose PDFs are still
+    missing (see ``render_pdf`` for why a cold first build can produce nothing).
+    Returns (pages still failing, message)."""
+    todo = list(jobs)
+    last = "unknown error"
+    for attempt in range(1, attempts + 1):
+        for page, outs in todo:
+            for out in outs:
+                (page.parent / out).unlink(missing_ok=True)
+        try:
+            proc = subprocess.run(
+                ["myst", "build", *[str(page) for page, _ in todo], "--pdf"],
+                capture_output=True, text=True, timeout=180 * len(todo),
+            )
+        except subprocess.TimeoutExpired:
+            last = f"timeout (attempt {attempt}/{attempts})"
+            continue
+        todo = [(page, outs) for page, outs in todo
+                if not all((page.parent / out).exists() for out in outs)]
+        if not todo:
+            return [], "rendered"
+        tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-15:]
+        last = "\n".join(
+            [f"exit {proc.returncode}, missing output (attempt {attempt}/{attempts})"]
+            + [f"      {line}" for line in tail]
+        )
+    return [page for page, _ in todo], last
+
+
 def route_args_by_root(args: List[str]) -> Tuple[List[str], List[str]]:
     """Split explicit path args between the process and module pipelines based
     on whether each falls under ``PROCESSES_ROOT`` or ``MODULES_ROOT``."""
@@ -526,8 +631,9 @@ def main() -> int:
         process_args, module_args = None, None
     pages = find_process_pages(process_args)
     module_pages = find_module_bom_pages(module_args)
-    if not pages and not module_pages:
-        print("No process pages with a '# Protocol' section or module BOM tables found.")
+    page_exports = find_page_exports(args if args else None)
+    if not pages and not module_pages and not page_exports:
+        print("No process pages with a '# Protocol' section, module BOM tables or page exports found.")
         return 0
 
     base_url = site_url()
@@ -612,7 +718,23 @@ def main() -> int:
             if not ok:
                 render_failures += 1
 
-    print(f"\nProcessed {len(pages)} process page(s), {len(module_pages)} module BOM page(s).")
+    export_jobs = []
+    for page, outputs in page_exports:
+        bad = export_outputs_outside_generated(page, outputs)
+        if bad:
+            print(f"✗ {page}  (export output not under generated/: {', '.join(bad)})")
+            render_failures += 1
+            continue
+        print(f"✓ {page}  →  {', '.join(outputs)} (page export)")
+        export_jobs.append((page, outputs))
+    if export_jobs and render_available and not extract_only:
+        failed, msg = render_page_exports(export_jobs)
+        for page, _ in export_jobs:
+            ok = page not in failed
+            print(f"    {'✓' if ok else '✗'} {page.name}" + ("" if ok else f": {msg}"))
+        render_failures += len(failed)
+
+    print(f"\nProcessed {len(pages)} process page(s), {len(module_pages)} module BOM page(s), {len(page_exports)} page export(s).")
     if render_failures:
         print(f"❌ {render_failures} PDF render(s) failed.")
         return 1
