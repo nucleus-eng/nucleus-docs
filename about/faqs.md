@@ -8,7 +8,7 @@ The synthetic cell field has a simple problem: how does the field build syntheti
 
 ### Where does Nucleus live?
 
-Nucleus tools, designs, specifications, methods, and DevNotes all live on the [Nucleus Homepage](https://docs.nucleus.engineering) website. Content is contributed by b.next and the wider synthetic cell community. All source code for the site and content is available in the [nucleus-eng GitHub organization](https://github.com/nucleus-eng). Plasmids are available upon request to b.next and Addgene (beginning September, 2026). Nucleus is currently sponsored by b.next, which supports the infrastructure, staff, and materials that keep the platform running.
+Nucleus tools, designs, specifications, methods, and DevNotes are all accessible from the [Nucleus Homepage](https://docs.nucleus.engineering) website. Content is contributed by b.next and the wider synthetic cell community. All source code for the site and content is available in the [nucleus-eng GitHub organization](https://github.com/nucleus-eng). Plasmids are available through Addgene and upon request to b.next. Nucleus is currently stewarded by b.next, which supports the infrastructure, staff, and materials that keep the platform running.
 
 ### Why is Nucleus open source?
 
@@ -24,7 +24,7 @@ Most people will contribute to Nucleus by submitting a Developer Note (DevNote),
 
 ### What license applies to my DevNote?
 
-A DevNote’s license depends on what it contains, not on the fact that it’s a DevNote. Narrative text, figures, and characterization data are released under CC-BY-4.0. Protocols, module/cell designs, or sequence maps included in the same DevNote are released under CERN-OHL-P-2.0, provided the underlying IP can be cleared for that license (see ["What if my contribution is patented?"](#what-if-my-contribution-is-patented) for options when it can’t be). A single DevNote can therefore carry both licenses simultaneously, applying to the corresponding parts of its content. All of these licenses are what are known as permissive: you are free to use the tools, designs, specifications, methods conveyed in the DevNote as long as you acknowledge the project when you do.
+By default, DevNotes are released under CC-BY-4.0, with code under MIT. CC-BY-4.0 does not license any patents. A DevNote can move to CERN-OHL-P-2.0, which adds a patent license for its designs and formulations, when they can reasonably be regarded as free of patents or when you agree to license your patent claims. We recommend CERN-OHL-P-2.0 for designs wherever possible, because it allows them to become part of the core Nucleus Docs (see ["What if my contribution is patented?"](#what-if-my-contribution-is-patented)). All of these licenses are permissive: you are free to use what a DevNote conveys as long as you meet the license's notice and attribution terms, subject to any patent rights the license does not cover. See the [License page](./license.md).
 
 ### Who decides what content lives on Nucleus?
 
@@ -40,9 +40,9 @@ Contributions to Nucleus aren’t owned by any single entity; each contribution 
 
 ### What if my contribution is patented?
 
-Nucleus uses the CERN Open Hardware License to handle patented subject matter. If you are the rights holder, or your institution grants permission, we can make your contribution accessible under CERN-OHL-P-2.0 — a license that allows others to practice the claims of the patent that would necessarily be infringed by implementing your contribution. This patent license is narrowly scoped, covering only what's needed to use the contribution as intended.
+Nucleus uses the CERN Open Hardware License to handle patented subject matter. If you are the rights holder, or your institution grants permission, you can make your contribution accessible under CERN-OHL-P-2.0 — a license that allows others to practice the claims of the patent that would necessarily be infringed by implementing your contribution. This patent license is narrowly scoped, covering only what's needed to use the contribution as intended.
 
-If clearance can't be obtained — for example, if your institution won't grant even this narrow license — nobody can practice your contribution without risking infringement. We can still publish your DevNote under CC-BY-4.0 as a citable record of the work, but the design or protocol itself won't be released under CERN-OHL-P-2.0, and it won't be integrated into the core Nucleus Docs until clearance is resolved. We discourage this path where possible.
+If permission can't be obtained — for example, if your institution won't grant even this narrow license — nobody can practice your contribution without risking infringement. Your DevNote can still be published under CC-BY-4.0, which makes ongoing work visible and citable but does not grant permission to use any patented material it describes. The design or protocol itself won't be released under CERN-OHL-P-2.0, and it won't be integrated into the core Nucleus Docs unless permission is granted.
 
 ### What if I want to patent something built using Nucleus?
 
@@ -50,8 +50,8 @@ The Nucleus licensing scheme does not require you to open source or license back
 
 ### How does Nucleus handle physical materials?
 
-Nucleus is scoped to handle plasmids. Currently, b.next may receive digital designs of plasmids and synthesize them such that they can be redistributed to the Nucleus community under the terms of the OpenMTA. We expect distribution of these plasmids to be mediated by Addgene beginning in September, 2026.
+Nucleus is scoped to handle plasmids. Currently, b.next may receive digital designs of plasmids and synthesize them such that they can be redistributed to the Nucleus community under the terms of the OpenMTA. Addgene distributes Nucleus plasmids under the same terms.
 
 ### What does the OpenMTA allow me to do?
 
-The OpenMTA governs transfer and use of the physical material itself, including for commercial purposes, but does not include any license — separate rights may need to be obtained for any use. For plasmids distributed through Nucleus, this isn't the whole picture: the underlying design is separately released under CERN-OHL-P-2.0, which does grant a license to practice it where necessary. The OpenMTA and CERN-OHL-P-2.0 work together: the OpenMTA covers the physical transfer of the material, while CERN-OHL-P-2.0 covers the rights to use the design it embodies.
+The OpenMTA governs transfer and use of the physical material itself, including for commercial purposes, but does not include any license — separate rights may need to be obtained for any use. For plasmids distributed through Nucleus, this isn't the whole picture: the underlying design is separately released under CERN-OHL-P-2.0, which does grant a license to practice it where necessary. The OpenMTA and CERN-OHL-P-2.0 work together: the OpenMTA covers the physical transfer of the material, while CERN-OHL-P-2.0 covers the rights to use the design it embodies. Where a construct includes a component covered by someone else's patent, CERN-OHL-P-2.0 does not license that component, and separate permission may be needed.

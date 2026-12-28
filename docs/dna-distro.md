@@ -4,7 +4,7 @@ title: DNA Distribution
 
 # Overview
 
-The Nucleus DNA Distribution is a free to use library of DNA without patent or material transfer restrictions. These DNA sequences are used to build the [Modules](./modules/modules-main.md) reported here in Nucleus Docs. Each module specification should describe how to use the DNA (and other components) comprising the module. Digital sequences are maintained in the companion [nucleus-eng/DNA](https://github.com/nucleus-eng/DNA) repository. The repository [README](https://github.com/nucleus-eng/DNA/blob/main/README.md) describes the structure and contents of the DNA distribution.
+The Nucleus DNA Distribution is a library of DNA that is free to use under the [OpenMTA](../about/openmta.md), with designs released under CERN-OHL-P-2.0. Some constructs include third-party components that may be patented, which that license does not cover. Known cases are marked on the relevant Module page, and we look forward to replacing them with unencumbered alternatives. See the [License page](../about/license.md). These DNA sequences are used to build the [Modules](./modules/modules-main.md) reported here in Nucleus Docs. Each module specification should describe how to use the DNA (and other components) comprising the module. Digital sequences are maintained in the companion [nucleus-eng/DNA](https://github.com/nucleus-eng/DNA) repository. The repository [README](https://github.com/nucleus-eng/DNA/blob/main/README.md) describes the structure and contents of the DNA distribution.
 
 # Usage
 
