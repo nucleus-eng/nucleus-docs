@@ -2,7 +2,11 @@
 title: License
 --- 
 
-Nucleus content is made available under different licenses depending on its type. All licenses are permissive, and content under them can be used together. They differ in one important way: how they treat patents. CC-BY-4.0 lets you copy, share, and adapt what a DevNote or page describes, but it grants no patent rights. If a design is patented, practicing it may need separate permission from the patent holder. CERN-OHL-P-2.0 also includes a license to the patent claims that the licensor is able to license.
+Nucleus content is made available under different licenses depending on its type. All licenses are permissive, and content under them can be used together. They differ in one important way: how they treat patents.
+
+**CC-BY-4.0 covers the description.** You can copy, share, and adapt the written protocol, formulation, or design, as long as you give credit and note any changes. It grants no patent rights, so if what's described is patented, you may need separate permission to make or use it.
+
+**CERN-OHL-P-2.0 also covers putting the design into practice.** You can make, use, modify, and sell what's described, as long as you keep the license notices and note any changes. It includes a license to any patent claims the contributor is able to license that you'd need to use the design as they shared it. It does not cover patents held by others.
 
 These licenses apply across Nucleus's sites and repositories (see "Where does Nucleus live?" in our [FAQ](https://docs.nucleus.engineering/about/faqs)), even where a particular page or file is not explicitly marked with or linked to its applicable license. DevNotes are the exception: each one is marked as either a CC-BY DevNote or a CERN-OHL-P DevNote, as described in [DevNote licenses](#devnote-licenses).
 
@@ -16,7 +20,7 @@ These licenses apply across Nucleus's sites and repositories (see "Where does Nu
 (devnote-licenses)=
 ## DevNote licenses
 
-By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 for designs wherever possible, because it allows them to become part of the core Nucleus Docs. The license marked on a DevNote tells you which column below applies.
+By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 for designs wherever possible, because it allows them to become part of the core Nucleus Docs. The license marked on a DevNote tells you which column below applies. A CERN-OHL-P DevNote records CERN-OHL-P-2.0 in its metadata. That license applies to material that could be patented, such as designs and formulations, while the written description, figures, and datasets stay under CC-BY-4.0.
 
 | Part of the DevNote | CC-BY DevNote (default) | CERN-OHL-P DevNote |
 | --- | --- | --- |
@@ -24,9 +28,9 @@ By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 f
 | Code | MIT | MIT |
 | Designs, formulations, protocols, and sequence maps | CC-BY-4.0, with no patent rights granted | CERN-OHL-P-2.0, including a patent license |
 
-A DevNote can move to CERN-OHL-P-2.0 when its designs and formulations can reasonably be regarded as free of patents, or when the contributor agrees to license their patent claims.
+A DevNote can move to CERN-OHL-P-2.0 when its designs and formulations can reasonably be regarded as free of patents, or when the contributor agrees to license their patent claims. To make the move, the contributor confirms in writing, usually by email, that they are making the work available under CERN-OHL-P-2.0.
 
-**What CC-BY alone means.** CC-BY-4.0 does not license patents, so using a design or method from a CC-BY DevNote may need permission from a patent holder. The DevNote may involve patented material, or its patent status may not be settled yet. It remains a citable record of the work. See "What if my contribution is patented?" in our [FAQ](https://docs.nucleus.engineering/about/faqs).
+**What CC-BY alone means.** A CC-BY DevNote may involve patented material, or its patent status may not be settled yet. Either way, it remains a citable record of the work. See "What if my contribution is patented?" in our [FAQ](https://docs.nucleus.engineering/about/faqs).
 
 **What CERN-OHL-P does not cover.** The patent license covers only claims that the licensor is able to license, and is no guarantee that no one else holds a relevant patent. A CERN-OHL-P DevNote may include a component that someone else has patented, such as a reporter used for characterization. In such cases, the DevNote may disclaim the use of the patented component.
 
