@@ -20,7 +20,7 @@ These licenses apply across Nucleus's sites and repositories (see "Where does Nu
 (devnote-licenses)=
 ## DevNote licenses
 
-By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 for designs wherever possible, because it allows them to become part of the core Nucleus Docs. The license marked on a DevNote tells you which column below applies. A CERN-OHL-P DevNote records CERN-OHL-P-2.0 in its metadata. That license applies to material that could be patented, such as designs and formulations, while the written description, figures, and datasets stay under CC-BY-4.0.
+By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 for designs wherever possible, because it allows them to become part of the core Nucleus Docs. The license marked on a DevNote tells you which column below applies. In a CERN-OHL-P DevNote, CERN-OHL-P-2.0 applies to material that could be patented, such as designs and formulations, while the written description, figures, and datasets stay under CC-BY-4.0.
 
 | Part of the DevNote | CC-BY DevNote (default) | CERN-OHL-P DevNote |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 f
 | Code | MIT | MIT |
 | Designs, formulations, protocols, and sequence maps | CC-BY-4.0, with no patent rights granted | CERN-OHL-P-2.0, including a patent license |
 
-A DevNote can move to CERN-OHL-P-2.0 when its designs and formulations can reasonably be regarded as free of patents, or when the contributor agrees to license their patent claims. To make the move, the contributor confirms in writing, usually by email, that they are making the work available under CERN-OHL-P-2.0.
+A DevNote can move to CERN-OHL-P-2.0 when its designs and formulations can reasonably be regarded as free of patents, or when the contributor agrees to license their patent claims.
 
 **What CC-BY alone means.** A CC-BY DevNote may involve patented material, or its patent status may not be settled yet. Either way, it remains a citable record of the work. See "What if my contribution is patented?" in our [FAQ](https://docs.nucleus.engineering/about/faqs).
 
