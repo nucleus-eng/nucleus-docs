@@ -2,7 +2,7 @@
 title: License
 --- 
 
-Nucleus content is made available under different licenses depending on its type. All licenses are permissive, and content under them can be used together. They differ in one important way: how they treat patents. CC-BY-4.0 lets you copy, share, and adapt the description of a design or formulation, but it grants no patent rights, so making or using a patented design may need separate permission from the patent holder. CERN-OHL-P-2.0 also includes a license to the patent claims that the licensor is able to license.
+Nucleus content is made available under different licenses depending on its type. All licenses are permissive, and content under them can be used together. They differ in one important way: how they treat patents. CC-BY-4.0 lets you copy, share, and adapt what a DevNote or page describes, but it grants no patent rights. If a design is patented, practicing it may need separate permission from the patent holder. CERN-OHL-P-2.0 also includes a license to the patent claims that the licensor is able to license.
 
 These licenses apply across Nucleus's sites and repositories (see "Where does Nucleus live?" in our [FAQ](https://docs.nucleus.engineering/about/faqs)), even where a particular page or file is not explicitly marked with or linked to its applicable license. DevNotes are the exception: each one is marked as either a CC-BY DevNote or a CERN-OHL-P DevNote, as described in [DevNote licenses](#devnote-licenses).
 
