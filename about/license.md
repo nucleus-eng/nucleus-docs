@@ -2,7 +2,9 @@
 title: License
 --- 
 
-Nucleus content is made available under different licenses depending on its type. All licenses are permissive and compatible with one another. They differ in one important way: CERN-OHL-P-2.0 includes a patent license, and CC-BY-4.0 does not. These licenses apply across Nucleus's sites and repositories (see "Where does Nucleus live?" in our [FAQ](https://docs.nucleus.engineering/about/faqs)), even where a particular page or file is not explicitly marked with or linked to its applicable license. DevNotes are the exception: the license stated on each DevNote applies.
+Nucleus content is made available under different licenses depending on its type. All licenses are permissive, and content under them can be used together. They differ in one important way: how they treat patents. CC-BY-4.0 lets you copy, share, and adapt the description of a design or formulation, but it grants no patent rights, so making or using a patented design may need separate permission from the patent holder. CERN-OHL-P-2.0 also includes a license to the patent claims that the licensor is able to license.
+
+These licenses apply across Nucleus's sites and repositories (see "Where does Nucleus live?" in our [FAQ](https://docs.nucleus.engineering/about/faqs)), even where a particular page or file is not explicitly marked with or linked to its applicable license. DevNotes are the exception: each one is marked as either a CC-BY DevNote or a CERN-OHL-P DevNote, as described in [DevNote licenses](#devnote-licenses).
 
 | Component | License | Applies to |
 | --- | --- | --- |
@@ -11,11 +13,12 @@ Nucleus content is made available under different licenses depending on its type
 | Data & Documentation | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/deed.en) | Narrative documentation, figures, datasets, and characterization data |
 | Biological Materials | [OpenMTA](https://help.addgene.org/hc/en-us/articles/360042153872-What-is-the-OpenMTA) | DNA constructs, DNA parts, and other physical biological materials |
 
+(devnote-licenses)=
 ## DevNote licenses
 
-Every DevNote starts under CC-BY-4.0, so that anyone can take part. We encourage contributors to clear their designs for CERN-OHL-P-2.0, and discourage leaving them under CC-BY-4.0 alone where clearance is possible.
+By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 for designs wherever possible, because it allows them to become part of the core Nucleus Docs. The license marked on a DevNote tells you which column below applies.
 
-| Part of the DevNote | CC-BY DevNote (starting point) | CERN-OHL-P DevNote |
+| Part of the DevNote | CC-BY DevNote (default) | CERN-OHL-P DevNote |
 | --- | --- | --- |
 | Text, figures, and data | CC-BY-4.0 | CC-BY-4.0 |
 | Code | MIT | MIT |
@@ -29,10 +32,10 @@ A DevNote can move to CERN-OHL-P-2.0 when its designs and formulations can reaso
 
 ## DevNotes and the documentation
 
-The documentation aims to present material that is unencumbered by patent rights, so its core content should be compatible with CERN-OHL-P-2.0. The docs may cite and link to a CC-BY DevNote, but generally do not reproduce its patented or uncleared designs. Where documented work depends on a patented component, the page says so until the work can be repeated with an unencumbered part.
+The documentation aims to present material that is unencumbered by patent rights, so the designs and protocols in its core content should be available under CERN-OHL-P-2.0. The docs may cite and link to a CC-BY DevNote, but generally do not reproduce designs from it that are patented or whose patent status is not settled. Where documented work depends on a patented component, the page says so until the work can be repeated with an unencumbered part.
 
 ## Physical materials
 
-The [Nucleus plasmid collection](https://github.com/nucleus-eng/DNA) is available upon request to build@bnext.bio under the [OpenMTA](https://help.addgene.org/hc/en-us/articles/360042153872-What-is-the-OpenMTA). Onboarding onto AddGene is in progress, expected September 2026.
+The [Nucleus plasmid collection](https://github.com/nucleus-eng/DNA) is available through [Addgene](https://www.addgene.org/) and upon request to build@bnext.bio, under the [OpenMTA](https://help.addgene.org/hc/en-us/articles/360042153872-What-is-the-OpenMTA).
 
 For questions on contribution ownership, patents, and what the OpenMTA does and doesn't cover, see our [FAQ](https://docs.nucleus.engineering/about/faqs).
