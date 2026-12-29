@@ -8,7 +8,7 @@ All of the licenses are permissive, and content under them can be used together.
 
 **CC-BY-4.0 covers the description.** You can copy, share, and adapt the written protocol, formulation, or design, as long as you give credit and note any changes. It grants no patent rights, so if what's described is patented, you may need separate permission to make or use it.
 
-**CERN-OHL-P-2.0 also covers putting the design into practice.** You can use and modify what's described for any purpose, including commercially, as long as you keep the license notices and note any changes. Local laws and regulations still apply. It includes a license to any patent claims the contributor is able to license that you'd need to use the design as they shared it. It does not cover patents held by others.
+**CERN-OHL-P-2.0 also covers putting the design into practice.** You can use and modify what's described for any purpose, including commercially, as long as you keep the license notices and note any changes. It includes a license to any patent claims the contributor is able to license that you'd need to use the design as they shared it. It does not cover patents held by others.
 
 These licenses apply across Nucleus's sites and repositories (see "Where does Nucleus live?" in our [FAQ](https://docs.nucleus.engineering/about/faqs)), even where a particular page or file is not explicitly marked with or linked to its applicable license. DevNotes are the exception: each one is marked as either a CC-BY DevNote or a CERN-OHL-P DevNote, as described in [DevNote licenses](#devnote-licenses).
 
