@@ -52,7 +52,7 @@ What each license means for the designs in a [DevNote](https://devnotes.nucleus.
 
 **What CC-BY alone means.** CC-BY DevNotes may use patented material that isn't licensed for reuse, where the patent holder keeps the exclusive rights to make and use it. In other cases, the patent status of their contents may not yet be settled. Regardless, CC-BY DevNotes remain a citable record of the work. See "What if my contribution is patented?" in our [FAQ](https://docs.nucleus.engineering/about/faqs).
 
-**What CERN-OHL-P does not cover.** CERN-OHL-P-2.0 only covers claims that the licensor is able to license. It is not a guarantee that no other relevant patents exist. A CERN-OHL-P DevNote may contain third-party elements that the contributor can't license. The license doesn't cover those elements, and the DevNote will identify and disclaim them where possible.
+**What CERN-OHL-P does not cover.** CERN-OHL-P-2.0 only covers claims that the licensor is able to license. It is not a guarantee that no other relevant patents exist. A CERN-OHL-P DevNote may contain third-party elements that the contributor can't license. The license doesn't cover those elements, and the DevNote will identify them where possible.
 
 ## DevNotes and Nucleus Docs
 
