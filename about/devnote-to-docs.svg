@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img">
 <title>What a DevNote license means for its designs and for Nucleus Docs</title>
 <style>text{font-family:Helvetica,Arial,sans-serif;font-size:13px;fill:#111}.h{font-size:15px;font-weight:700}.w{fill:#fff}rect{fill:#fff;stroke:#111;stroke-width:1.5}.q{fill:#ececec;stroke:none}.k{fill:#111}.bg{stroke:none}path.l{fill:none;stroke:#111;stroke-width:1.5}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
-<rect class="bg" width="820" height="290"/>
+<rect class="bg" width="820" height="310"/>
 <rect x="10" y="30" width="160" height="80" class=""/>
 <text x="90.0" y="58.0" text-anchor="middle" class="h">New DevNote</text>
 <text x="90.0" y="76.0" text-anchor="middle" class="">CC-BY-4.0</text>
@@ -14,22 +14,24 @@
 <text x="345.0" y="101.5" text-anchor="middle" class="">to license their patent claims</text>
 <path d="M490 70H558" class="l" marker-end="url(#a)"/>
 <text x="523" y="60" text-anchor="middle" class="">Yes</text>
-<rect x="560" y="30" width="250" height="80" class="k"/>
+<rect x="560" y="20" width="250" height="100" class="k"/>
 <text x="685.0" y="49.5" text-anchor="middle" class="h w">CERN-OHL-P DevNote</text>
 <text x="685.0" y="67.5" text-anchor="middle" class="w">Patent license granted; others can</text>
-<text x="685.0" y="84.5" text-anchor="middle" class="w">use the designs for any purpose,</text>
+<text x="685.0" y="84.5" text-anchor="middle" class="w">practice the designs for any purpose,</text>
 <text x="685.0" y="101.5" text-anchor="middle" class="w">including commercial</text>
 <path d="M325 130V198" class="l" marker-end="url(#a)"/>
 <text x="335" y="168" text-anchor="start" class="">Not yet</text>
-<rect x="200" y="200" width="240" height="80" class=""/>
-<text x="320.0" y="228.0" text-anchor="middle" class="h">CC-BY DevNote</text>
-<text x="320.0" y="246.0" text-anchor="middle" class="">No patent license granted; others</text>
-<text x="320.0" y="263.0" text-anchor="middle" class="">can share and adapt it with credit</text>
-<path d="M685 110V198" class="l" marker-end="url(#a)"/>
+<rect x="200" y="200" width="250" height="100" class=""/>
+<text x="325.0" y="221.0" text-anchor="middle" class="h">CC-BY DevNote</text>
+<text x="325.0" y="239.0" text-anchor="middle" class="">No patent license granted;</text>
+<text x="325.0" y="256.0" text-anchor="middle" class="">others can copy and adapt the designs,</text>
+<text x="325.0" y="273.0" text-anchor="middle" class="">but practicing patented ones may</text>
+<text x="325.0" y="290.0" text-anchor="middle" class="">need separate permission</text>
+<path d="M685 120V198" class="l" marker-end="url(#a)"/>
 <text x="675" y="158" text-anchor="end" class="">Designs can</text>
 <text x="675" y="175" text-anchor="end" class="">be included</text>
-<path d="M440 240H558" class="l" marker-end="url(#a)"/>
-<text x="498" y="230" text-anchor="middle" class="">Can be cited</text>
-<rect x="560" y="200" width="250" height="80" class=""/>
-<text x="685.0" y="245.0" text-anchor="middle" class="h">Nucleus Docs</text>
+<path d="M450 250H558" class="l" marker-end="url(#a)"/>
+<text x="503" y="240" text-anchor="middle" class="">Can be cited</text>
+<rect x="560" y="200" width="250" height="100" class=""/>
+<text x="685.0" y="255.0" text-anchor="middle" class="h">Nucleus Docs</text>
 </svg>

@@ -6,15 +6,15 @@ Nucleus content uses two main licenses: CC-BY-4.0 for text, figures, and data, a
 
 All of the licenses are permissive, and content under them can be used together. The two main licenses differ in one important way: how they treat patents.
 
-**CC-BY-4.0 covers the description.** You can copy, share, and adapt the written protocol, formulation, or design, as long as you give credit and note any changes. It grants no patent rights, so if what's described is patented, you may need separate permission to make or use it.
+**CC-BY-4.0 covers the description.** You can copy, share, and adapt the written protocol, formulation, or design, as long as you give credit and note any changes. It grants no patent rights. If what's described is patented, you may need separate permission to practice it, meaning to make or use it. If no patent is involved, you can practice it too.
 
-**CERN-OHL-P-2.0 also covers putting the design into practice.** You can use and modify what's described for any purpose, including commercially, as long as you keep the license notices and note any changes. It includes a license to any patent claims the contributor is able to license that you'd need to use the design as they shared it. It does not cover patents held by others.
+**CERN-OHL-P-2.0 also covers putting the design into practice.** You can practice and modify what's described for any purpose, including commercially, as long as you keep the license notices and note any changes. It includes a license to any patent claims the contributor is able to license that you'd need to use the design as they shared it. It does not cover patents held by others.
 
 These licenses apply across Nucleus's sites and repositories (see "Where does Nucleus live?" in our [FAQ](https://docs.nucleus.engineering/about/faqs)), even where a particular page or file is not explicitly marked with or linked to its applicable license. DevNotes are the exception: each one is marked as either a CC-BY DevNote or a CERN-OHL-P DevNote, as described in [DevNote licenses](#devnote-licenses).
 
 :::{figure} license-by-content.svg
 :label: fig-license-by-content
-:alt: Flow chart. Physical DNA is shared under the OpenMTA, which is a contract rather than a license. Code is under MIT, and text, figures, and data are under CC-BY-4.0. Designs are under CERN-OHL-P-2.0, unless they are in a DevNote marked CC-BY, in which case they are under CC-BY-4.0 with no patent rights granted.
+:alt: Flow chart. Physical DNA is shared under the OpenMTA, which is a contract rather than a license. Code is under MIT, and text, figures, and data are under CC-BY-4.0. Designs are under CERN-OHL-P-2.0, unless they are in a DevNote marked CC-BY, in which case they are under CC-BY-4.0 with no patent license, and practicing them may need permission.
 :width: 100%
 :align: center
 
@@ -43,7 +43,7 @@ A DevNote can move to CERN-OHL-P-2.0 when its designs and formulations can reaso
 
 :::{figure} devnote-to-docs.svg
 :label: fig-devnote-to-docs
-:alt: Flow chart. A new DevNote is CC-BY-4.0 by default. If its designs can reasonably be regarded as free of patents, or the contributor agrees to license their patent claims, it can move to CERN-OHL-P-2.0. A patent license is then granted, so others can use the designs for any purpose, including commercial, and Nucleus Docs can include them. Otherwise it stays a CC-BY DevNote with no patent license granted, which others can share and adapt with credit and Nucleus Docs can cite.
+:alt: Flow chart. A new DevNote is CC-BY-4.0 by default. If its designs can reasonably be regarded as free of patents, or the contributor agrees to license their patent claims, it can move to CERN-OHL-P-2.0. A patent license is then granted, so others can practice the designs for any purpose, including commercial, and Nucleus Docs can include them. Otherwise it stays a CC-BY DevNote with no patent license granted. Others can copy and adapt its designs, but may need permission to practice patented ones, and Nucleus Docs can cite it.
 :width: 100%
 :align: center
 
