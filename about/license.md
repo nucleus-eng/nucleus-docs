@@ -23,7 +23,7 @@ Which license applies to what type of Nucleus content? The type of content deter
 
 | Component | License or agreement | Applies to |
 | --- | --- | --- |
-| Intellectual Content | [CERN-OHL-P-2.0](https://spdx.org/licenses/CERN-OHL-P-2.0.html) | DNA sequences and maps, cell designs, formulations and compositions, protocols and methods |
+| Intellectual Content | [CERN-OHL-P-2.0](https://spdx.org/licenses/CERN-OHL-P-2.0.html) | DNA, RNA and protein sequences, cell designs, formulations and compositions, protocols and methods |
 | Code | [MIT](https://opensource.org/license/mit) | CDK and source code tools for data analysis and other research support |
 | Data & Documentation | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/deed.en) | Narrative documentation, figures, datasets, and characterization data |
 | Biological Materials | [OpenMTA](https://help.addgene.org/hc/en-us/articles/360042153872-What-is-the-OpenMTA) | Transfer of physical DNA and other biological materials |
@@ -37,7 +37,7 @@ By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 f
 | --- | --- | --- |
 | Text, figures, and data | CC-BY-4.0 | CC-BY-4.0 |
 | Code | MIT | MIT |
-| DNA sequences and maps, cell designs, formulations and compositions, protocols and methods | CC-BY-4.0, with no patent rights granted | CERN-OHL-P-2.0, including a patent license |
+| DNA, RNA and protein sequences, cell designs, formulations and compositions, protocols and methods | CC-BY-4.0, with no patent rights granted | CERN-OHL-P-2.0, including a patent license |
 
 A DevNote can be moved to CERN-OHL-P-2.0 when either its designs can be reasonably regarded as free of patents, or when the contributor agrees to license their patent claims.
 
