@@ -37,7 +37,7 @@ By default, DevNotes are released under CC-BY-4.0. We recommend CERN-OHL-P-2.0 f
 | --- | --- | --- |
 | Text, figures, and data | CC-BY-4.0 | CC-BY-4.0 |
 | Code | MIT | MIT |
-| Designs, formulations, protocols, and sequence maps | CC-BY-4.0, with no patent rights granted | CERN-OHL-P-2.0, including a patent license |
+| DNA sequences and maps, cell designs, formulations and compositions, protocols and methods | CC-BY-4.0, with no patent rights granted | CERN-OHL-P-2.0, including a patent license |
 
 A DevNote can be moved to CERN-OHL-P-2.0 when either its designs can be reasonably regarded as free of patents, or when the contributor agrees to license their patent claims.
 
