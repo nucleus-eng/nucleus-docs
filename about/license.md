@@ -14,11 +14,11 @@ These licenses apply across Nucleus's sites and repositories (see "Where does Nu
 
 :::{figure} license-by-content.svg
 :label: fig-license-by-content
-:alt: Flow chart. Physical DNA is shared under the OpenMTA, which is a contract rather than a license. Code is under MIT, and text, figures, and data are under CC-BY-4.0. Designs are under CERN-OHL-P-2.0, unless they are in a DevNote marked CC-BY, in which case they are under CC-BY-4.0 with no patent license, and practicing them may need permission.
+:alt: Flow chart. Physical DNA is shared under the OpenMTA, which is a contract rather than a license. Code is under MIT, and text, figures, and data are under CC-BY-4.0. Designs in Nucleus Docs or the DNA repository are under CERN-OHL-P-2.0, and so are designs in a DevNote marked CERN-OHL-P. The exception is a DevNote marked CC-BY, where designs are under CC-BY-4.0 with no patent license, and practicing them may need permission.
 :width: 100%
 :align: center
 
-Which license applies to Nucleus content. What you are using decides the license. For designs, it also depends on whether they come from a DevNote and how that DevNote is marked. The OpenMTA is outlined because it is a contract, not a license.
+Which license applies to Nucleus content. What you are using decides the license. For designs, it also depends on where they are published and, for a DevNote, how it is marked. The OpenMTA is outlined because it is a contract, not a license.
 :::
 
 | Component | License or agreement | Applies to |
