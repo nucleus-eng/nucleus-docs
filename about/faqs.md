@@ -24,7 +24,7 @@ Most people will contribute to Nucleus by submitting a Developer Note (DevNote),
 
 ### What license applies to my DevNote?
 
-By default, DevNotes are released under CC-BY-4.0, with code under MIT. CC-BY-4.0 does not license any patents. A DevNote can move to CERN-OHL-P-2.0, which adds a patent license for its designs and formulations, when they can reasonably be regarded as free of patents or when you agree to license your patent claims. We recommend CERN-OHL-P-2.0 for designs wherever possible, because it allows them to become part of the core Nucleus Docs (see ["What if my contribution is patented?"](#what-if-my-contribution-is-patented)). All of these licenses are permissive: you are free to use what a DevNote conveys as long as you meet the license's notice and attribution terms, subject to any patent rights the license does not cover. See the [License page](./license.md).
+By default, DevNotes are released under CC-BY-4.0, with code under MIT. CC-BY-4.0 does not license any patents. A DevNote can move to CERN-OHL-P-2.0, which adds a patent license for its designs and formulations, when they can reasonably be regarded as free of patents or when you agree to license your patent claims. We recommend CERN-OHL-P-2.0 for designs wherever possible, because it allows them to become part of Nucleus Docs (see ["What if my contribution is patented?"](#what-if-my-contribution-is-patented)). All of these licenses are permissive: you are free to use what a DevNote conveys as long as you meet the license's notice and attribution terms, subject to any patent rights the license does not cover. See the [License page](./license.md).
 
 ### Who decides what content lives on Nucleus?
 
@@ -42,7 +42,7 @@ Contributions to Nucleus aren’t owned by any single entity; each contribution 
 
 Nucleus uses the CERN Open Hardware License to handle patented subject matter. If you are the rights holder, or your institution grants permission, you can make your contribution accessible under CERN-OHL-P-2.0 — a license that allows others to practice the claims of the patent that would necessarily be infringed by implementing your contribution. This patent license is narrowly scoped, covering only what's needed to use the contribution as intended.
 
-If permission can't be obtained — for example, if your institution won't grant even this narrow license — nobody can practice your contribution without risking infringement. Your DevNote can still be published under CC-BY-4.0, which makes ongoing work visible and citable but does not grant permission to use any patented material it describes. The design or protocol itself won't be released under CERN-OHL-P-2.0, and it won't be integrated into the core Nucleus Docs unless permission is granted.
+If permission can't be obtained — for example, if your institution won't grant even this narrow license — nobody can practice your contribution without risking infringement. Your DevNote can still be published under CC-BY-4.0, which makes ongoing work visible and citable but does not grant permission to use any patented material it describes. The design or protocol itself won't be released under CERN-OHL-P-2.0, and it won't be integrated into Nucleus Docs unless permission is granted.
 
 ### What if I want to patent something built using Nucleus?
 
