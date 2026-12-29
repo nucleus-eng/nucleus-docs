@@ -2,9 +2,9 @@
 title: License
 --- 
 
-Nucleus content uses two main licenses: CC-BY-4.0 for text, figures, and data, and CERN-OHL-P-2.0 for designs. DevNotes are CC-BY-4.0 by default, including their designs, unless marked CERN-OHL-P-2.0. Code is under MIT, as is common for software, and physical DNA is shared under the OpenMTA.
+Nucleus content uses two main licenses: CC-BY-4.0 for text, figures, and data, and CERN-OHL-P-2.0 for designs. DevNotes are CC-BY-4.0 by default, including their designs, unless marked CERN-OHL-P-2.0. Code is under MIT, as is common for software. Physical DNA is shared under the OpenMTA, which is an agreement between the provider and the recipient rather than a license.
 
-All of these licenses are permissive, and content under them can be used together. The two main licenses differ in one important way: how they treat patents.
+All of the licenses are permissive, and content under them can be used together. The two main licenses differ in one important way: how they treat patents.
 
 **CC-BY-4.0 covers the description.** You can copy, share, and adapt the written protocol, formulation, or design, as long as you give credit and note any changes. It grants no patent rights, so if what's described is patented, you may need separate permission to make or use it.
 
@@ -61,6 +61,8 @@ The documentation aims to present material that is unencumbered by patent rights
 ## Physical materials
 
 The [Nucleus plasmid collection](https://github.com/nucleus-eng/DNA) is available through [Addgene](https://www.addgene.org/) and upon request to build@bnext.bio, under the [OpenMTA](https://help.addgene.org/hc/en-us/articles/360042153872-What-is-the-OpenMTA).
+
+We distribute as many plasmids as possible through Addgene. The OpenMTA is an agreement between two parties, and Addgene needs an authorized signatory at your institution to [approve the transfer agreement](https://www.addgene.org/techtransfer/requesting/) before it fills an order. If a plasmid you need is not available there, write to build@bnext.bio.
 
 ## Legal terms
 
