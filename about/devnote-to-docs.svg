@@ -17,16 +17,16 @@
 <rect x="560" y="20" width="250" height="100" class="k"/>
 <text x="685.0" y="49.5" text-anchor="middle" class="h w">CERN-OHL-P DevNote</text>
 <text x="685.0" y="67.5" text-anchor="middle" class="w">Patent license granted; others can</text>
-<text x="685.0" y="84.5" text-anchor="middle" class="w">practice the designs for any purpose,</text>
-<text x="685.0" y="101.5" text-anchor="middle" class="w">including commercial</text>
+<text x="685.0" y="84.5" text-anchor="middle" class="w">make and use the designs for any</text>
+<text x="685.0" y="101.5" text-anchor="middle" class="w">purpose, including commercial</text>
 <path d="M325 130V198" class="l" marker-end="url(#a)"/>
 <text x="335" y="168" text-anchor="start" class="">Not yet</text>
 <rect x="200" y="200" width="250" height="100" class=""/>
 <text x="325.0" y="221.0" text-anchor="middle" class="h">CC-BY DevNote</text>
 <text x="325.0" y="239.0" text-anchor="middle" class="">No patent license granted;</text>
 <text x="325.0" y="256.0" text-anchor="middle" class="">others can copy and adapt the designs,</text>
-<text x="325.0" y="273.0" text-anchor="middle" class="">but practicing patented ones may</text>
-<text x="325.0" y="290.0" text-anchor="middle" class="">need separate permission</text>
+<text x="325.0" y="273.0" text-anchor="middle" class="">but making or using patented ones</text>
+<text x="325.0" y="290.0" text-anchor="middle" class="">may need separate permission</text>
 <path d="M685 120V198" class="l" marker-end="url(#a)"/>
 <text x="675" y="158" text-anchor="end" class="">Designs can</text>
 <text x="675" y="175" text-anchor="end" class="">be included</text>

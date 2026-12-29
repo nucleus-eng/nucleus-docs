@@ -2,19 +2,19 @@
 title: License
 --- 
 
-Nucleus content uses two main licenses: CC-BY-4.0 for text, figures, and data, and CERN-OHL-P-2.0 for designs. DevNotes use CC-BY-4.0 by default  unless marked CERN-OHL-P-2.0. Code uses MIT License. Physical DNA is shared under the OpenMTA, which is an agreement between the provider and the recipient rather than a license. DNA designs are shared under CERN-OHL-P-2.0.
+Nucleus content uses two main licenses: CC-BY-4.0 for text, figures, and data, and CERN-OHL-P-2.0 for designs. DevNotes are CC-BY-4.0 by default, including their designs, unless marked CERN-OHL-P-2.0. Code uses the MIT License. Physical DNA is shared under the OpenMTA, which is an agreement between the provider and the recipient rather than a license.
 
 All licenses used here are permissive. Content under these licenses can be used together. CC-BY-4.0 and CERN-OHL-P-2.0 treat patents differently.
 
-**CC-BY-4.0 covers the description.** You can copy, share, and adapt written protocols, formulations, or designs, as long as you give credit and note any changes. It grants no patent rights. If the described content is patented, you may need permission from the patent holder to make or use the patented object. If no patent is involved, you can practice the described content freely.
+**CC-BY-4.0 covers the description.** You can copy, share, and adapt written protocols, formulations, or designs, as long as you give credit and note any changes. It grants no patent rights. If the described content is patented, you may need permission from the patent holder to make or use what the patent covers. If no patent is involved, you can make and use the described content freely.
 
-**CERN-OHL-P-2.0 additionally covers practice.** You can practice and modify the covered content as described for any purpose, including commercially, as long as you include the license notices and note any changes you made during practice. Covered content includes a license to any patent claims required to practice said content, provided that the original contributor has the right to offer said license. It does not cover patents held by others.
+**CERN-OHL-P-2.0 additionally covers making and using the design.** You can make, use, and modify the covered content for any purpose, including commercially. If you share it, keep the license notices. If you share a modified version, also say what you changed and when. It includes a license to any patent claims the contributor can license that would necessarily be infringed by making or using the design as they shared it. That patent license also covers selling and importing. It does not cover patents held by others.
 
 These licenses apply across Nucleus's sites and repositories (see "Where does Nucleus live?" in our [FAQ](https://docs.nucleus.engineering/about/faqs)), even where not explicitly marked. DevNotes are the exception: each is marked explicitly with either CC-BY or CERN-OHL-P as described in [DevNote licenses](#devnote-licenses).
 
 :::{figure} license-by-content.svg
 :label: fig-license-by-content
-:alt: Flow chart. Physical DNA is shared under the OpenMTA, which is a contract rather than a license. Code is under MIT, and text, figures, and data are under CC-BY-4.0. Designs in Nucleus Docs or the DNA repository are under CERN-OHL-P-2.0, and so are designs in a DevNote marked CERN-OHL-P. The exception is a DevNote marked CC-BY, where designs are under CC-BY-4.0 with no patent license, and practicing them may need permission.
+:alt: Flow chart. Physical DNA is shared under the OpenMTA, which is a contract rather than a license. Code is under MIT, and text, figures, and data are under CC-BY-4.0. Designs in Nucleus Docs or the DNA repository are under CERN-OHL-P-2.0, and so are designs in a DevNote marked CERN-OHL-P. The exception is a DevNote marked CC-BY, where designs are under CC-BY-4.0 with no patent license, and making or using them may need permission.
 :width: 100%
 :align: center
 
@@ -23,7 +23,7 @@ Which license applies to what type of Nucleus content? The type of content deter
 
 | Component | License or agreement | Applies to |
 | --- | --- | --- |
-| Intellectual Content | [CERN-OHL-P-2.0](https://spdx.org/licenses/CERN-OHL-P-2.0.html) | DNA sequences, cell designs, protocols, methods, formulations  and compositions |
+| Intellectual Content | [CERN-OHL-P-2.0](https://spdx.org/licenses/CERN-OHL-P-2.0.html) | DNA sequences and maps, cell designs, formulations and compositions, protocols and methods |
 | Code | [MIT](https://opensource.org/license/mit) | CDK and source code tools for data analysis and other research support |
 | Data & Documentation | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/deed.en) | Narrative documentation, figures, datasets, and characterization data |
 | Biological Materials | [OpenMTA](https://help.addgene.org/hc/en-us/articles/360042153872-What-is-the-OpenMTA) | Transfer of physical DNA and other biological materials |
@@ -43,14 +43,14 @@ A DevNote can be moved to CERN-OHL-P-2.0 when either its designs can be reasonab
 
 :::{figure} devnote-to-docs.svg
 :label: fig-devnote-to-docs
-:alt: Flow chart. A new DevNote is CC-BY-4.0 by default. If its designs can reasonably be regarded as free of patents, or the contributor agrees to license their patent claims, it can move to CERN-OHL-P-2.0. A patent license is then granted, so others can practice the designs for any purpose, including commercial, and Nucleus Docs can include them. Otherwise it stays a CC-BY DevNote with no patent license granted. Others can copy and adapt its designs, but may need permission to practice patented ones, and Nucleus Docs can cite it.
+:alt: Flow chart. A new DevNote is CC-BY-4.0 by default. If its designs can reasonably be regarded as free of patents, or the contributor agrees to license their patent claims, it can move to CERN-OHL-P-2.0. A patent license is then granted, so others can make and use the designs for any purpose, including commercial, and Nucleus Docs can include them. Otherwise it stays a CC-BY DevNote with no patent license granted. Others can copy and adapt its designs, but may need permission to make or use patented ones, and Nucleus Docs can cite it.
 :width: 100%
 :align: center
 
 What each license means for the designs in a [DevNote](https://devnotes.nucleus.engineering), and how they become part of [Nucleus Docs](https://docs.nucleus.engineering). CERN-OHL-P-2.0 does not cover patents held by others.
 :::
 
-**What CC-BY alone means.** CC-BY DevNotes may use patented material, or the patent status of their contents may not yet be settled. Regardless, CC-BY DevNotes remains a citable record of the work. See "What if my contribution is patented?" in our [FAQ](https://docs.nucleus.engineering/about/faqs).
+**What CC-BY alone means.** CC-BY DevNotes may use patented material, or the patent status of their contents may not yet be settled. Regardless, CC-BY DevNotes remain a citable record of the work. See "What if my contribution is patented?" in our [FAQ](https://docs.nucleus.engineering/about/faqs).
 
 **What CERN-OHL-P does not cover.** CERN-OHL-P-2.0 only covers claims that the licensor is able to license. It is not a guarantee that no other relevant patents exist. A CERN-OHL-P DevNote may include a component for which someone else holds the patent, such as a fluorescent reporter used for characterization. In such cases, the DevNote may disclaim the use of said patented component.
 
@@ -64,7 +64,7 @@ Nucleus plasmids are available through [Addgene](https://www.addgene.org/) and u
 
 The [nucleus-eng/DNA](https://github.com/nucleus-eng/DNA) repository holds sequence designs. Not every sequence design is available as a physical DNA sequence yet. It takes time to turn a design into a plasmid that is ready to distribute, so some contributions appear in the repository first.
 
-We prefer to distribute plasmids through Addgene under the OpenMTA. Addgene needs an authorized signatory at your institution to [approve the transfer agreement](https://www.addgene.org/techtransfer/requesting/) before they fill your order. If a plasmid you need is not available with Addgene, write to build@bnext.bio to ask about its status.
+We prefer to distribute plasmids through Addgene under the OpenMTA. The OpenMTA is an agreement between the provider and the recipient, not a license. Addgene needs an authorized signatory at your institution to [approve the transfer agreement](https://www.addgene.org/techtransfer/requesting/) before they fill your order. If a plasmid you need is not available with Addgene, write to build@bnext.bio to ask about its status.
 
 ## Legal terms
 
