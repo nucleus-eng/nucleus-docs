@@ -6,7 +6,7 @@ Nucleus content uses two main licenses: CC-BY-4.0 for text, figures, and data, a
 
 All licenses used here are permissive. Content under these licenses can be used together. CC-BY-4.0 and CERN-OHL-P-2.0 treat patents differently.
 
-**CC-BY-4.0 covers the description.** You can copy, share, and adapt written protocols, formulations, or designs, as long as you give credit and note any changes. It grants no patent rights. If the described content is patented, you may need permission from the patent holder to make or use what the patent covers. If no patent is involved, you can make and use the described content freely.
+**CC-BY-4.0 covers the description.** You can copy, share, and adapt written protocols, formulations, or designs, as long as you give credit and note any changes. It grants no patent rights. If the described content is patented, you may need permission from the patent holder to make or use what the patent covers. Patent law calls making or using a patented invention "practicing" it. If no patent is involved, you can make and use the described content freely.
 
 **CERN-OHL-P-2.0 additionally covers making and using the design.** You can make, use, and modify the covered content for any purpose, including commercially. If you share it, keep the license notices. If you share a modified version, also say what you changed and when. It includes a license to any patent claims the contributor can license that would necessarily be infringed by making or using the design as they shared it. That patent license also covers selling and importing. It does not cover patents held by others.
 
