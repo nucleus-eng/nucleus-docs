@@ -2,7 +2,9 @@
 title: License
 --- 
 
-Nucleus content is made available under different licenses depending on its type. All licenses are permissive, and content under them can be used together. They differ in one important way: how they treat patents.
+Nucleus content uses two main licenses: CC-BY-4.0 for text, figures, and data, and CERN-OHL-P-2.0 for designs. DevNotes are CC-BY-4.0 by default, including their designs, unless marked CERN-OHL-P-2.0. Code is under MIT, as is common for software, and physical DNA is shared under the OpenMTA.
+
+All of these licenses are permissive, and content under them can be used together. The two main licenses differ in one important way: how they treat patents.
 
 **CC-BY-4.0 covers the description.** You can copy, share, and adapt the written protocol, formulation, or design, as long as you give credit and note any changes. It grants no patent rights, so if what's described is patented, you may need separate permission to make or use it.
 
