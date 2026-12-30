@@ -175,7 +175,7 @@ Reformulated by Yemo Ku and Jon Calles (b.next) from the PURE system, developed 
 
 :::{card} DevCells: Kickoff Workshop
 :link: https://devnotes.nucleus.engineering/articles/019c3f08-25a7-752c-8821-cd4634bde800
-:footer: DevCells Kickoff Workshop · Developer Cells
+:footer: DevCells Kickoff Workshop · Workshops and Courses
 
 ![](https://pub.curvenote.com/019c3f08-11b4-7285-9e08-de469c094495/public/devcells-b208c3b985734c1e5ca43f66e4b787dd.webp)
 :::
