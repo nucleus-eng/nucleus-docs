@@ -15,12 +15,12 @@ Modules validated in [Nucleus Cytosol](./base-cytosol/spec.md).
 
 | Module Class       | Specification                                       | DevNotes |
 | ------------------ | --------------------------------------------------- | -------- |
-| Cytosol (Base)     | [Cytosol](./base-cytosol/spec.md)                   | 10       |
+| Cytosol (Base)     | [Cytosol](./base-cytosol/spec.md)                   | 9        |
 | Protein Mix        | [PMix](./pmix/spec.md)                              | 0        |
 | Small Molecule Mix | [SMix](./smix/spec.md)                              | 0        |
 | Membrane (Base)    | [POPC/Chol](./membrane-popc-chol/spec.md)           | 4        |
 | Reporter           | [deGFP](./reporter-degfp/spec.md)                   | 7        |
-| Cell (Base)        | [Base Cell](./base-cell/spec.md)                    | 6        |
+| Cell (Base)        | [Base Cell](./base-cell/spec.md)                    | 5        |
 | Cell (Dye)         | [Dye Liposomes](./dye-liposomes/spec.md)            | 0        |
 | Detector           | [pH-Sensing](./detector-ph/spec.md)                 | 1        |
 | Reporter           | [LacZ Enzyme](./reporter-lacz-enzyme/spec.md)       | 8        |
