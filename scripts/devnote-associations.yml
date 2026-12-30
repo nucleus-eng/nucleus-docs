@@ -422,16 +422,6 @@ dckw-19122026:
   processes: []
   implementations: []
   skipped: false
-devcells-kickoff-workshop:
-  title: 'DevCells: Kickoff Workshop'
-  doi: null
-  html: https://devnotes.nucleus.engineering/articles/019b286c-a610-70b5-af71-648d569e650b
-  modules:
-  - base-cell
-  - base-cytosol
-  processes: []
-  implementations: []
-  skipped: false
 developer-cell-introduction:
   title: 'Developer Cell: Project Introduction'
   doi: null
