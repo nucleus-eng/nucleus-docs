@@ -6,7 +6,6 @@ exports:
     template: ../../../templates/typst/nucleus-protocols
     output: generated/module-protocol-cytosol-degfp.pdf
     record: Nucleus Protocol
-    checklist: true
 ---
 
 (reporter-degfp-protocol-cytosol-overview)=

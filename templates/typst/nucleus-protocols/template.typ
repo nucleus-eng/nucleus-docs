@@ -35,8 +35,8 @@
 [# if options.record #]
   record: "[-options.record-]",
 [# endif #]
-[# if options.checklist #]
-  checklist: true,
+[# if options.line_numbers #]
+  line-numbers: true,
 [# endif #]
   frontmatter: (
     title: "[-doc.title-]",
@@ -81,6 +81,9 @@
   [# endif #]
   [# if author.email #]
         email: "[-author.email-]",
+  [# endif #]
+  [# if author.corresponding #]
+        corresponding: true,
   [# endif #]
   [# if author.affiliations #]
         affiliations: ([#- for aff in author.affiliations -#]"[-aff.index-]"[#- if not loop.last -#],[#- endif -#][#- endfor -#]),

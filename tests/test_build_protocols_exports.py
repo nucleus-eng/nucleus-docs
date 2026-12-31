@@ -28,7 +28,7 @@ exports:
     template: ../../../templates/typst/nucleus-protocols
     output: generated/module-protocol-cells-degfp.pdf
     record: Nucleus Protocol
-    checklist: true
+    line_numbers: true
 ---
 
 # Overview
@@ -41,8 +41,8 @@ def test_reads_the_output_of_a_typst_export():
 
 def test_reads_every_output_of_several_exports():
     text = PAGE.replace(
-        "    checklist: true\n",
-        "    checklist: true\n  - format: typst\n    output: 'generated/second.pdf'\n",
+        "    line_numbers: true\n",
+        "    line_numbers: true\n  - format: typst\n    output: 'generated/second.pdf'\n",
     )
     assert build_protocols.page_export_outputs(text) == [
         "generated/module-protocol-cells-degfp.pdf",

@@ -350,7 +350,6 @@ def build_protocol_markdown(title: str, hazard: Optional[List[str]],
         f"    template: {TYPST_TEMPLATE_DIR.resolve()}\n"
         f"    output: {slug}-protocol.pdf\n"
         f"    record: {PROTOCOL_RECORD}\n"
-        "    checklist: true\n"
         "---\n\n"
     )
     parts = [fm]

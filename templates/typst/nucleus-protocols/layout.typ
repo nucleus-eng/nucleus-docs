@@ -1,12 +1,5 @@
 // Nucleus DevNote layout.
 //
-// Vendored from nucleus-eng/devnote-typst-template at 8838b0d (2026-12-23), plus the changes in its
-// open pull request #21 (https://github.com/nucleus-eng/devnote-typst-template/pull/21). MIT; see LICENSE.
-// The changes from 8838b0d are: the `record` and `checklist` options, no empty "Contents" label, list
-// items set as paragraphs, and paragraph addresses placed from the page margin. When #21 merges, replace
-// this file with upstream's.
-//
-//
 // Principles: sets the author's text verbatim; every element earns its place;
 // prints in black plus one dark green that stays legible in greyscale.
 // Apparatus (numbers, links, captions, front matter) lives in a left column,
@@ -26,14 +19,14 @@
 #let mr = 0.75in
 
 // The plain text of a piece of content.
-#let flat(c) = if type(c) == str { c } else if c.has("text") { flat(c.text) } else if c.has("children") { c.children.map(flat).join("") } else if c.has("body") { flat(c.body) } else if c.has("child") { flat(c.child) } else if c == [ ] { " " } else { "" }
+#let flat(c) = if type(c) == str { c } else if c.has("text") { flat(c.text) } else if c.has("children") { ("", ..c.children.map(flat)).join("") } else if c.has("body") { flat(c.body) } else if c.has("child") { flat(c.child) } else if c == [ ] { " " } else { "" }
 
 #let devnote(
   frontmatter: (),
   version: none, // archive revision this PDF was built from, e.g. a git hash
   number: none, // DevNote number, e.g. "003"
   record: none, // label at the left of the header, e.g. "Nucleus Protocol"; replaces "Nucleus DevNote" and "Nucleus DN <number>"
-  checklist: false, // print every list marker as an empty checkbox, for a list that is ticked off at the bench
+  line-numbers: false, // number every line, for marking up a draft
   paper-size: "us-letter",
   page-start: none,
   body,
@@ -45,6 +38,8 @@
   let abstracts = fm.at("abstracts", default: none)
   let abstract = if abstracts != none and abstracts.len() > 0 { abstracts.at(0).content } else { none }
   let license = fm.at("license", default: none)
+  // In a CERN-OHL-P note the designs are CERN-OHL-P and the text, figures and data are CC-BY, so it names both.
+  let two-licenses = license != none and "CERN-OHL-P" in license.id
   let github = frontmatter.at("github", default: fm.at("github", default: none))
   let left-col = side + gap
   let wide(it) = pad(left: -left-col, it)
@@ -70,6 +65,7 @@
     })
     let taken = (heads + captions).sorted(key: z => z.top.pt())
     let seen = ()
+    let clash(at, tall) = taken.find(z => at < z.bottom and at + tall > z.top)
     let y = 0pt
     let notes = ()
     for m in marks {
@@ -83,21 +79,29 @@
       })
       let tall = measure(note).height
       let at = calc.max(m.location().position().y - 7pt, y)
-      for h in taken {
-        if at < h.bottom and at + tall > h.top {
-          // Move up if there is free room above, otherwise below it.
-          let up = h.top - tall
-          let free = up >= y and taken.all(z => up >= z.bottom or up + tall <= z.top)
-          at = if free { up } else { h.bottom }
-        }
+      let hit = clash(at, tall)
+      while hit != none {
+        // Move up if there is free room above, otherwise below it.
+        let up = hit.top - tall
+        at = if up >= y and clash(up, tall) == none { up } else { hit.bottom }
+        hit = clash(at, tall)
       }
       notes.push((at: at, tall: tall, note: note))
       y = at + tall + 3pt
     }
-    // Notes that ran past the foot of the page move back up, last one first.
+    // Notes that ran past the foot of the page move back up, last one first, still clear of
+    // headings and captions. When a page cites more addresses than its margin can hold,
+    // the ones left without room are not printed.
+    let top-edge = 0.9in
     let limit = bottom
     for n in notes.rev() {
       let at = calc.min(n.at, limit - n.tall)
+      let hit = clash(at, n.tall)
+      while hit != none {
+        at = hit.top - n.tall
+        hit = clash(at, n.tall)
+      }
+      if at < top-edge { break }
       place(top + left, dx: ml, dy: at, n.note)
       limit = at - 3pt
     }
@@ -117,7 +121,7 @@
       set text(font: mono, size: 5.6pt, tracking: 0.04em)
       let parts = ()
       if fm.at("doi", default: none) != none { parts.push(upper[doi.org/#fm.doi]) }
-      if license != none { parts.push(upper(license.id)) }
+      if license != none { parts.push(if two-licenses [CC-BY-4.0 AND CERN-OHL-P-2.0] else { upper(license.id) }) }
       parts.join(h(1em))
     }))
   set text(font: sans, size: 9.3pt, fill: ink, lang: "en")
@@ -134,6 +138,9 @@
     let host = lower(it.dest).replace(regex("^https?://(www\\.)?"), "").split("/").first()
     t.starts-with(regex("(https?://|www\\.|doi:|10\\.\\d)")) or t.starts-with(regex("[a-z0-9-]+(\\.[a-z0-9-]+)+/")) or t.trim("/").replace("www.", "") == host
   }
+  // Typst 0.14 stops with "expected link ancestor in logical tree" when a paragraph set in a grid,
+  // as every numbered paragraph is, holds nothing but a link. An empty space after the link avoids it.
+  show link: it => { it; h(0pt) }
   show link: it => {
     if type(it.dest) != str { return text(weight: "bold", it) }
     if it.dest.contains("\\") { return link(it.dest.replace("\\", ""), it.body) }
@@ -168,14 +175,41 @@
       block(above: 11pt, below: 5pt, sticky: true, text(weight: "bold", style: "italic", it.body))
     }
   }
-  let checkbox = box(width: 0.7em, height: 0.7em, stroke: 0.6pt + ink, radius: 1pt, inset: 0pt)
+  // An item written `- [ ]` starts with a ☐ (☑ for `- [x]`), which the `typst-fallbacks` plugin puts there,
+  // because MyST's exporter drops the brackets. It is drawn here as a box to tick at the bench.
+  let task = regex("^\\s*[☐☑]\\s*")
+  let checkbox(done) = box(width: 0.7em, height: 0.7em, stroke: 0.6pt + ink, radius: 1pt, inset: 0pt, if done {
+    place(line(start: (0.13em, 0.36em), end: (0.29em, 0.53em), stroke: 0.8pt + ink))
+    place(line(start: (0.29em, 0.53em), end: (0.58em, 0.17em), stroke: 0.8pt + ink))
+  })
+  let mark(body) = { let m = flat(body).match(task); if m != none { checkbox(m.text.contains("☑")) } }
   // Typst lays a list out as a grid, and the text of a plain list item is not a paragraph, so it would
-  // carry no address and no line numbers. Lay the list out here, with each item's text set as a paragraph.
-  // An item that already holds a paragraph break, such as one with a nested list, is left as it is.
-  show list: it => {
-    let step(body) = if body.has("children") and body.children.any(c => c.func() in (parbreak, list, enum)) { body } else { par(body) }
-    grid(columns: (1.3em, 1fr), row-gutter: if it.tight { 0.62em } else { 0.95em },
-      ..it.children.map(c => (if checklist { checkbox } else [–], step(c.body))).flatten())
+  // carry no address. Lay lists out here, bulleted and numbered, with the text of each item set as a
+  // paragraph. A nested list, or anything after a paragraph break, follows that text as it is.
+  let step(body) = {
+    if not body.has("children") { return par(body) }
+    let kids = body.children
+    let cut = kids.position(c => c.func() in (parbreak, list.item, enum.item, list, enum))
+    if cut == none { return par(body) }
+    let text = kids.slice(0, cut).join()
+    if text != none and flat(text).trim() != "" { par(text) } else { text }
+    kids.slice(cut).join()
+  }
+  let steps(it, markers, bodies, ..columns) = grid(..columns, row-gutter: if it.tight { 0.62em } else { 0.95em },
+    ..markers.zip(bodies).flatten())
+  show list: it => steps(it, it.children.map(c => { let m = mark(c.body); if m != none { m } else [–] }),
+    it.children.map(c => if mark(c.body) == none { step(c.body) } else { show task: none; step(c.body) }),
+    columns: (1.3em, 1fr))
+  show enum: it => {
+    let n = if it.start == auto { 1 } else { it.start } - 1
+    let markers = ()
+    for c in it.children {
+      n = if type(c.at("number", default: auto)) == int { c.number } else { n + 1 }
+      markers.push(align(right, numbering(it.numbering, n)))
+    }
+    // A numbered step keeps its number, and its box stands before the text.
+    steps(it, markers, it.children.map(c => { let m = mark(c.body); if m == none { step(c.body) } else { show task: m + h(0.5em); step(c.body) } }),
+      columns: (auto, 1fr), column-gutter: 0.5em)
   }
   set enum(indent: 0pt)
   set math.equation(numbering: "(1)")
@@ -196,12 +230,23 @@
   set table(stroke: (x, y) => (bottom: 0.4pt + ink), inset: (x: 3pt, y: 3.8pt))
   show table: set text(size: 7.8pt, number-width: "tabular", hyphenate: true)
   // DNA and RNA sequences have no spaces, so give them places to wrap inside a cell.
-  show table: it => {
-    // A dozen or more columns only fit the main column in small type with tight cells.
-    set text(size: 5.3pt) if it.columns.len() >= 12
-    set table(inset: (x: 1.2pt, y: 3pt)) if it.columns.len() >= 12
+  show table: it => context {
+    // Eleven or more columns only fit the main column in small type with tight cells.
+    set text(size: 5.3pt) if it.columns.len() >= 11
+    set table(inset: (x: 1.2pt, y: 3pt)) if it.columns.len() >= 11
     show regex("[ACGTUNacgtun]{12,}"): m => text(hyphenate: false, m.text.clusters().chunks(6).map(c => c.join()).join("\u{200b}"))
+    // Catalogue numbers and the like: let a long one wrap after a slash or before a bracket.
+    // Web addresses don't match; Typst already wraps those.
+    show regex("[A-Z0-9][A-Za-z0-9]*([/(][0-9][A-Za-z0-9)]*)+"): m => if m.text.len() >= 12 { m.text.replace("/", "/\u{200b}").replace("(", "\u{200b}(") } else { m }
+    // Text in a cell is not a paragraph of the note, so it gets no address and no line numbers.
+    // Its links stay clickable but print no address in the margin: a materials table has one in
+    // every row, and the column fills up with them.
+    let before = (quiet.get(), plain.get())
+    quiet.update(true)
+    plain.update(true)
     it
+    quiet.update(before.at(0))
+    plain.update(before.at(1))
   }
   // A figure stays on one page, unless it is too tall to fit on one.
   show figure: it => {
@@ -253,7 +298,9 @@
       fm.affiliations.map(a => [#if many-affs [#super(str(a.index))]#a.name]).join(linebreak())
     })
   }
-  let corresponding = fm.authors.filter(a => "email" in a).at(0, default: none)
+  // The first author marked `corresponding`, or the first with an email when none is marked.
+  let reachable = fm.authors.filter(a => "email" in a)
+  let corresponding = reachable.filter(a => a.at("corresponding", default: false)).at(0, default: reachable.at(0, default: none))
   let note-style(it) = {
     set text(size: 6.4pt)
     set par(leading: 0.45em, justify: false, spacing: 0.7em)
@@ -269,23 +316,38 @@
   })
   let end-notes = {
     let items = ()
-    if license != none {
-      items.push(note-style({ micro[Open access]; linebreak(); pubmatter.show-copyright(if license.id in ("CC-BY-4.0", "CERN-OHL-P-2.0") { fm + ("open-access": true) } else { fm }) }))
-    }
-    if license != none and license.id == "CERN-OHL-P-2.0" {
-      items.push(note-style({ micro[Open source]; linebreak()
-        [The materials and processes described in this article are distributed under the terms of the #link("https://gitlab.com/ohwr/project/cernohl/-/wikis/uploads/98ff9662c7ce4252ec91104118c2af8e/cern_ohl_p_v2.pdf", "CERN Open Hardware License Permissive 2.0"), which enables reusers to make and convey any component or device that apply the information made explicitly available under this license, so long as all notices are retained.] }))
+    let widths = () // the longer statement gets a wider column, so the statements end at about the same height
+    // What each license covers, in the words of docs.nucleus.engineering/about/license. In a CERN-OHL-P note
+    // the text, figures and data are CC-BY and the designs CERN-OHL-P. A CC-BY note is CC-BY throughout.
+    // Names are printed whole: the last word of a group's name ("Working Group") means nothing alone.
+    let names = fm.authors.map(a => a.name)
+    let holder = if names.len() > 2 [#names.first() _et al._] else [#names.join(" & ").]
+    let copyright = [© #if fm.at("date", default: none) != none { fm.date.display("[year]") } #holder]
+    let ccby = link("https://creativecommons.org/licenses/by/4.0/")[#box[CC-BY-4.0]]
+    let cern = link("https://spdx.org/licenses/CERN-OHL-P-2.0.html")[#box[CERN-OHL-P-2.0]]
+    let more = link("https://docs.nucleus.engineering/license")[docs.nucleus.engineering/license]
+    let statement(label, body) = note-style({ micro(label); linebreak(); body })
+    if two-licenses {
+      items.push(statement[Text, figures and data][#ccby: You can copy, share and adapt them, with credit and a note of any changes. #copyright])
+      items.push(statement[Designs][#cern: You can make, use and modify the sequences, formulations, protocols and methods for any purpose, including commercially. If you share them, keep the license notices and note any changes.])
+      widths = (1fr, 1.4fr, 1.1fr)
+    } else if license != none and license.id == "CC-BY-4.0" {
+      items.push(statement[All content][#ccby: You can copy, share and adapt it, with credit and a note of any changes. Making or using what it describes may require additional rights. #copyright])
+    } else if license != none {
+      items.push(statement[All content][#pubmatter.show-copyright(fm)])
     }
     if github != none {
-      items.push(note-style({ micro[Data availability]; linebreak(); [Source code available:]; linebreak(); link(github, github) }))
+      items.push(statement[Source files][Report a problem or suggest a fix: #link(github, github.replace(regex("^https?://"), ""))])
     }
     if items.len() > 0 {
       v(18pt)
       plain.update(true)
       block(breakable: false, wide(grid(columns: (side, gap, 1fr), [], [],
         {
-          line(length: 100%, stroke: 0.4pt + linenumber-grey); v(5pt)
-          grid(columns: (1fr,) * items.len(), column-gutter: 12pt, ..items)
+          let title = if license == none [Source] else if github == none [License] else [License and source]
+          grid(columns: (1fr, auto), align: bottom, text(size: 9.3pt, weight: "bold", title), if license != none { note-style[Details at: #more] })
+          v(-5pt); line(length: 100%, stroke: 0.4pt + linenumber-grey); v(3pt)
+          grid(columns: if widths == () { (1fr,) * items.len() } else { widths.slice(0, items.len()) }, column-gutter: 14pt, ..items)
         })))
       plain.update(false)
     }
@@ -295,12 +357,13 @@
     authors-block; parbreak()
     if fm.at("date", default: none) != none { aside(fm.date.display("[day padding:none] [month repr:long] [year]")); parbreak() }
     if fm.at("doi", default: none) != none { aside[doi:#fm.doi]; parbreak() }
-    let kws = fm.at("keywords", default: ())
-    if kws.len() > 0 { aside(kws.join(", ")); parbreak() }
     // The licence is stated up front in one line, linked to the Nucleus licence scheme;
     // the longer statements close the note.
     if license != none {
-      aside[License: #link("https://docs.nucleus.engineering/license", license.id)]
+      let page = "https://docs.nucleus.engineering/license"
+      if two-licenses {
+        aside[License: #link(page)[#box[CC-BY-4.0] and #box[CERN-OHL-P-2.0]]]
+      } else { aside[License: #link(page, license.id)] }
       parbreak()
     }
     v(8pt)
@@ -313,13 +376,16 @@
     if abstract != none { micro[Abstract]; parbreak(); abstract } else { toc(3.6in) }))
   plain.update(false)
 
-  // Every body paragraph is numbered (section.paragraph), and every line is
-  // numbered continuously through the note so any claim can be cited as "line 47".
+  // Every body paragraph is numbered (section.paragraph), so any claim can be cited as "paragraph 4.2".
+  // With `line-numbers`, the lines of each page are numbered too.
   let para = counter("para")
   show heading.where(level: 1): it => { para.update(0); it }
   show heading.where(level: 2): it => { para.update(0); it }
   show par: it => context {
     if quiet.get() { return it }
+    // A paragraph of nothing but line breaks (`<br>` in the source) is spacing, not something to cite.
+    let parts = if it.body.has("children") { it.body.children } else { (it.body,) }
+    if parts.all(c => c.func() == linebreak or c == [ ]) { return it }
     para.step()
     pad(left: -28pt, grid(columns: (28pt, 1fr),
       pad(top: 1pt, context {
@@ -334,7 +400,7 @@
         place(top + right, dx: -22pt - indent, text(size: 6.5pt, address))
       }),
       {
-        set par.line(numbering: n => text(font: mono, size: 5.5pt, fill: linenumber-grey, number-width: "tabular")[#n],
+        set par.line(numbering: if line-numbers { n => text(font: mono, size: 5.5pt, fill: linenumber-grey, number-width: "tabular")[#n] },
           number-clearance: 7pt, numbering-scope: "page")
         it.body
       }))
@@ -351,5 +417,9 @@
 #let image(src, ..args) = if type(src) == str and lower(src).match(regex("\.(mp4|webm|mov)$")) != none {
   text(size: 0.85em, style: "italic")[Video is not shown in this PDF. See the online version.]
 } else {
-  std.image(src, ..args)
+  // On the web a figure can be set wider than the text (`:width: 200%`); in print it would run off the page.
+  let named = args.named()
+  let width = named.at("width", default: auto)
+  if type(width) == ratio and width > 100% { named.width = 100% }
+  std.image(src, ..args.pos(), ..named)
 }

@@ -6,7 +6,6 @@ exports:
     template: ../../../templates/typst/nucleus-protocols
     output: generated/module-protocol-cells-degfp.pdf
     record: Nucleus Protocol
-    checklist: true
 ---
 
 (reporter-degfp-protocol-cells-overview)=
