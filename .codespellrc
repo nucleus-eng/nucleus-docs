@@ -1,5 +1,6 @@
 [codespell]
 # DevNote titles are copied verbatim from external authors, so their spelling is not ours to fix.
-skip = ./.git,./_build,*/generated/*,*.svg,*.png,*.pdf,*.gb,*.ipynb,*/devnote-associations.yml
+# layout.typ is vendored from nucleus-eng/devnote-typst-template, whose comments use British spelling; it is replaced wholesale, not edited here.
+skip = ./.git,./_build,*/generated/*,*.svg,*.png,*.pdf,*.gb,*.ipynb,*/devnote-associations.yml,*/nucleus-protocols/layout.typ
 builtin = clear,rare,en-GB_to_en-US
 ignore-words = .codespell-ignore

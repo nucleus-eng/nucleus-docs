@@ -3,6 +3,8 @@ version: 1
 extends:
   - ./site.yml
 project:
+  plugins:
+    - templates/typst/nucleus-protocols/typst-tasks.mjs
   id: 42209306-ce58-4005-9c73-983816b73d3c
   title: Nucleus
   description: Nucleus is an open-source distribution of wetware, software, and documentation to enable collaborative engineering of synthetic cells.
